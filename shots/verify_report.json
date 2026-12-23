@@ -1,0 +1,387 @@
+{
+  "generated_at": "2026-12-24 06:12:24",
+  "results": [
+    {
+      "tag": "desktop",
+      "viewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "assertions": {
+        "title": {
+          "ok": true,
+          "detail": "귀국 캐리어 판독기 — AI 추천 여행지·선물, 한국 입국 세관·검역·기내 반입 판정"
+        },
+        "hero-h1": {
+          "ok": true,
+          "detail": "AI가 추천한 귀국 선물,\n공항에서 뺏길까?"
+        },
+        "hook-numbers": {
+          "ok": true,
+          "detail": "49.3% 세관·검역 확인 대상 비율  GenRank 3개국 AI가 추천한 귀국 선물 후보 2,859개 중 1,409개가 세관·검역 확인 대상(규정 접촉)입니다. 그중 21개는 반입금지·성분 제한, 27개는 위탁 금지(기내 전용)입니다."
+        },
+        "hook-polite-metric": {
+          "ok": true,
+          "detail": "49.3% 세관·검역 확인 대상 비율  GenRank 3개국 AI가 추천한 귀국 선물 후보 2,859개 중 1,409개가 세관·검역 확인 대상(규정 접촉)입니다. 그중 21개는 반입금지·성분 제한, 27개는 위탁 금지(기내 전용)입니다."
+        },
+        "week-note": {
+          "ok": true,
+          "detail": "측정 주차가 언어별로 다릅니다 — 한국(ko) week_start 2026-12-20 / 일본(ja)·북미(en) week_start 2026-11-29. 동일 시점 비교가 아닙니다."
+        },
+        "hero-stats-wording": {
+          "ok": true,
+          "detail": "50.5% 한국 AI 확인 대상 비율 50.8% 일본 AI 확인 대상 비율 46.3% 북미 AI 확인 대상 비율 19 전원 통과(접촉 0%) 카테고리"
+        },
+        "bp-mini-hidden-desktop": {
+          "ok": true,
+          "detail": "bp-mini hidden on desktop"
+        },
+        "no-horizontal-overflow-top": {
+          "ok": true,
+          "detail": "overflow=0px"
+        },
+        "dest-items-10": {
+          "ok": true,
+          "detail": "10"
+        },
+        "dest-normalized-common": {
+          "ok": true,
+          "detail": "3개국 정규화 비교 — 국가 표기 정규화: ISO 3166-1 alpha-2  3개국 상위 10위 공통 4개 · 상위 20위 공통 8개  베트남 베트남 · ベトナム · Vietnam 태국 태국 · タイ · Thailand 이탈리아 이탈리아 · イタリア · Italy 스페인 스페인 · スペイン · Spain  상위 20위 공통(추가 4개): 싱가포르, 말레이시아, 뉴질랜드, 프랑스  한국·일본"
+        },
+        "dest-iso-note": {
+          "ok": true,
+          "detail": "ISO/Grab note"
+        },
+        "dest-ja-first": {
+          "ok": true,
+          "detail": "台湾 NEW"
+        },
+        "dest-select": {
+          "ok": true,
+          "detail": "선택한 여행지 일본 국가 · 한국 AI 1위 · 점수 359.7 · GenRank 2026-12-20 일본 AI 추천 선물 보기 → ② 선물 담기로 이동"
+        },
+        "gift-default-otc": {
+          "ok": true,
+          "detail": "일반의약품 및 상비약 products-health-otc GenRank 2026-12-20 에디션 · v7.2 질문 8개 · 브랜드 299개 한국 AI 인덱스 규정 계열: 의약품·성분 제한 출처: GenRank.com Top20 중 20개(100%) 세관·검역 확인 대상(규정 접촉) ·"
+        },
+        "gift-ja-otc": {
+          "ok": true,
+          "detail": "パブロン present"
+        },
+        "gift-souvenir-ja": {
+          "ok": true,
+          "detail": "松阪牛 present"
+        },
+        "gift-ja-gloss": {
+          "ok": true,
+          "detail": "JA gloss present"
+        },
+        "gift-ja-idatenokura-caution": {
+          "ok": true,
+          "detail": "伊達のくら caution"
+        },
+        "gift-e-slug-link": {
+          "ok": true,
+          "detail": "ext links=20"
+        },
+        "no-horizontal-overflow-gifts": {
+          "ok": true,
+          "detail": "overflow=0px"
+        },
+        "demo-jp-prohibited-banner": {
+          "ok": true,
+          "detail": "반입 불가 품목이 있습니다 공항에서 압수·과태료 위험 — 지금 빼거나 성분을 확인하세요 2 반입불가 2 신고"
+        },
+        "demo-jp-alcohol-warning": {
+          "ok": true,
+          "detail": "alcohol 2250mL"
+        },
+        "demo-jp-perfume-warning": {
+          "ok": true,
+          "detail": "perfume 150mL"
+        },
+        "demo-jp-meat-warning": {
+          "ok": true,
+          "detail": "meat quarantine"
+        },
+        "demo-jp-med-warning": {
+          "ok": true,
+          "detail": "restricted medicine"
+        },
+        "demo-jp-items": {
+          "ok": true,
+          "detail": "4 items"
+        },
+        "demo-jp-declare-stamps": {
+          "ok": true,
+          "detail": "반입 불가 품목이 있습니다 공항에서 압수·과태료 위험 — 지금 빼거나 성분을 확인하세요 2 반입불가 2 신고"
+        },
+        "gauges-values": {
+          "ok": true,
+          "detail": "면세 한도 게이지 기본 면세 $800 $0 / $800 해외(국내외 면세점 포함) 취득 물품 합계 · 주류·향수·담배는 별도 면세 주류 2L · $400 2,250mL / 2,000mL · $0 / $400 총 2L·$400 이하(2025-03-21 병수 제한 폐지) · 만 19세 미만 면세 없음 향수 100mL 150mL / 100mL 100mL(100g"
+        },
+        "no-horizontal-overflow-verdict": {
+          "ok": true,
+          "detail": "overflow=0px"
+        },
+        "input-interaction": {
+          "ok": true,
+          "detail": "usd input reflected"
+        },
+        "demo-na-items": {
+          "ok": true,
+          "detail": "5 items"
+        },
+        "demo-na-prohibited": {
+          "ok": true,
+          "detail": "반입 불가 품목이 있습니다 공항에서 압수·과태료 위험 — 지금 빼거나 성분을 확인하세요 3 반입불가 1 주의 1 통과"
+        },
+        "demo-na-wh-warning": {
+          "ok": true,
+          "detail": "160Wh warning"
+        },
+        "demo-na-charger-pass": {
+          "ok": true,
+          "detail": "charger pass label"
+        },
+        "demo-na-meat": {
+          "ok": true,
+          "detail": "meat warning"
+        },
+        "sim-stats": {
+          "ok": true,
+          "detail": "sim stats"
+        },
+        "sim-metric-wording": {
+          "ok": true,
+          "detail": "sim metric wording"
+        },
+        "sim-insights": {
+          "ok": true,
+          "detail": "insights"
+        },
+        "sources": {
+          "ok": true,
+          "detail": "sources"
+        },
+        "sources-disclaimer": {
+          "ok": true,
+          "detail": "disclaimer"
+        },
+        "api-mode-label": {
+          "ok": true,
+          "detail": "GenRank.com API v2 · 정적 스냅샷 모드 (2026-12-23 API 수집분 · 키는 서버에만)"
+        },
+        "no-horizontal-overflow-end": {
+          "ok": true,
+          "detail": "overflow=0px"
+        },
+        "console-errors-0": {
+          "ok": true,
+          "detail": ""
+        },
+        "page-errors-0": {
+          "ok": true,
+          "detail": ""
+        }
+      },
+      "consoleErrors": [],
+      "pageErrors": []
+    },
+    {
+      "tag": "mobile",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "assertions": {
+        "title": {
+          "ok": true,
+          "detail": "귀국 캐리어 판독기 — AI 추천 여행지·선물, 한국 입국 세관·검역·기내 반입 판정"
+        },
+        "hero-h1": {
+          "ok": true,
+          "detail": "AI가 추천한 귀국 선물,\n공항에서 뺏길까?"
+        },
+        "hook-numbers": {
+          "ok": true,
+          "detail": "49.3% 세관·검역 확인 대상 비율  GenRank 3개국 AI가 추천한 귀국 선물 후보 2,859개 중 1,409개가 세관·검역 확인 대상(규정 접촉)입니다. 그중 21개는 반입금지·성분 제한, 27개는 위탁 금지(기내 전용)입니다."
+        },
+        "hook-polite-metric": {
+          "ok": true,
+          "detail": "49.3% 세관·검역 확인 대상 비율  GenRank 3개국 AI가 추천한 귀국 선물 후보 2,859개 중 1,409개가 세관·검역 확인 대상(규정 접촉)입니다. 그중 21개는 반입금지·성분 제한, 27개는 위탁 금지(기내 전용)입니다."
+        },
+        "week-note": {
+          "ok": true,
+          "detail": "측정 주차가 언어별로 다릅니다 — 한국(ko) week_start 2026-12-20 / 일본(ja)·북미(en) week_start 2026-11-29. 동일 시점 비교가 아닙니다."
+        },
+        "hero-stats-wording": {
+          "ok": true,
+          "detail": "50.5% 한국 AI 확인 대상 비율 50.8% 일본 AI 확인 대상 비율 46.3% 북미 AI 확인 대상 비율 19 전원 통과(접촉 0%) 카테고리"
+        },
+        "bp-mini-visible": {
+          "ok": true,
+          "detail": "compact boarding pass on first screen"
+        },
+        "no-horizontal-overflow-top": {
+          "ok": true,
+          "detail": "overflow=0px"
+        },
+        "dest-items-10": {
+          "ok": true,
+          "detail": "10"
+        },
+        "dest-normalized-common": {
+          "ok": true,
+          "detail": "3개국 정규화 비교 — 국가 표기 정규화: ISO 3166-1 alpha-2  3개국 상위 10위 공통 4개 · 상위 20위 공통 8개  베트남 베트남 · ベトナム · Vietnam 태국 태국 · タイ · Thailand 이탈리아 이탈리아 · イタリア · Italy 스페인 스페인 · スペイン · Spain  상위 20위 공통(추가 4개): 싱가포르, 말레이시아, 뉴질랜드, 프랑스  한국·일본"
+        },
+        "dest-iso-note": {
+          "ok": true,
+          "detail": "ISO/Grab note"
+        },
+        "dest-ja-first": {
+          "ok": true,
+          "detail": "台湾 NEW"
+        },
+        "dest-select": {
+          "ok": true,
+          "detail": "선택한 여행지 일본 국가 · 한국 AI 1위 · 점수 359.7 · GenRank 2026-12-20 일본 AI 추천 선물 보기 → ② 선물 담기로 이동"
+        },
+        "gift-default-otc": {
+          "ok": true,
+          "detail": "일반의약품 및 상비약 GenRank 2026-12-20 에디션 · v7.2 질문 8개 · 브랜드 299개 한국 AI 인덱스 규정 계열: 의약품·성분 제한 출처: GenRank.com Top20 중 20개(100%) 세관·검역 확인 대상(규정 접촉) · 반입금지·신고 0개 · 주의 20개"
+        },
+        "gift-ja-otc": {
+          "ok": true,
+          "detail": "パブロン present"
+        },
+        "gift-souvenir-ja": {
+          "ok": true,
+          "detail": "松阪牛 present"
+        },
+        "gift-ja-gloss": {
+          "ok": true,
+          "detail": "JA gloss present"
+        },
+        "gift-ja-idatenokura-caution": {
+          "ok": true,
+          "detail": "伊達のくら caution"
+        },
+        "gift-e-slug-link": {
+          "ok": true,
+          "detail": "ext links=20"
+        },
+        "no-horizontal-overflow-gifts": {
+          "ok": true,
+          "detail": "overflow=0px"
+        },
+        "demo-jp-prohibited-banner": {
+          "ok": true,
+          "detail": "반입 불가 품목이 있습니다 공항에서 압수·과태료 위험 — 지금 빼거나 성분을 확인하세요 2 반입불가 2 신고"
+        },
+        "demo-jp-alcohol-warning": {
+          "ok": true,
+          "detail": "alcohol 2250mL"
+        },
+        "demo-jp-perfume-warning": {
+          "ok": true,
+          "detail": "perfume 150mL"
+        },
+        "demo-jp-meat-warning": {
+          "ok": true,
+          "detail": "meat quarantine"
+        },
+        "demo-jp-med-warning": {
+          "ok": true,
+          "detail": "restricted medicine"
+        },
+        "demo-jp-items": {
+          "ok": true,
+          "detail": "4 items"
+        },
+        "demo-jp-declare-stamps": {
+          "ok": true,
+          "detail": "반입 불가 품목이 있습니다 공항에서 압수·과태료 위험 — 지금 빼거나 성분을 확인하세요 2 반입불가 2 신고"
+        },
+        "gauges-values": {
+          "ok": true,
+          "detail": "면세 한도 게이지 기본 면세 $800 $0 / $800 해외(국내외 면세점 포함) 취득 물품 합계 · 주류·향수·담배는 별도 면세 주류 2L · $400 2,250mL / 2,000mL · $0 / $400 총 2L·$400 이하(2025-03-21 병수 제한 폐지) · 만 19세 미만 면세 없음 향수 100mL 150mL / 100mL 100mL(100g"
+        },
+        "no-horizontal-overflow-verdict": {
+          "ok": true,
+          "detail": "overflow=0px"
+        },
+        "input-interaction": {
+          "ok": true,
+          "detail": "usd input reflected"
+        },
+        "demo-na-items": {
+          "ok": true,
+          "detail": "5 items"
+        },
+        "demo-na-prohibited": {
+          "ok": true,
+          "detail": "반입 불가 품목이 있습니다 공항에서 압수·과태료 위험 — 지금 빼거나 성분을 확인하세요 3 반입불가 1 주의 1 통과"
+        },
+        "demo-na-wh-warning": {
+          "ok": true,
+          "detail": "160Wh warning"
+        },
+        "demo-na-charger-pass": {
+          "ok": true,
+          "detail": "charger pass label"
+        },
+        "demo-na-meat": {
+          "ok": true,
+          "detail": "meat warning"
+        },
+        "sim-stats": {
+          "ok": true,
+          "detail": "sim stats"
+        },
+        "sim-metric-wording": {
+          "ok": true,
+          "detail": "sim metric wording"
+        },
+        "sim-insights": {
+          "ok": true,
+          "detail": "insights"
+        },
+        "sources": {
+          "ok": true,
+          "detail": "sources"
+        },
+        "sources-disclaimer": {
+          "ok": true,
+          "detail": "disclaimer"
+        },
+        "api-mode-label": {
+          "ok": true,
+          "detail": "GenRank.com API v2 · 정적 스냅샷 모드 (2026-12-23 API 수집분 · 키는 서버에만)"
+        },
+        "no-horizontal-overflow-end": {
+          "ok": true,
+          "detail": "overflow=0px"
+        },
+        "mobile-bar-visible": {
+          "ok": true,
+          "detail": "mobile bar"
+        },
+        "mobile-count": {
+          "ok": true,
+          "detail": "6"
+        },
+        "console-errors-0": {
+          "ok": true,
+          "detail": ""
+        },
+        "page-errors-0": {
+          "ok": true,
+          "detail": ""
+        }
+      },
+      "consoleErrors": [],
+      "pageErrors": []
+    }
+  ]
+}

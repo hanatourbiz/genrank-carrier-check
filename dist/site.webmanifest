@@ -1,0 +1,10 @@
+{
+  "name": "귀국 캐리어 판독기",
+  "short_name": "캐리어 판독기",
+  "description": "GenRank.com 3개국 AI 추천 여행지·귀국 선물을 한국 입국 세관·검역·기내 반입 기준으로 판정",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f2ecdf",
+  "theme_color": "#16233a",
+  "lang": "ko"
+}

@@ -1,0 +1,84 @@
+{
+  "note": "GenRank.com API v2 에서 순위(rankings)를 조회할 카테고리 키 목록. 2026-12-23 /categories 전수(622개) 스크리닝에서 여행지·귀국 선물·식품·주류·뷰티·향수·전자·건강 후보로 추린 것.",
+  "groups": {
+    "destinations": [
+      "places-travel-countries",
+      "places-cities",
+      "places-travel-attractions",
+      "places-travel-islands",
+      "places-travel-beaches",
+      "places-travel-unesco",
+      "places-travel-parks",
+      "places-travel-mountains",
+      "places-shopping",
+      "places-accommodations"
+    ],
+    "alcohol": [
+      "products-food-wine",
+      "products-food-spirits",
+      "products-food-beer",
+      "products-food-makgeolli",
+      "products-food-sake",
+      "products-food-shochu",
+      "products-food-rtd"
+    ],
+    "food": [
+      "products-food-snacks",
+      "products-food-chocolate",
+      "products-food-instant",
+      "products-food-tea",
+      "products-food-coffee",
+      "products-food-kimchi",
+      "products-food-frozen",
+      "products-food-dairy",
+      "products-food-souvenirs",
+      "products-food-rice"
+    ],
+    "beauty": [
+      "products-beauty-fragrance",
+      "products-beauty-skincare",
+      "products-beauty-toner",
+      "products-beauty-serum",
+      "products-beauty-moisturizer",
+      "products-beauty-suncare",
+      "products-beauty-masks",
+      "products-beauty-haircare",
+      "products-beauty-bath",
+      "products-beauty-devices",
+      "products-beauty-inner",
+      "products-beauty-lip"
+    ],
+    "electronics": [
+      "products-electronics-power",
+      "products-electronics-audio",
+      "products-electronics-cameras",
+      "products-electronics-phones",
+      "products-electronics-computers",
+      "products-electronics-wearables",
+      "products-electronics-drones",
+      "products-electronics-storage",
+      "products-electronics-speakers"
+    ],
+    "health": [
+      "products-health-vitamins",
+      "products-health-sports-nutrition",
+      "products-health-otc",
+      "products-health-monitors",
+      "products-health-hangover",
+      "products-health-vision",
+      "products-health-contacts"
+    ],
+    "other": [
+      "products-fashion-luggage",
+      "products-fashion-watches",
+      "products-fashion-jewelry",
+      "products-fashion-bags",
+      "products-fashion-eyewear",
+      "products-baby-dolls",
+      "products-baby-toys",
+      "products-sports-camping"
+    ]
+  },
+  "languages": ["ko", "ja", "en"],
+  "limit": 20
+}

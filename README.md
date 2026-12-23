@@ -1,0 +1,235 @@
+# 🧳 귀국 캐리어 판독기 — GenRank.com 3개국 AI 추천 × 한국 입국 규정
+
+> **"AI가 추천한 여행지·선물, 공항에서 뺏길까?"**
+> GenRank.com API v2 실데이터(한국·일본·북미 3개국 AI 추천)를 한국 입국 세관·검역·기내 반입 규정으로 판정하는 정적 웹앱.
+> `GenRank.com 개발·영상 공모전 2027` 출품작 A안 · 참가 번호 `0588` · 개발 트랙 마감 `2027-01-11 23:59`.
+
+- 배포용 정적 산출물: **`dist/`** (Cloudflare Pages / Vercel / GitHub Pages 에 폴더째 업로드 가능)
+- **라이브**: https://genrank-carrier-check.pages.dev · **저장소**: https://github.com/hanatourbiz/genrank-carrier-check · **시연 영상**(45초): `demo_genrank_carrier_check.mp4`
+- 데이터 출처: **GenRank.com** (API v2.13.1) · 화면 곳곳에 `출처: GenRank.com` 과 각 항목의 `https://www.genrank.com/{ko-kr|ja-jp|en-us}/e/{slug}` 원문 링크 표시
+- 규정 기준일: **2026-12-24** (관세청·법제처·인천국제공항·국토교통부·농림축산검역본부·식품의약품안전처 공개 자료, 일본 제조사 첨부문서)
+
+---
+
+## 1. 한눈에 보기
+
+| 항목 | 내용 |
+|---|---|
+| GenRank 데이터 | 622개 카테고리 전수 스크리닝 → 63개 후보(여행지 10·제품 53) · `/rankings?limit=20` **176건** · **3,519개** 항목 스냅샷 |
+| 측정 주차 | 한국(ko) `week_start 2026-12-20`·v7.2(주간) / 일본(ja) `2026-11-29`·v6.1 / 북미(en) `2026-11-29`·v5.1(월간) — **언어별 측정 주차가 달라 동일 시점 비교가 아님**(앱·데이터·README 표기) |
+| 시뮬레이션 | 제품 카테고리 3개국 Top20(판매처·유통·인증기관·산지 단독·제품 유형 불특정 브랜드 단독 제외) **2,859개 중 1,409개(49.3%)** 가 세관·검역 확인 대상(규정 접촉) |
+| 하드 충돌 | **21개**(0.7%) — 반입금지·성분 제한·검역 반입금지 |
+| 위탁 금지 | **27개** — 보조배터리·보조배터리형 기기(기내 전용) |
+| 반전 사례 | 일본 AI 상비약 4/20(20%) 반입 제한 성분 · 북미 AI 스낵 3/20(15%) 육포 · 일본 AI 선물 먹거리 6/20(30% — 반입금지 2·주의 4) · 보조배터리·충전기 10/54(18.5%) 160Wh 초과 파워스테이션 |
+| 메인 제외 | 전원 통과(접촉 0%) 카테고리 **19개**(초콜릿·차·커피·오디오·카메라·노트북·스마트폰·웨어러블·가방·시계·주얼리·안경·캐리어·인형·장난감·건강측정기 등) |
+| 여행지 국가 정규화 | 3개국 상위 10위 공통 **4개**(베트남·태국·이탈리아·스페인) · 상위 20위 공통 **8개** · 두 나라씩 Top10 겹침 한·일 6 / 한·북미 5 / 일·북미 4 (ISO 3166-1 alpha-2 코드 정규화) |
+
+> ⚠️ **규정 정정**: 브리프의 '주류 2병' 제한은 **2025-03-21 관세법 시행규칙 제48조 개정으로 폐지**되었습니다. 현재는 **총 2L 이하 · US$400 이하**이면 병 수와 무관하게 면세입니다(기획재정부 발표·국가법령정보센터 제48조 원문 확인). 앱·`rules.json`·시뮬레이션 모두 최신 기준을 반영하고 공식 링크를 붙였습니다.
+>
+> ⚠️ **측정 주차 안내**: 한국 인덱스는 `2026-12-20` 주, 일본·북미 인덱스는 `2026-11-29` 주로 **같은 시점이 아닙니다**. 3개국 겹침·비교 수치는 주차 차이를 감안한 참고용이며, 화면(히어로·섹션 04·푸터·출처)·데이터(`dataWindowNote`)·이 README에 함께 표기합니다.
+
+---
+
+## 2. 로컬 실행
+
+```bash
+cd work/genrank-carrier-check
+python3 scripts/build_dist.py              # dist/ 재빌드 (og.png·robots·sitemap 포함)
+python3 -m http.server 8000 -d dist        # http://localhost:8000
+```
+
+스크린샷·동작 검수(Playwright/Chromium):
+
+```bash
+python3 scripts/verify.py                  # shots/desktop-*.png, shots/mobile-*.png, shots/verify_report.json
+```
+
+> 이 실행 환경에서는 Chromium 의존 라이브러리를 추출해 둔 경로를 붙여야 합니다:
+> `LD_LIBRARY_PATH=/workspace/tool-results/chromelibs2/root/usr/lib/x86_64-linux-gnu python3 scripts/verify.py`
+> (일반 PC에서는 그냥 `python3 scripts/verify.py`).
+
+2026-12-24 2차 검수 결과: **데스크톱 44/44 · 모바일 46/46 통과 · 콘솔 에러 0 · 페이지 에러 0 · 가로 오버플로 0**.
+
+---
+
+## 3. 사용자 흐름 (핵심 기능)
+
+1. **① AI 추천 여행지** — 한국·일본·북미 AI 탭 + 10개 여행지 카테고리(국가·도시·관광 명소·섬·해변·유네스코·국립공원·산·쇼핑·숙박).
+   - 순위·GenRank 점수·순위 변동·원문 링크, 여행지를 누르면 선택.
+   - **3개국 정규화 비교**: ISO 국가코드(국가) / 공통 영문 키(그 외)로 표기 차이를 정규화한 공통 개수, 두 나라씩 겹침, 3개국 Top5 나란히 비교. (ja 14위 `Grab`은 국가가 아닌 서비스명이라 제외 각주)
+2. **② AI 추천 귀국 선물** — 3개국 AI 인덱스 탭 × 메인 추천 카테고리(그 인덱스에서 측정된 것만) + 전체 카테고리 펼치기.
+   - 품목 카드: 순위 · 시뮬레이션 판정 배지(통과/주의·조건부/신고·과세/반입금지·검역) · 판정 이유 · 배치(기내/위탁) · `＋ 캐리어에 담기` · 이름/↗ 링크로 GenRank 원문 `/e/{slug}` 이동.
+   - 일본어 원문 품목(`シガール`, `ドゥーブルフロマージュ` 등)에는 **짧은 한국어 병기**를 붙임.
+   - `products-food-sake`(사케)·`products-health-otc`(상비약)·`products-beauty-fragrance`(향수) 등 카테고리별 실제 순위 20개.
+3. **③ 실시간 판독 — 내 귀국 캐리어**
+   - 담은 품목마다 스탬프 배지(`기내 / 위탁 / 반입금지 / 검역 주의 / 신고·과세`) + 이유 + 태그.
+   - 수량 · 용량(mL) · 가격($) · mAh 를 직접 입력하면 즉시 재판정(금액·용량은 API에 없어 지어내지 않고 입력받음).
+   - **면세 한도 게이지**: 기본 면세 $800 · 주류 2L·$400(병수 제한 폐지) · 향수 100mL · 담배 200개비(궐련형 전자담배 200개비·니코틴용액 20mL·기타유형 110g·그 밖의 담배 250g) · 보조배터리 2개·160Wh.
+   - **주의 안내**와 **한·일·북미 AI 추천 차이 인사이트 카드**(같은 카테고리 3개국 Top3 + 국가 정규화 공통 수).
+   - **예시 시나리오 2종** 버튼:
+     - `일본 시나리오`: 獺祭 純米大吟醸 45 ×3(750mL씩 → 2,250mL) · SHIRO サボン 150mL · 松阪牛 · パブロンSゴールドW → 신고 2 + 반입불가 2
+     - `북미 시나리오`: Jack Link’s · Delsym · Jackery Explorer 1000 v2 · Anker Prime 100W GaN 3포트 충전기(통과) · Nature Made ×2 → 반입불가 3 + 주의 1 + 통과 1
+4. **④ 시뮬레이션 결과** — 핵심 수치 5개, 메인 추천 카테고리(접촉률 막대·하드 개수·예시), 인사이트 카드, 제외한 0% 카테고리, 판정 방법과 한계.
+5. **⑤ 출처** — GenRank.com 3개 언어 인덱스·API 문서, 규정 출처 23건 링크, API 연결 상태 표시(정적 스냅샷 / 실시간 프록시).
+
+---
+
+## 4. AI 심사위원 8개 기준 반영
+
+| 기준 | 반영 |
+|---|---|
+| 1. 독창성 | 단순 순위표 재가공이 아니라 "AI 추천 → 한국 입국 판정"이라는 새 질문을 세우고, **실측 시뮬레이션(2,859 → 1,409)** 을 앱의 훅으로 사용 |
+| 2. 데이터의 새 쓰임 | GenRank 순위 × 관세청·인천공항·국토부·검역본부·식약처 규정을 교차 판정(면세$800·주류2L/$400·향수100mL·담배200개비/전자담배110g·기내100mL·보조배터리·검역·성분) |
+| 3. 사용자와 문제 | 해외여행 마지막 날 면세점·드럭스토어·기념품숍에서 '이거 들고 들어갈 수 있나?'를 고민하는 귀국 여행자 |
+| 4. 핵심 기능 | 실제로 동작하는 여행지 3개국 비교, 선물 담기, 실시간 판독, 면세 게이지, 한/일/북미 AI 비교 |
+| 5. 디자인과 만듦새 | 탑승권(보딩패스)·세관 스탬프 톤(종이 크림·네이비 잉크·스탬프 적/청/녹/황), 세리프+모노 조합, 보라색 AI 템플릿 배제. 데스크톱 1280×800·모바일 390×844 스크린샷 검수 |
+| 6. 검색 노출 | `title`·`meta description`·`keywords`·`og:*`·`twitter:*`·`canonical`·JSON-LD(`WebApplication` + `FAQPage` + `BreadcrumbList`)·`robots.txt`·`sitemap.xml`·semantic HTML(`header/nav/main/section/article/aside/footer`, h1~h4)·`noscript` 요약 |
+| 7. GenRank.com 연결 | 헤더·히어로·섹션·푸터 상시 `출처: GenRank.com`, 품목/카테고리마다 실제 `https://www.genrank.com/{ko-kr,ja-jp,en-us}/e/{slug}`·`/c/{key}` 링크, `/e/`·`/c/` URL 형식은 실제 페이지로 검증 |
+| 8. 안정성 | 키 없이 정적 스냅샷(`dist/data/simulation.json`)으로 100% 동작, 재현 스크립트 `scripts/fetch_genrank.py`(환경변수 키·페이싱·캐시·재시도), 선택적 Worker/Pages Function 프록시 |
+
+---
+
+## 5. 데이터 파이프라인 재현
+
+```bash
+# 1) GenRank API v2 수집 (키는 셸 환경변수로만, 절대 파일·출력에 남기지 않음)
+export GENRANK_API_KEY="..."                # 볼트의 GENRANK_API_KEY 를 주입
+python3 scripts/fetch_genrank.py            # data/raw/{lang}/{key}.json 캐시 + data/genrank_snapshot.json
+
+# 2) 규정 판정 시뮬레이션
+python3 scripts/simulate.py                 # data/simulation.json + src/data/simulation.json
+
+# 3) 정적 배포본 빌드
+python3 scripts/build_dist.py               # dist/
+
+# 4) 검수(스크린샷 + 단언 + 콘솔 에러)
+python3 scripts/verify.py                   # shots/
+```
+
+- API 한도(대회 키): 분당 30회 / 일 1,000회 / 월 10,000회. `fetch_genrank.py` 는 2.2초 간격 페이싱, `Retry-After` 대응, 이미 받은 응답은 캐시 재사용. 이번 수집에 쓴 호출은 약 180회.
+- `scripts/targets.json`: 후보 63개 카테고리 그룹(여행지 10 / 주류 7 / 식품 10 / 뷰티 12 / 전자 9 / 건강 7 / 기타 8)과 언어·limit.
+- `scripts/dest_aliases.json`: 여행지 3개국 표기 정규화 매핑(국가는 ISO 3166-1 alpha-2, 나머지는 공통 영문 키).
+- 응답 스냅샷: `data/genrank_snapshot.json` (로컬 재현 근거 전용 — GenRank.com 약관 §3 보호를 위해 `dist/`·GitHub·배포본에는 넣지 않는다; `.gitignore` 처리). 앱은 `dist/data/simulation.json`·`dist/data/rules.json` 두 파일만으로 100% 동작한다.
+
+### 시뮬레이션 판정 규칙(요약)
+
+| 규정 | 기준 | 출처 id (`rules.json`) |
+|---|---|---|
+| 기본 면세 | US$800 이하 (해외취득가격 합계) | customs-dutyfree, customs-taxcalc |
+| 주류 | 총 2L·US$400 이하 — **2병 제한 2025-03-21 폐지**, 만 19세 미만 면세 없음 | customs-act-rule-48, customs-alcohol-2025, customs-gosi-2026-16 |
+| 향수 | 100mL 이하 | customs-act-rule-48, customs-dutyfree |
+| 담배 | 궐련 200개비 / 엽궐련 50개비 / 전자담배 궐련형 200개비 / 니코틴용액 20mL(1% 미만) / **전자담배 기타유형 110g** / 그 밖의 담배 250g | customs-act-rule-48, customs-dutyfree |
+| 기내 액체 | 용기당 100mL 이하, 1L 투명 지퍼백 1개(면세점 STEB 봉인 예외). **립스틱·립라이너 등 고체 화장품은 액체 규정 밖** | icn-liquids, icn-faq-liquids |
+| 보조배터리 | 2026-04-20~ 160Wh 이하 1인 2개, 100Wh 초과~160Wh 항공사 승인, 160Wh 초과 반입 불가, 위탁 금지, 기내 사용·충전 금지 | molit-powerbank-2026, molit-gosi-2026-584, icn-danger |
+| 여분·교체용 배터리 | 기기 내장 배터리(100Wh 이하)는 위탁·기내 가능. **교체용(카메라 등) 100Wh 이하 1인 5개**(대한항공·아시아나 기준), 100Wh 초과~160Wh 2개(항공사 승인, 100Wh 초과 보조배터리와 합산 2개), 160Wh 초과 불가. 2026-04-20에 5개→2개로 바뀐 것은 **보조배터리(파워뱅크)** | molit-powerbank-2026, avsec-battery |
+| 검역 | 육류·육가공품·동물생산물·알/유가공품 신고 대상(미신고 최고 1,000만 원) · **검역증명서 없는 육류·육가공품은 반입 금지** · 생과실·열매채소 반입 금지 · 가열·조제 가공식물류(김치·떡) 제외 | icn-quarantine, qia-quarantine-2026, customs-selfuse |
+| 건강기능식품·의약품 | 자가사용 총 6병(초과 시 3개월 복용량), 2026-11-12부터 처방·구매 의약품도 6병/3개월 허용 — **마약류 성분(향정신성의약품 등) 의약품은 제외** | customs-selfuse, mfds-med-2026-11, customs-med-notice-2026-11 |
+| 반입 제한 성분 | 디히드로코데인(파브론S골드W) · 덱스트로메토르판(신루루A 골드 DXα — 디히드로코데인 미함유) · 알릴이소프로필아세틸우레아(이브A·이브퀵DX) 등 | mofa-jp-med, customs-narcotic-med, consumer24-med, jp-otc-lulu, jp-otc-pabron, jp-otc-eve |
+| 자진신고 | 관세 30% 경감(20만 원 한도) · 미신고 40%(2년 내 2회 이상 60%) 가산세 | customs-dutyfree |
+
+### 판정 제외(NA) 기준 — 전 카테고리 공통
+
+카테고리마다 따로 두지 않고 `scripts/simulate.py` 의 전역 규칙으로 적용합니다.
+
+1. **판매처·유통 채널·인증기관**: `Trader Joe's`, `Costco`, `Walmart`, `Walmart Great Value`, `Aldi`, `Target (Good & Gather)`, `GS25`, `CU`, `세븐일레븐`, `Amazon.co.jp`, `iHerb`, `다이소`, `쿠팡`, `올리브영`, `USP`, `NSF`, `ConsumerLab`, `식품안전나라`, `식품의약품안전처`, `HACCP` 등 **이름 자체가 판매처·인증기관뿐인 항목**. 판매처 이름 뒤에 실제 품목명이 붙은 항목(`Trader Joe's Chicken Tikka Masala`, `Trader Joe’s Kimchi` 등)은 제품으로 판정.
+2. **산지·국가명 단독**: `チリ`, `スペイン`, `南イタリア` 등.
+3. **제품 유형을 특정할 수 없는 브랜드·회사명 단독**(전 카테고리 동일 목록): `Apple`, `Anker`, `Ugreen`, `Belkin`, `Samsung`, `Sony`, `Canon`, `Nikon`, `Panasonic`, `Fujifilm`. (파워 카테고리의 충전기/보조배터리 구분 불가, 전자 카테고리의 기기 종류 불특정)
+4. **카테고리 안에서 품목 유형이 하나로 정해지는 단일 브랜드명**은 제외하지 않고 그 카테고리 규정으로 판정합니다(예: 바디케어 카테고리의 `일리윤`, 건강기능식품 카테고리의 `DHC` → 해당 규정 적용).
+5. **육류·동물성 전문 브랜드가 품목명 없이 단독으로 오른 경우**는 NA로 지우지 않고 **`주의·확인 필요`** 로 남깁니다. 예: 일본 선물 먹거리 6위 `伊達のくら` → "브랜드 단독 — 육류·모츠나베 가능성"(같은 브랜드 8위 `伊達のくら 国産牛もつ鍋セット`와 13위 `松阪牛`는 `반입금지·검역`). 사용자가 '통과'로 오인하지 않게 하기 위한 처리입니다.
+6. 그 밖의 오분류 수정: 유선 전원 헤어드라이어·스타일러(다이슨 에어랩·슈퍼소닉, 파나소닉 나노케어, 살로니아, ghd, T3 등)는 리튬 배터리가 없으므로 `통과`(기내·위탁 가능). 고체 립스틱·립라이너·립펜슬은 액체 100mL 규정 밖으로 `통과`. 비유제품(식물성) 아이스크림·셔벗은 유가공품 검역이 아닌 가공식품으로 `통과`. `농심 육포깡`·`クラッツ（ペッパーベーコン）`는 육가공 성분 확인 대상으로 `주의·조건부`. `Rao’s`는 실제 항목명 확인 결과 `Rao’s Five Cheese Brick Oven Pizza`(가열 가공식품, 통과)와 `Rao’s Chicken Noodle`(축산물 가공품 검역 신고, 주의)로 판정 유지.
+
+**한계**
+- GenRank API에는 가격·용량·성분표가 없습니다. 가격은 사용자가 입력하기 전까지 $800 기본 면세 합산에서 제외(`price_needed`), 용량·mAh는 품목명에 적힌 경우만 자동 입력합니다.
+- 판정은 카테고리 성격 + 품목명 단서 기반의 보수적 규칙이며 참고용입니다. 최종 통관·검역 판단은 세관·검역관의 것입니다.
+
+---
+
+## 6. 파일 구조
+
+```
+work/genrank-carrier-check/
+├── README.md
+├── dist/                              # 배포용 정적 빌드 (그대로 업로드)
+│   ├── index.html                     # 시맨틱 HTML + meta/OG/JSON-LD + noscript 요약
+│   ├── styles.css                     # 탑승권·세관 스탬프 톤 디자인 (반응형)
+│   ├── app.js                         # 바닐라 JS — 여행지/선물/판독/시뮬레이션 렌더 + 규칙 엔진
+│   ├── og.png                         # 1200×630 OG 이미지
+│   ├── robots.txt · sitemap.xml · site.webmanifest
+│   └── data/{simulation.json, rules.json}
+├── src/
+│   ├── index.html · styles.css · app.js
+│   └── data/{simulation.json, rules.json}
+├── scripts/
+│   ├── fetch_genrank.py               # GenRank API v2 수집(키는 환경변수 전용)
+│   ├── simulate.py                    # 규정 판정 + 시뮬레이션 인사이트
+│   ├── build_dist.py                  # dist/ 빌드 + OG 이미지 생성
+│   ├── verify.py                      # Playwright 스크린샷·단언 검수
+│   ├── targets.json                   # 수집 대상 63개 카테고리
+│   └── dest_aliases.json              # 여행지 표기 정규화 매핑(ISO 코드 등)
+├── data/
+│   ├── api_docs.md                    # GenRank API v2.13.1 문서 캡처
+│   ├── categories_{ko,ja,en}.json     # 카테고리 트리 (622개)
+│   ├── raw/{ko,ja,en}/{key}.json      # 순위 원응답 176건
+│   ├── genrank_snapshot.json          # 정규화 스냅샷
+│   └── simulation.json                # 시뮬레이션 결과(1.5MB)
+├── worker/genrank-proxy.js            # (선택) Cloudflare Worker 프록시
+├── functions/api/genrank/[[path]].js  # (선택) Cloudflare Pages Function 프록시
+└── shots/                             # 검수 스크린샷 + verify_report.json
+```
+
+---
+
+## 7. 배포 (2026-12-24 완료)
+
+- **라이브**: https://genrank-carrier-check.pages.dev — Cloudflare Pages 프로젝트 `genrank-carrier-check`(production branch `main`), `dist/` + `functions/`(Pages Function 프록시) 함께 배포.
+- **저장소**: https://github.com/hanatourbiz/genrank-carrier-check (public)
+- **프록시 시크릿**: Cloudflare Pages production secret `GENRANK_API_KEY`(암호화)만 설정. `ALLOWED_ORIGINS`는 비어 있어 같은 출처(`*.pages.dev` 자신)만 허용. 브라우저에는 키가 내려가지 않는다.
+- **`functions/api/genrank/[[path]].js`**: `/api/genrank/*` → `https://www.genrank.com/api/v2/*`.
+  - 프록시 안전장치: GET 전용, 엔드포인트 허용 목록(`categories`, `categories/{key}`, `categories/{key}/{rankings|history|graph|matrix}`, `questions…`, `entities/search`, `entities/{id}`, `entities/{id}/overview`, `regions`, `openapi.json`), 쿼리 파라미터 허용 목록·최대 8개, 같은 출처가 아닌 Origin 은 `ALLOWED_ORIGINS` 에 명시된 것만(미설정 시 403), 오류 응답에는 상태코드만(본문·스택·키 미포함), 200 응답만 `Cache-Control: public, max-age=300`, `cf.cacheTtl 300`. 응답에 `X-GenRank-Source: GenRank.com` 헤더.
+- 배포본(=`dist/`)에는 `index.html`·`styles.css`·`app.js`·`og.png`·`robots.txt`·`sitemap.xml`·`site.webmanifest`·`data/{simulation.json, rules.json}` 만 들어간다. `data/genrank_snapshot.json` 은 의도적으로 제외(약관 §3) → `/data/genrank_snapshot.json` 은 404.
+- 배포된 `*.pages.dev` 에서는 앱이 가벼운 단발 조회(`/api/genrank/categories/products-health-otc/rankings?language=ko&limit=1`)로 API 연결을 확인해 `#api-mode` 에 "실시간 연결" 또는 "정적 스냅샷 모드"를 표시합니다(로컬 정적 서버에서는 네트워크 호출 없음).
+- **시연 영상**: `demo_genrank_carrier_check.mp4` — 라이브 URL을 Playwright로 조작한 1280×720 H.264 45초 화면 녹화(히어로 → 01 일본 선택 → 02 伊達のくら·パブロンSゴールドW·Anker 보조배터리 담기 → 03 판독 → 04 시뮬레이션 → 05 출처).
+- **남은 것**: 공모전 제출 폼(참가 번호 0588) 제출 — 영상 공개 업로드 URL이 나온 뒤.
+
+---
+
+## 8. 보안·라이선스
+
+- API 키는 볼트의 `GENRANK_API_KEY` → 셸 환경변수로만 사용했습니다. 코드·JSON·스크린샷·`dist/` 어디에도 키 문자열이 없습니다(접두 패턴 검사 0건, 빌드 산출물 재검사 완료).
+- GenRank.com 데이터 이용 약관(Terms of Service §3)에 따라 출처를 `출처: GenRank.com` / `Source: GenRank.com` 으로 표시하며, 이 앱은 GenRank.com 의 공식 제휴·보증 서비스가 아닙니다.
+- 순위·점수는 GenRank.com 데이터이고, 입국 규정 판정·시뮬레이션 수치는 이 앱이 자체 규칙으로 재가공한 결과입니다(GenRank.com 의 공식 결과가 아님을 화면에도 표기).
+- **약관 §3 보호(적용 완료)**: 원본 순위 응답 스냅샷(`data/genrank_snapshot.json` 3,519항목·667KB), `data/raw/`(176건), `data/categories_*.json`(622개 카테고리 트리)은 `.gitignore`로 공개 저장소에서 빼고 `build_dist.py`도 `dist/`로 복사하지 않습니다. 배포본에는 가공 결과인 `simulation.json`(판정 요약·Top20 발췌)·`rules.json`만 들어가며, `/data/genrank_snapshot.json` 은 404입니다.
+- 규정 정보는 참고용이며 최종 판단은 관세청·세관·검역본부의 것입니다. 관세청 125 · 인천공항 세관 T1 032-722-4422 / T2 032-723-5119.
+
+---
+
+## 9. 2차 수정·재계산 기록 (2026-12-24)
+
+### 9.1 재계산 전후 비교
+
+| 지표 | 1차 (12-23) | 2차 (12-24) | 증감 |
+|---|---|---|---|
+| 평가 대상(제품, NA 제외) | 2,872 | **2,859** | −13 |
+| 세관·검역 확인 대상(규정 접촉) | 1,441 (50.2%) | **1,409 (49.3%)** | −32 (−0.9%p) |
+| 하드 충돌(반입금지·신고) | 21 (0.7%) | **21 (0.7%)** | 0 |
+| 위탁 금지(기내 전용) | 27 | **27** | 0 |
+| 통과 / 주의 / 제외(NA) | 1,431 / 1,420 / 47 | **1,450 / 1,388 / 60** | +19 / −32 / +13 |
+| 한국 AI 확인 대상 비율 | 51.2% | **50.5%** | −0.7%p |
+| 일본 AI 확인 대상 비율 | 51.4% | **50.8%** | −0.6%p |
+| 북미 AI 확인 대상 비율 | 47.8% | **46.3%** | −1.5%p |
+| 3개국 Top10 / Top20 공통 국가 | 4 / 8 | **4 / 8** | 0 |
+| 전원 통과(접촉 0%) 카테고리 | 19 | **19** | 0 |
+
+변경 내역(51건): 통과→제외 13건(판매처 9 + 브랜드 단독 4), 주의→통과 35건(유선 미용기기 26 + 고체 립스틱 6 + 비유제품 아이스크림·셔벗 3), 통과→주의 3건(`농심 육포깡`, `クラッツ（ペッパーベーコン）`, `伊達のくら`). 하드 충돌 21건은 변동 없음.
+
+### 9.2 주요 수정 요약
+
+- **규정·출처**: `rules.json` 오타(`자개용도`→`자가용도`), `customs-alcohol-2025` 제3자 미러 → 기획재정부 발표·국가법령정보센터 제48조 공식 링크, 담배 전자담배 기타유형 110g·엽궐련 50개비 보완, 자가치료용 의약품 '마약류 성분 제외' 단서, 검역 '검역증명서 없는 육류·육가공품 반입 금지' 표현, `新ルルAゴールドDXα` 성분(덱스트로메토르판만 — 디히드로코데인 미함유) 수정, 여분·교체용 배터리 5개 기준의 적용 범위 명확화.
+- **UI/UX**: 요약 카드·인사이트 존댓말 통일, 지표 문구(`세관·검역 확인 대상 비율`, `전원 통과(접촉 0%) 카테고리`), 일본어 품목 한국어 병기, `/e/{slug}` ↗ 링크 명시, 세관 확인 스탬프 배경 대비, 모바일 하단 바 `safe-area-inset-bottom`·여백, 모바일 첫 화면 탑승권 축약 스트립, 헤드라인 안티앨리어싱, 헤더 영문 slug 흐리게(모바일 숨김), `기내·위탁 가능` 대비 상향, 반복 통과 문구 축약.
+- **검증**: `scripts/verify.py` 데스크톱 44/44 · 모바일 46/46 통과, 콘솔·페이지 에러 0, 가로 오버플로 0.
+
+### 9.3 마감 폴리시 (2026-12-24, 제출 직전)
+
+- **히어로 탑승권**: `세관 확인 CHECKED` 스탬프를 `bottom: 46px → 12px`으로 내려 바코드 오른쪽 끝에만 겹치게 했다. 이전에는 스탬프 윗부분이 NOTE 줄 `담배 200개비 · 액체 100mL`의 끝(`100mL`)을 가렸다. 모바일(≤560px)은 `.bp-code`를 9.5px·최대폭 104px 여유로 줄여 스탬프와 겹치지 않게 했다.
+- **시뮬레이션 부제**: `100mL·2L·6병 한도` → `기내 액체 100mL·주류 2L·$400·향수 100mL·의약품·건강기능식품 6병 같은 한도`로 정리(주류 2병 제한은 2025-03-21 폐지 — 6병은 의약품·건강기능식품 한도).
+- **약관 §3**: `build_dist.py`가 `genrank_snapshot.json`을 `dist/`로 복사하지 않도록 수정, `.gitignore`로 원본 대량 파일 제외. `dist/`는 `simulation.json`·`rules.json`만 수록.

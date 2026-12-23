@@ -1,0 +1,181 @@
+#!/usr/bin/env python3
+"""정적 배포본(dist/) 빌드.
+
+- src/ 의 HTML·CSS·JS 와 src/data/{simulation.json, rules.json} 만 dist/ 로 복사
+- 원본 순위 응답 스냅샷(data/genrank_snapshot.json·data/raw·data/categories_*.json)은
+  GenRank.com 약관 §3(인덱스 대량 재배포 금지) 보호를 위해 배포본에 넣지 않는다(로컬 재현용으로만 보관)
+- robots.txt / sitemap.xml / site.webmanifest / og.png 생성
+- (선택) worker·functions 는 프로젝트 루트에 그대로 두어 Cloudflare Pages Functions 로 배포 가능
+"""
+from __future__ import annotations
+
+import json
+import os
+import shutil
+from datetime import datetime, timezone
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+SRC = os.path.join(ROOT, "src")
+DATA = os.path.join(ROOT, "data")
+DIST = os.path.join(ROOT, "dist")
+SITE = "https://genrank-carrier-check.pages.dev"
+
+FONT_SANS = "/usr/share/fonts/pickle-hwp/NotoSansCJKkr-Regular.ttf"
+FONT_SERIF = "/usr/share/fonts/pickle-hwp/NotoSerifCJKkr-Regular.ttf"
+FONT_MONO = "/usr/share/fonts/pickle-hwp/NotoSansMonoCJKkr-Regular.ttf"
+
+
+def ensure(d: str) -> None:
+    os.makedirs(d, exist_ok=True)
+
+
+def copy(src: str, dst: str) -> None:
+    ensure(os.path.dirname(dst))
+    shutil.copy2(src, dst)
+
+
+def make_og(path: str) -> None:
+    from PIL import Image, ImageDraw, ImageFont
+
+    W, H = 1200, 630
+    paper = (242, 236, 223)
+    paper2 = (251, 247, 238)
+    ink = (22, 35, 58)
+    red = (194, 55, 44)
+    gold = (241, 196, 83)
+    soft = (90, 105, 128)
+
+    img = Image.new("RGB", (W, H), paper)
+    d = ImageDraw.Draw(img)
+
+    # 배경 격자
+    for x in range(0, W, 30):
+        d.line([(x, 0), (x, H)], fill=(233, 225, 208), width=1)
+    for y in range(0, H, 30):
+        d.line([(0, y), (W, y)], fill=(233, 225, 208), width=1)
+
+    # 탑승권 카드
+    d.rounded_rectangle([40, 40, W - 40, H - 40], radius=26, fill=paper2, outline=ink, width=4)
+    d.line([(848, 40), (848, H - 40)], fill=ink, width=3)
+    for y in range(58, H - 56, 22):
+        d.line([(848, y), (848, y + 10)], fill=paper, width=6)
+
+    try:
+        f_title = ImageFont.truetype(FONT_SERIF, 72)
+        f_sub = ImageFont.truetype(FONT_SERIF, 40)
+        f_sans = ImageFont.truetype(FONT_SANS, 24)
+        f_small = ImageFont.truetype(FONT_SANS, 20)
+        f_tiny = ImageFont.truetype(FONT_SANS, 16)
+        f_mono = ImageFont.truetype(FONT_MONO, 20)
+        f_mono_s = ImageFont.truetype(FONT_MONO, 16)
+        f_big = ImageFont.truetype(FONT_SERIF, 96)
+        f_icn = ImageFont.truetype(FONT_SERIF, 84)
+        f_stamp = ImageFont.truetype(FONT_SERIF, 22)
+        f_stamp_s = ImageFont.truetype(FONT_MONO, 15)
+    except Exception:
+        f_title = f_sub = f_sans = f_small = f_tiny = f_mono = f_mono_s = f_big = f_icn = f_stamp = f_stamp_s = ImageFont.load_default()
+
+    # ── 왼쪽 본문 ──
+    d.text((88, 78), "GENRANK.COM 3개국 AI 추천 × 한국 입국 규정", font=f_mono_s, fill=soft)
+    d.text((84, 104), "귀국 캐리어 판독기", font=f_title, fill=ink, stroke_width=1, stroke_fill=ink)
+    d.text((88, 214), "AI가 추천한 귀국 선물,", font=f_sub, fill=ink)
+    d.text((88, 266), "공항에서 뺏길까?", font=f_sub, fill=red, stroke_width=1, stroke_fill=red)
+
+    # 훅 숫자 박스
+    d.rounded_rectangle([84, 344, 804, 506], radius=18, fill=ink)
+    d.text((106, 364), "49.3%", font=f_big, fill=gold, stroke_width=1, stroke_fill=gold)
+    d.text((450, 366), "세관·검역 확인 대상 비율", font=f_mono_s, fill=(251, 247, 238))
+    d.text((450, 404), "AI 추천 2,859개 중 1,409개", font=f_small, fill=(251, 247, 238))
+    d.text((450, 438), "반입금지·성분 제한 21개", font=f_small, fill=(251, 247, 238))
+    d.text((450, 472), "위탁 금지(기내 전용) 27개", font=f_small, fill=(251, 247, 238))
+
+    d.text((88, 534), "출처: GenRank.com · API v2.13.1", font=f_mono_s, fill=soft)
+    d.text((88, 558), "ko 2026-12-20 · ja/en 2026-11-29(동일 시점 아님) · 규정 2026-12-24", font=f_tiny, fill=soft)
+
+    # ── 오른쪽 탑승권 스터브 ──
+    sx = 878
+    d.text((sx, 88), "BOARDING PASS", font=f_mono_s, fill=soft)
+    d.text((sx, 238), "FROM", font=f_mono_s, fill=soft)
+    d.text((sx, 260), "AI 추천 여행지", font=f_sans, fill=ink)
+    d.text((sx, 330), "TO", font=f_mono_s, fill=soft)
+    d.text((sx, 348), "ICN", font=f_icn, fill=ink, stroke_width=2, stroke_fill=ink)
+    d.text((sx, 470), "세관 · 검역 · 기내 반입", font=f_small, fill=ink)
+
+    # 바코드
+    bx = sx
+    for wbar in [3, 2, 5, 2, 4, 2, 3, 5, 2, 4, 3, 2, 5, 3, 2, 4, 2, 5, 3, 2, 4, 2, 3, 5, 2, 3, 4, 2, 5, 2, 3, 4]:
+        d.rectangle([bx, 512, bx + wbar, 552], fill=ink)
+        bx += wbar + 3
+        if bx > 1110:
+            break
+
+    # 스탬프
+    stamp_cx, stamp_cy, rr = 1078, 128, 56
+    d.ellipse([stamp_cx - rr, stamp_cy - rr, stamp_cx + rr, stamp_cy + rr], outline=red, width=4)
+    d.ellipse([stamp_cx - rr + 8, stamp_cy - rr + 8, stamp_cx + rr - 8, stamp_cy + rr - 8], outline=red, width=2)
+    d.text((stamp_cx, stamp_cy - 14), "세관 확인", font=f_stamp, fill=red, anchor="mm")
+    d.text((stamp_cx, stamp_cy + 20), "CHECKED", font=f_stamp_s, fill=red, anchor="mm")
+
+    img.save(path, "PNG")
+
+
+def main() -> int:
+    if os.path.exists(DIST):
+        shutil.rmtree(DIST)
+    ensure(os.path.join(DIST, "data"))
+
+    copy(os.path.join(SRC, "index.html"), os.path.join(DIST, "index.html"))
+    copy(os.path.join(SRC, "styles.css"), os.path.join(DIST, "styles.css"))
+    copy(os.path.join(SRC, "app.js"), os.path.join(DIST, "app.js"))
+    copy(os.path.join(SRC, "data", "rules.json"), os.path.join(DIST, "data", "rules.json"))
+    copy(os.path.join(SRC, "data", "simulation.json"), os.path.join(DIST, "data", "simulation.json"))
+    # genrank_snapshot.json 은 배포본에 복사하지 않는다(GenRank.com 약관 §3 보호).
+
+    now = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+    with open(os.path.join(DIST, "robots.txt"), "w", encoding="utf-8") as f:
+        f.write(
+            "User-agent: *\n"
+            "Allow: /\n"
+            "\n"
+            f"Sitemap: {SITE}/sitemap.xml\n"
+        )
+    with open(os.path.join(DIST, "sitemap.xml"), "w", encoding="utf-8") as f:
+        f.write(
+            '<?xml version="1.0" encoding="UTF-8"?>\n'
+            '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+            f"  <url><loc>{SITE}/</loc><lastmod>{now}</lastmod><changefreq>weekly</changefreq><priority>1.0</priority></url>\n"
+            f"  <url><loc>{SITE}/#destinations</loc><lastmod>{now}</lastmod><priority>0.8</priority></url>\n"
+            f"  <url><loc>{SITE}/#gifts</loc><lastmod>{now}</lastmod><priority>0.8</priority></url>\n"
+            f"  <url><loc>{SITE}/#verdict</loc><lastmod>{now}</lastmod><priority>0.8</priority></url>\n"
+            f"  <url><loc>{SITE}/#simulation</loc><lastmod>{now}</lastmod><priority>0.8</priority></url>\n"
+            "</urlset>\n"
+        )
+    manifest = {
+        "name": "귀국 캐리어 판독기",
+        "short_name": "캐리어 판독기",
+        "description": "GenRank.com 3개국 AI 추천 여행지·귀국 선물을 한국 입국 세관·검역·기내 반입 기준으로 판정",
+        "start_url": "/",
+        "display": "standalone",
+        "background_color": "#f2ecdf",
+        "theme_color": "#16233a",
+        "lang": "ko",
+    }
+    with open(os.path.join(DIST, "site.webmanifest"), "w", encoding="utf-8") as f:
+        json.dump(manifest, f, ensure_ascii=False, indent=2)
+
+    try:
+        make_og(os.path.join(DIST, "og.png"))
+        print("og.png generated")
+    except Exception as e:  # pragma: no cover
+        print("og.png skipped:", e)
+
+    print("dist built:", DIST)
+    for root, _, files in os.walk(DIST):
+        for fn in sorted(files):
+            p = os.path.join(root, fn)
+            print(f"  {os.path.relpath(p, DIST):<34} {os.path.getsize(p):>10,} bytes")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

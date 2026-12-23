@@ -1,0 +1,29 @@
+# ── 비밀·환경 ──────────────────────────────────────────────
+.env
+.env.*
+.secrets/
+*.pem
+*.key
+
+# ── GenRank.com 약관 §3 보호: 원본 순위 대량 파일은 공개 저장소·배포본에 넣지 않는다 ──
+data/raw/
+data/categories_*.json
+data/genrank_snapshot.json
+dist/data/genrank_snapshot.json
+# API 문서 캡처는 재배포하지 않고 공식 링크(https://www.genrank.com/data/api)만 README에 둔다
+data/api_docs.md
+
+# ── 캐시·의존성 ────────────────────────────────────────────
+__pycache__/
+*.pyc
+node_modules/
+.wrangler/
+
+# ── 검수 스크린샷: 대표 컷과 검수 리포트만 저장소에 포함(나머지는 로컬 전용) ──
+shots/*
+!shots/desktop-01-hero.png
+!shots/desktop-06-verdict-japan-top.png
+!shots/desktop-09-simulation.png
+!shots/live-desktop-hero.png
+!shots/live-mobile-hero.png
+!shots/verify_report.json

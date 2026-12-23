@@ -1,0 +1,317 @@
+{
+  "meta": {
+    "title": "한국 입국 휴대품 세관·검역·기내 반입 기준",
+    "verified_at": "2026-12-24",
+    "note": "관세청·농림축산검역본부·국토교통부·인천국제공항·식품의약품안전처·법제처의 공개 안내와 일본 제조사 첨부문서를 2026-12-24에 재확인한 것. 법령·고시 개정과 공항 현장 판단에 따라 달라질 수 있어 최종 기준은 관세청(125)에 확인해야 한다.",
+    "sources": [
+      {
+        "id": "customs-dutyfree",
+        "org": "관세청",
+        "title": "여행자 휴대품 통관 — 면세범위·성실신고",
+        "url": "https://www.customs.go.kr/kcs/cm/cntnts/cntntsView.do?cntntsId=829&mi=2837"
+      },
+      {
+        "id": "customs-taxcalc",
+        "org": "관세청",
+        "title": "여행자 휴대품 예상세액 조회서비스 — 1인당 휴대품 면세범위",
+        "url": "https://customs.go.kr/kcs/ad/tax/ItemTaxCalculation.do"
+      },
+      {
+        "id": "customs-gosi-2026-16",
+        "org": "관세청",
+        "title": "여행자 및 승무원 휴대품 통관에 관한 고시 (관세청고시 제2026-16호, 2026-04-01 시행)",
+        "url": "https://www.law.go.kr/LSW/flDownload.do?flSeq=163037167"
+      },
+      {
+        "id": "customs-alcohol-2025",
+        "org": "기획재정부 (대한민국 정책브리핑)",
+        "title": "여행자 면세 주류 '2병 제한' 기준 폐지 — 2025-03-21 관세법 시행규칙 개정·시행 (총 2L·US$400 이하)",
+        "url": "https://www.korea.kr/news/policyNewsView.do?newsId=148940039"
+      },
+      {
+        "id": "easylaw-59",
+        "org": "찾기 쉬운 생활법령 (법제처)",
+        "title": "면세점 이용 — 술·담배·향수 면세한도",
+        "url": "https://www.easylaw.go.kr/CSP/csp1/lifeLawDetail/getLifeLawDetail.do?csmfldClsfSeq=9&csmfldSeq=715&itrfldNo=2&itritmNo=1&itrrlNo=1&lang=ko"
+      },
+      {
+        "id": "icn-liquids",
+        "org": "인천국제공항",
+        "title": "제한물품 — 액체류(기내 100mL·1L 지퍼백)",
+        "url": "https://www.airport.kr/ap_ko/906/subview.do"
+      },
+      {
+        "id": "icn-faq-liquids",
+        "org": "인천국제공항",
+        "title": "자주하는 질문 — 액체·분무·겔류 기내 반입 규정",
+        "url": "https://www.airport.kr/ap_ko/1014/subview.do"
+      },
+      {
+        "id": "icn-danger",
+        "org": "인천국제공항",
+        "title": "제한물품 — 위험물(보조배터리 등)",
+        "url": "https://www.airport.kr/ap_ko/906/subview.do"
+      },
+      {
+        "id": "molit-powerbank-2026",
+        "org": "국토교통부",
+        "title": "보조배터리 2개 제한, 기내 사용·충전 전면 금지 (2026-04-08 보도자료, 2026-04-20 시행)",
+        "url": "https://www.molit.go.kr/USR/NEWS/m_71/dtl.jsp?id=95091874"
+      },
+      {
+        "id": "avsec-battery",
+        "org": "항공보안365",
+        "title": "기내 반입금지 물품 — 여분(보조) 리튬이온배터리·보조배터리",
+        "url": "https://www.avsec365.or.kr/avsc/airsforbid/list.do?searchCnd=KR&searchWrd=%EB%B0%B0%ED%84%B0%EB%A6%AC"
+      },
+      {
+        "id": "icn-quarantine",
+        "org": "인천국제공항",
+        "title": "동식물 검역 — 신고 대상·수입 금지 대상",
+        "url": "https://www.airport.kr/ap_ko/916/subview.do"
+      },
+      {
+        "id": "qia-quarantine-2026",
+        "org": "농림축산검역본부",
+        "title": "해외여행 다녀올 때 생과일·소시지 반입 금지 (2026-07-23) — 최고 1,000만 원 과태료",
+        "url": "https://www.korea.kr/news/policyNewsView.do?newsId=148968677"
+      },
+      {
+        "id": "customs-selfuse",
+        "org": "인천공항본부세관",
+        "title": "자가사용 인정기준 — 건강기능식품·의약품 총 6병",
+        "url": "https://www2.customs.go.kr/incheon_airport/cm/cntnts/cntntsView.do?cntntsId=6719&mi=12713"
+      },
+      {
+        "id": "mfds-med-2026-11",
+        "org": "식품의약품안전처·관세청",
+        "title": "[부처합동] 자가 치료용 의약품 개인 휴대 반입 허용 (2026-11-12 시행) — 총 6병 또는 3개월 복용량, 마약류 성분 의약품 제외",
+        "url": "https://www.mfds.go.kr/brd/99/view.do?seq=50487"
+      },
+      {
+        "id": "mofa-jp-med",
+        "org": "주일본 대한민국 대사관·주오사카 총영사관",
+        "title": "일본에서 구입한 의약품 국내 반입 시 유의사항 (2026-07-03)",
+        "url": "https://overseas.mofa.go.kr/jp-ko/brd/m_26893/view.do?seq=1945722"
+      },
+      {
+        "id": "customs-narcotic-med",
+        "org": "관세청",
+        "title": "마약성분 함유 의약품 주의사항 — 적발 불법의약품 목록",
+        "url": "https://www.customs.go.kr/kcs/cm/cntnts/cntntsView.do?cntntsId=7640&mi=13807"
+      },
+      {
+        "id": "consumer24-med",
+        "org": "한국소비자원 소비자24",
+        "title": "의약품 및 건강기능식품 구매 — 자가사용 인정기준",
+        "url": "https://www.consumer.go.kr/consumer/subIndex/1251.do"
+      },
+      {
+        "id": "customs-act-rule-48",
+        "org": "국가법령정보센터 (법제처)",
+        "title": "관세법 시행규칙 제48조(관세가 면제되는 여행자 휴대품 등) — 술 2L·US$400, 담배(궐련 200개비·궐련형 전자담배 200개비·니코틴용액 20mL·기타유형 110g·그 밖의 담배 250g), 향수 100mL",
+        "url": "https://www.law.go.kr/lsLinkCommonInfo.do?chrClsCd=010202&lsJoLnkSeq=1026550995"
+      },
+      {
+        "id": "customs-med-notice-2026-11",
+        "org": "관세청 (세관 공고)",
+        "title": "자가 치료용 의약품 개인 휴대 반입 허용에 따른 통관보류 물품 반환 안내 (2026-11-12~) — 「마약류 관리에 관한 법률」상 마약류 성분 의약품은 제외",
+        "url": "https://www2.customs.go.kr/common/nttFileDownload.do?fileKey=b709c92e4dec34cd27f78732724dc529"
+      },
+      {
+        "id": "molit-gosi-2026-584",
+        "org": "국가법령정보센터 (국토교통부고시 제2026-584호)",
+        "title": "항공위험물운송기술기준 (2026-10-22 전부개정·시행) 별표 28 — 보조배터리 기내 반입 1인 2개·160Wh 이하, 기내 사용·충전 금지",
+        "url": "https://law.go.kr/LSW/admRulLsInfoP.do?admRulSeq=2100000287230"
+      },
+      {
+        "id": "jp-otc-lulu",
+        "org": "第一三共ヘルスケア",
+        "title": "新ルルAゴールドDXα 成分・分量 (9정 중 덱스트로메토르판 48mg — 디히드로코데인 미함유)",
+        "url": "https://www.daiichisankyo-hc.co.jp/products/details/lulu_a_gold_dx_alpha/"
+      },
+      {
+        "id": "jp-otc-pabron",
+        "org": "大正製薬",
+        "title": "パブロンSゴールドW錠 添付文書 (2정 중 디히드로코데인 8mg — 덱스트로메토르판 미함유)",
+        "url": "https://www.catalog-taisho.com/category/02/001/04739/"
+      },
+      {
+        "id": "jp-otc-eve",
+        "org": "PMDA (에스에스제약 첨부문서)",
+        "title": "イブA錠·イブクイック頭痛薬DX 成分 (2정 중 아릴이소프로필아세틸우레아 60mg)",
+        "url": "https://www.info.pmda.go.jp/ogo/J0601001092_09_01"
+      }
+    ]
+  },
+  "passenger": {
+    "uTurnAgeNote": "만 19세 미만(출생연도 기준)은 주류·담배 면세 범위 없음",
+    "basicDutyFreeUsd": 800,
+    "basicDutyFreeNote": "해외(국내외 면세점 포함)에서 취득한 물품 가격 합계 기준. 농림축수산물은 전체 해외취득가격 10만 원 이내 포함, 품목당 5kg·총 40kg 이내. 술·담배·향수는 이 $800과 별도 면세.",
+    "alcohol": {
+      "liters": 2,
+      "usd": 400,
+      "bottleCountRule": "폐지 — 2025-03-21 관세법 시행규칙 제48조 제3항 개정으로 여행자 면세주류 '2병' 병수 제한이 사라졌다. 2L 이하·US$400 이하이면 병 수와 무관하게 면세.",
+      "sourceIds": [
+        "customs-act-rule-48",
+        "customs-alcohol-2025",
+        "customs-gosi-2026-16"
+      ]
+    },
+    "perfume": {
+      "ml": 100,
+      "note": "100mL(또는 100g·3.4oz) 이하 별도 면세. 초과 시 전체 가격 과세.",
+      "sourceIds": [
+        "customs-dutyfree",
+        "customs-gosi-2026-16"
+      ]
+    },
+    "tobacco": {
+      "cigarettes": 200,
+      "cigars": 50,
+      "heatedCigarettes": 200,
+      "eLiquidMl": 20,
+      "eCigOtherGrams": 110,
+      "otherTobaccoGrams": 250,
+      "note": "궐련 200개비 · 엽궐련 50개비 · 전자담배 궐련형 200개비 · 전자담배 니코틴용액 20mL(니코틴 함량 1% 미만) · 전자담배 기타유형 110g · 그 밖의 담배 250g. 두 종류 이상 담배는 한 종류만 면세. 니코틴 함량 1% 이상 액상은 환경부 승인서류 등을 요구할 수 있음.",
+      "sourceIds": [
+        "customs-act-rule-48",
+        "customs-dutyfree",
+        "easylaw-59",
+        "customs-taxcalc"
+      ]
+    },
+    "declaration": {
+      "selfReportDiscount": "자진신고 시 관세의 30% 경감(20만 원 한도)",
+      "failurePenalty": "미신고 적발 시 납부세액의 40% 가산세(2년 내 2회 이상 60%)",
+      "sourceIds": [
+        "customs-dutyfree",
+        "customs-taxcalc"
+      ]
+    }
+  },
+  "cabinLiquids": {
+    "containerMl": 100,
+    "bagL": 1,
+    "bagCount": 1,
+    "bagSizeCm": "20.5×20.5 또는 15×25",
+    "basics": "국제선 기내 반입 시 액체·스프레이·젤은 개별 용기 100mL 이하(내용물 잔량과 무관하게 용기 표기 용량 기준), 1인당 1L 투명 지퍼백 1개. 위탁수하물은 용량 제한 없음(인화성 스프레이는 1개당 500mL 이하·총 2kg 이내).",
+    "dutyFreeException": "출국 공항 면세점에서 STEB(훼손탐지 봉투)에 넣어 봉인하고 영수증을 동봉한 액체류는 용량과 무관하게 기내 반입 가능(최종 목적지까지 미개봉).",
+    "examples": "화장품(스킨·로션·크림·선크림), 향수, 치약·샴푸, 헤어스프레이, 김치·고추장·된장 같은 액체·젤 음식, 생수·음료, 술",
+    "sourceIds": [
+      "icn-liquids",
+      "icn-faq-liquids"
+    ],
+    "solidNote": "립스틱·립라이너·고체 화장품 등 고체는 액체·젤 100mL 규정 밖(기내·위탁 가능)."
+  },
+  "powerBank": {
+    "checkedBaggage": false,
+    "cabinOnly": true,
+    "maxCountPerPerson": 2,
+    "freeBelowWh": 100,
+    "airlineApprovalFromWh": 100,
+    "prohibitedAboveWh": 160,
+    "inflightUseOrCharging": "금지 (2026-04-20부터 국제기준 시행)",
+    "note": "2026-04-20부터 보조배터리(파워뱅크)는 1인 최대 2개(개당 160Wh 이하, 100Wh 초과~160Wh는 항공사 승인). 160Wh 초과는 반입 불가. 위탁수하물 금지. 기내 사용·충전 금지, 선반 보관 금지(몸/좌석 앞주머니), 단자 절연. 표시가 mAh뿐이면 Wh = mAh × V ÷ 1000 (국토교통부 환산 100Wh≈27,000mAh, 160Wh≈43,000mAh → 3.7V 기준).",
+    "deviceBatteryNote": "기기에 내장된 리튬이온배터리는 100Wh 이하이면 위탁·기내 모두 가능(기내 권장). 여분·교체용 배터리(카메라 등)는 위탁 금지·기내 휴대이며, 대한항공·아시아나 기준 100Wh 이하 1인 5개 · 100Wh 초과~160Wh 2개(항공사 승인, 100Wh 초과 보조배터리와 합산 2개) · 160Wh 초과 불가. 2026-04-20 개정으로 '1인 5개'가 폐지된 것은 보조배터리(파워뱅크)이며(→ 최대 2개), 교체용 배터리의 100Wh 이하 5개 기준은 유지된다.",
+    "sourceIds": [
+      "molit-powerbank-2026",
+      "molit-gosi-2026-584",
+      "icn-danger",
+      "avsec-battery"
+    ],
+    "spareBatteryBelow100Count": 5,
+    "spareBatteryOver100CombinedCount": 2
+  },
+  "quarantine": {
+    "livestock": {
+      "targets": "육류(쇠고기·돼지고기·양고기·닭고기 등), 육가공품(햄·소시지·육포·장조림·통조림 등), 동물의 생산물(녹용·뼈·혈분 등), 알가공품, 유가공품(우유·치즈·버터 등)",
+      "rule": "수입 가능 국가에서 수출국 정부 검역증명서를 휴대한 경우에만 검역 후 반입 가능. 검역증명서 없는 육류·육가공품(여행지 마트·공항에서 산 육포·소시지·햄 등)은 반입 금지. 반입 금지 국가산 동물·축산물은 반입 금지. 신고하지 않고 적발 시 과태료.",
+      "penalty": "미신고 적발 시 최고 1,000만 원 과태료(가축전염병 예방법 시행령 별표 3: 일반 축산물 1회 100만 원, 아프리카돼지열병 발생국 돼지고기 제품 1회 500만 원~). 자진신고 시 과태료 없이 폐기·반송.",
+      "note": "식육 성분이 있어도 실온 유통 가능하게 가열·가공 처리된 조미료·복합조미식품·소스류는 반입 가능. 멸균 처리해 실온 보관하는 5kg 이하 통조림·병조림·레토르트 축산물은 신고 후 검역으로 반입 가능(광우병 관련 쇠고기 등은 증명 필요).",
+      "sourceIds": [
+        "icn-quarantine",
+        "qia-quarantine-2026"
+      ]
+    },
+    "plants": {
+      "prohibited": "모든 생과실과 열매채소",
+      "rule": "살아있는 식물·과일·채소·농산물·임산물·화훼류·목재류·한약재 등 모든 식물류는 신고 후 검역. 종자·묘목·구근은 수출국 식물검역증 필요.",
+      "exempt": "가열하거나 식품으로 조제된 가공식물류(김치, 떡 등)는 검사 대상 아님",
+      "penalty": "신고·검역 없이 반입하면 1회 10만 원, 2회 50만 원, 3회 이상 100만 원 과태료(식물방역법 시행령 별표 2)",
+      "sourceIds": [
+        "icn-quarantine",
+        "qia-quarantine-2026"
+      ]
+    }
+  },
+  "healthSupplements": {
+    "maxBottles": 6,
+    "note": "건강기능식품 자가사용 인정기준(면세통관범위) 총 6병. 면세 범위면 요건확인 면제. 단 CITES 성분(사향 등), 식약처 수입불허·유해 통보 품목, 포장 성분표시 불명확, 에페드린·슈도에페드린 등 함유 단일완제의약품은 요건확인 대상. 6병 초과 시 국내 의사 소견서 등으로 타당 범위 요건확인 면제 가능. 1인 면세 $800에 합산(별도 아님).",
+    "sourceIds": [
+      "customs-selfuse",
+      "consumer24-med"
+    ]
+  },
+  "medicines": {
+    "maxBottles": 6,
+    "maxMonths": 3,
+    "note": "자가사용 의약품 총 6병(6병 초과 시 의약품 용법상 3개월 복용량). 2026-11-12부터 해외에서 정상 의료체계로 처방·구매한 의약품도 개인 휴대 반입 허용 — 단, 「마약류 관리에 관한 법률」상 마약류 성분(향정신성의약품 등) 의약품은 제외. 1인 면세 $800에 합산.",
+    "restrictedIngredients": [
+      {
+        "ko": "코데인",
+        "jp": "コデインリン酸塩",
+        "en": "Codeine"
+      },
+      {
+        "ko": "디히드로코데인",
+        "jp": "ジヒドロコデインリン酸塩",
+        "en": "Dihydrocodeine"
+      },
+      {
+        "ko": "덱스트로메토르판",
+        "jp": "デキストロメトルファン",
+        "en": "Dextromethorphan"
+      },
+      {
+        "ko": "알릴이소프로필아세틸우레아(AIAU)",
+        "jp": "アリルイソプロピルアセチル尿素",
+        "en": "Allylisopropylacetylurea"
+      },
+      {
+        "ko": "암페타민류",
+        "en": "Amphetamines"
+      },
+      {
+        "ko": "메틸페니데이트",
+        "en": "Methylphenidate"
+      },
+      {
+        "ko": "졸피뎀",
+        "en": "Zolpidem"
+      },
+      {
+        "ko": "벤조디아제핀계 수면제",
+        "en": "Benzodiazepines"
+      }
+    ],
+    "jpOtcRestrictedExamples": [
+      "이브(EVE) 시리즈 — 알릴이소프로필아세틸우레아(이브A·이브A EX·이브퀵·이브퀵DX). 성분표 확인(에스에스제약·PMDA)",
+      "파브론(Pabron) 시리즈 — 디히드로코데인(파브론 S골드W 2정 중 8mg — 덱스트로메토르판 미함유). 성분표 확인(대정제약)",
+      "신루루A 골드 DXα — 덱스트로메토르판 48mg/9정 함유, 디히드로코데인 미함유(제조사 공식 성분표 확인). 루루아타크(EX·FXa 등) 시리즈는 디히드로코데인 함유",
+      "마운자로·위고비·삭센다 — 2026-11-12부터 정상 처방·구매분은 6병(3개월) 범위에서 휴대 반입 허용(마약류 성분 제외)"
+    ],
+    "usOtcCustomsList": "관세청 '마약성분 함유 의약품 주의사항' 적발 목록의 덱스트로메토르판 함유 제품으로 DayQuil, Delsym, Mucinex, NyQuil, Robitussin, Sudafed 등이 적혀 있음. 제품명이 같아도 성분표를 확인해야 함.",
+    "sourceIds": [
+      "mfds-med-2026-11",
+      "customs-med-notice-2026-11",
+      "customs-selfuse",
+      "mofa-jp-med",
+      "customs-narcotic-med",
+      "jp-otc-lulu",
+      "jp-otc-pabron",
+      "jp-otc-eve"
+    ],
+    "exclusions": "「마약류 관리에 관한 법률」에서 규정한 마약류 성분(향정신성의약품 등)을 함유한 의약품, 오·남용 우려 의약품, CITES 성분 등은 별도 요건(식약처 승인 등) 대상이며 소량·자가용도 불허"
+  }
+}
