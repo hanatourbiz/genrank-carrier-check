@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-24 08:39:53",
+  "generated_at": "2026-12-24 08:46:03",
   "results": [
     {
       "tag": "desktop",
@@ -30,7 +30,7 @@
         },
         "hero-preset-labels": {
           "ok": true,
-          "detail": "원클릭 프리셋 🧳 도쿄 3박4일 쇼핑백 🥓 미국 서부 스낵 캐리어 🍷 유럽 와인·향수 캐리어"
+          "detail": "원클릭 프리셋 01 도쿄 3박4일 쇼핑백 02 미국 서부 스낵 캐리어 03 유럽 와인·향수 캐리어"
         },
         "instant-card-empty": {
           "ok": true,
@@ -253,7 +253,7 @@
         },
         "hero-preset-labels": {
           "ok": true,
-          "detail": "원클릭 프리셋 🧳 도쿄 3박4일 쇼핑백 🥓 미국 서부 스낵 캐리어 🍷 유럽 와인·향수 캐리어"
+          "detail": "원클릭 프리셋 01 도쿄 3박4일 쇼핑백 02 미국 서부 스낵 캐리어 03 유럽 와인·향수 캐리어"
         },
         "instant-card-empty": {
           "ok": true,
@@ -495,7 +495,7 @@
         },
         "search-url-q": {
           "ok": true,
-          "detail": "http://127.0.0.1:35163/?q=%EC%9C%A1%ED%8F%AC"
+          "detail": "http://127.0.0.1:34829/?q=%EC%9C%A1%ED%8F%AC"
         },
         "search-empty-state": {
           "ok": true,
@@ -527,7 +527,7 @@
         },
         "preset-tokyo-locker-bag": {
           "ok": true,
-          "detail": "도쿄 3박4일 쇼핑백 2026-12-23 23:39 · 품목 4개 · 반입금지·검역 불러오기 삭제"
+          "detail": "도쿄 3박4일 쇼핑백 2026-12-23 23:45 · 품목 4개 · 반입금지·검역 불러오기 삭제"
         },
         "preset-tokyo-history": {
           "ok": true,
@@ -539,7 +539,7 @@
         },
         "preset-url-country": {
           "ok": true,
-          "detail": "http://127.0.0.1:35163/?country=ja"
+          "detail": "http://127.0.0.1:34829/?country=ja"
         },
         "preset-uswest-card": {
           "ok": true,
@@ -563,11 +563,11 @@
         },
         "url-sync-cat": {
           "ok": true,
-          "detail": "http://127.0.0.1:35163/?country=en&cat=products-food-snacks"
+          "detail": "http://127.0.0.1:34829/?country=en&cat=products-food-snacks"
         },
         "url-sync-q": {
           "ok": true,
-          "detail": "http://127.0.0.1:35163/?country=en&cat=products-food-snacks&q=%ED%96%A5%EC%88%98"
+          "detail": "http://127.0.0.1:34829/?country=en&cat=products-food-snacks&q=%ED%96%A5%EC%88%98"
         },
         "locker-dday": {
           "ok": true,
@@ -579,7 +579,7 @@
         },
         "locker-save": {
           "ok": true,
-          "detail": "유럽 출장 쇼핑 2026-12-23 23:39 · 품목 5개 · 신고·과세 불러오기 삭제 유럽 와인·향수 캐리어 2026-12-23 23:39 · 품목 5개 · 신고·과세 불러오기 삭제 미국 서부 스낵 캐리어 2026-12-23 23:39 · 품목 6개 · 반입금지·검역 불러오기 삭제 도쿄 3박4일 쇼핑백 2026-12-23 23:39 · 품목 4개 · 반"
+          "detail": "유럽 출장 쇼핑 2026-12-23 23:45 · 품목 5개 · 신고·과세 불러오기 삭제 유럽 와인·향수 캐리어 2026-12-23 23:45 · 품목 5개 · 신고·과세 불러오기 삭제 미국 서부 스낵 캐리어 2026-12-23 23:45 · 품목 6개 · 반입금지·검역 불러오기 삭제 도쿄 3박4일 쇼핑백 2026-12-23 23:45 · 품목 4개 · 반"
         },
         "locker-bags-count": {
           "ok": true,
@@ -643,7 +643,7 @@
         },
         "print-sheet-content": {
           "ok": true,
-          "detail": "귀국 캐리어 체크리스트 — 도쿄 3박4일 쇼핑백 생성 2026-12-24 08:39 · 여행 D-Day: 출국까지 D-5 · 귀국까지 D-12 (출국 2026-12-29 / 귀국 2027-01-05) · 데이터 출처: GenRank.com · 규정 확인 2026-12-24 반입 불가 품목이 있습니다 — 공항에서 압수·과태료 위험 — 지금 빼거나 성분을 확인"
+          "detail": "귀국 캐리어 체크리스트 — 도쿄 3박4일 쇼핑백 생성 2026-12-24 08:45 · 여행 D-Day: 출국까지 D-5 · 귀국까지 D-12 (출국 2026-12-29 / 귀국 2027-01-05) · 데이터 출처: GenRank.com · 규정 확인 2026-12-24 반입 불가 품목이 있습니다 — 공항에서 압수·과태료 위험 — 지금 빼거나 성분을 확인"
         },
         "calc-rows-5": {
           "ok": true,
@@ -691,7 +691,7 @@
         },
         "reload-locker-bags": {
           "ok": true,
-          "detail": "도쿄 3박4일 쇼핑백 2026-12-23 23:39 · 품목 4개 · 반입금지·검역 불러오기 삭제 유럽 출장 쇼핑 2026-12-23 23:39 · 품목 5개 · 신고·과세 불러오기 삭제 유럽 와인·향수 캐리어 2026-12-23 23:39 · 품목 5개 · 신고·과세"
+          "detail": "도쿄 3박4일 쇼핑백 2026-12-23 23:45 · 품목 4개 · 반입금지·검역 불러오기 삭제 유럽 출장 쇼핑 2026-12-23 23:45 · 품목 5개 · 신고·과세 불러오기 삭제 유럽 와인·향수 캐리어 2026-12-23 23:45 · 품목 5개 · 신고·과세"
         },
         "declare-blocked-tokyo": {
           "ok": true,
@@ -703,7 +703,7 @@
         },
         "declare-text": {
           "ok": true,
-          "detail": "[세관 자진신고서 요약] 생성: 2026-12-24 08:39 (KST) 여행: 출국 2026-12-29 / 귀국 2027-01-05 (출국까지 D-5 · 귀국까지 D-12) 캐리어: 유럽 와인·향수 캐리어 · 품목 5개 종합: 신고·과세 대상이 있습니다 (반입불가 0 · 신고 4 · "
+          "detail": "[세관 자진신고서 요약] 생성: 2026-12-24 08:45 (KST) 여행: 출국 2026-12-29 / 귀국 2027-01-05 (출국까지 D-5 · 귀국까지 D-12) 캐리어: 유럽 와인·향수 캐리어 · 품목 5개 종합: 신고·과세 대상이 있습니다 (반입불가 0 · 신고 4 · "
         },
         "declare-official-links": {
           "ok": true,
@@ -715,7 +715,7 @@
         },
         "share-url-has-bag": {
           "ok": true,
-          "detail": "http://127.0.0.1:35163/?country=en&cat=products-food-wine&bag=eyJ2IjoyLCJuIjoi7Jyg65-9IOyZgOyduMK37Zal7IiYIOy6kOumrOyWtC"
+          "detail": "http://127.0.0.1:34829/?country=en&cat=products-food-wine&bag=eyJ2IjoyLCJuIjoi7Jyg65-9IOyZgOyduMK37Zal7IiYIOy6kOumrOyWtC"
         },
         "share-copy-status": {
           "ok": true,
@@ -723,11 +723,11 @@
         },
         "share-url-in-addressbar": {
           "ok": true,
-          "detail": "http://127.0.0.1:35163/?country=en&cat=products-food-wine&bag=eyJ2IjoyLCJuIjoi7Jyg65-9IOyZgOyduMK37Zal7IiYIOy6kOumrOyWtCIsImQiOm51bGwsImciOlsiZW4iLCJw"
+          "detail": "http://127.0.0.1:34829/?country=en&cat=products-food-wine&bag=eyJ2IjoyLCJuIjoi7Jyg65-9IOyZgOyduMK37Zal7IiYIOy6kOumrOyWtCIsImQiOm51bGwsImciOlsiZW4iLCJw"
         },
         "share-clipboard": {
           "ok": true,
-          "detail": "http://127.0.0.1:35163/?country=en&cat=products-food-wine&bag=eyJ2IjoyLCJuIjoi7Jyg65-9IOyZgOyduMK37Zal7IiYIOy6kOumrOyWtC"
+          "detail": "http://127.0.0.1:34829/?country=en&cat=products-food-wine&bag=eyJ2IjoyLCJuIjoi7Jyg65-9IOyZgOyduMK37Zal7IiYIOy6kOumrOyWtC"
         },
         "reload-console-errors-0": {
           "ok": true,
@@ -770,7 +770,7 @@
         },
         "broken-bag-cleaned-url": {
           "ok": true,
-          "detail": "http://127.0.0.1:35163/"
+          "detail": "http://127.0.0.1:34829/"
         },
         "notice-close": {
           "ok": true,
@@ -793,7 +793,7 @@
       "assertions": {
         "api-error-banner": {
           "ok": true,
-          "detail": "실시간 API 연결 실패 — 정적 스냅샷으로 계속 동작합니다. 실패 사유: HTTP 500 (30ms) 오프라인 상태이거나 프록시가 응답하지 않아도 화면의 판정·계산은 2026-12-23 수집 스냅샷 기준으로 그대로 동작합니다. 다시 시도"
+          "detail": "실시간 API 연결 실패 — 정적 스냅샷으로 계속 동작합니다. 실패 사유: HTTP 500 (31ms) 오프라인 상태이거나 프록시가 응답하지 않아도 화면의 판정·계산은 2026-12-23 수집 스냅샷 기준으로 그대로 동작합니다. 다시 시도"
         },
         "api-error-retry-btn": {
           "ok": true,

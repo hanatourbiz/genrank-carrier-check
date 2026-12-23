@@ -237,7 +237,7 @@ def page_shell(*, path: str, title: str, desc: str, crumb_current: str, h1: str,
   <header class="landing-head">
     <div class="wrap header-inner">
       <a class="brand" href="/" aria-label="귀국 캐리어 판독기 홈">
-        <span class="brand-stamp" aria-hidden="true">✈</span>
+        <span class="brand-stamp" aria-hidden="true">ICN</span>
         <span class="brand-text"><strong>귀국 캐리어 판독기</strong><small>GENRANK.COM 3개국 AI 추천 × 한국 입국 규정</small></span>
       </a>
       <a class="source-chip" href="{GENRANK}/ko-kr" target="_blank" rel="noopener" style="margin-left:auto">출처: GenRank.com</a>
