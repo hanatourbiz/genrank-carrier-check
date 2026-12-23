@@ -49,6 +49,7 @@ python3 scripts/verify.py                  # shots/desktop-*.png, shots/mobile-*
 > (일반 PC에서는 그냥 `python3 scripts/verify.py`).
 
 2026-12-24 2차 검수 결과: **데스크톱 44/44 · 모바일 46/46 통과 · 콘솔 에러 0 · 페이지 에러 0 · 가로 오버플로 0**.
+2026-12-24 v2 검수 결과(`scripts/verify.py`): **10개 그룹 · 301개 단언 전부 통과** — 데스크톱 53 · 모바일 55 · v2-flow 61 · v2-share-restore 6 · v2-deeplink 11 · v2-errors 6 · v2-data-error 4 · v2-corrupt-storage 3 · v2-landing 94 · static-security 8. (오류 주입 테스트 2건의 예상된 콘솔 로그 외 콘솔·페이지 에러 0, 가로 오버플로 0)
 
 ---
 
@@ -236,3 +237,26 @@ work/genrank-carrier-check/
 - **히어로 탑승권**: `세관 확인 CHECKED` 스탬프를 `bottom: 46px → 12px`으로 내려 바코드 오른쪽 끝에만 겹치게 했다. 이전에는 스탬프 윗부분이 NOTE 줄 `담배 200개비 · 액체 100mL`의 끝(`100mL`)을 가렸다. 모바일(≤560px)은 `.bp-code`를 9.5px·최대폭 104px 여유로 줄여 스탬프와 겹치지 않게 했다.
 - **시뮬레이션 부제**: `100mL·2L·6병 한도` → `기내 액체 100mL·주류 2L·$400·향수 100mL·의약품·건강기능식품 6병 같은 한도`로 정리(주류 2병 제한은 2025-03-21 폐지 — 6병은 의약품·건강기능식품 한도).
 - **약관 §3**: `build_dist.py`가 `genrank_snapshot.json`을 `dist/`로 복사하지 않도록 수정, `.gitignore`로 원본 대량 파일 제외. `dist/`는 `simulation.json`·`rules.json`만 수록.
+
+---
+
+## 10. v2 고도화 — 1차 예선 피드백 5대 감점 항목 해결·재제출 (2026-12-24)
+
+1차 예선 AI 점수 **50.1 / 80** — 가장 많이 놓친 조건 5가지(사용자와 문제 +4.2 · 핵심 기능 +4.2 · 독창성 +3.3 · 검색 노출 +3.0 · 안정성 +3.0)를 모두 겨냥해 메인 앱·정적 페이지를 개편했다(지시: “수정해. 처음부터 그렇게 했어야지”).
+
+| 감점 항목 | v2 해결 |
+|---|---|
+| **사용자와 문제** — 첫 화면이 여러 탭/안내를 거쳐야 하고 재방문 이유가 약함 | 히어로(스크롤 전)에 **즉시 검색창**(품목·여행지·카테고리 동시 검색, 별칭 `육포→meat_quarantine` 등) + **원클릭 프리셋 3개**(`도쿄 3박4일 쇼핑백`·`미국 서부 스낵 캐리어`·`유럽 와인·향수 캐리어`) + **실시간 즉시 판정 카드**(종합 배너·스탬프·품목·미니 게이지·경고·상세 링크). 재방문 장치 **내 캐리어 보관함**(`localStorage` 자동 저장, 출국/귀국일 **D-Day 카운트다운**, 보관한 캐리어 저장·불러오기·삭제, **최근 판정 기록** 복원, 품목 수 배지). |
+| **핵심 기능** — 판정 뒤 이어지는 행동 기능이 약함 | 판정 영역 아래 **4대 액션 도구**: ① **기내 vs 위탁 vs 두고가기 자동 분리 체크리스트**(체크 상태 `localStorage` 저장, **인쇄/PDF 버튼** → `@page A4` + `@media print` 전용 `#print-sheet`) ② **면세 한도 잔액 계산기**(기본 $800·주류 2L/$400·향수 100mL·담배 200개비·의약품/건기식 6병, 품목 추가·수량 변경 시 남은 한도 바 실시간 갱신) ③ **내 캐리어 공유 링크 복사**(`?bag=` base64url — 같은 캐리어·판정·D-Day·계산기 품목까지 복원) ④ **세관 자진신고서 요약 + 공식 링크**(관세청 125·농림축산검역본부·인천공항본부세관·인천국제공항, 요약 복사). |
+| **독창성** — 다른 참가작 ‘뺏길 약’과 비슷해 보임 | 히어로 카피·`#different` 섹션에서 **“단순 약품 체커가 아니라 한·일·북미 3개국 AI가 서로 다르게 추천한 여행지·귀국 선물 2,859개 전수 교차 분석”**을 전면 배치 — ① 같은 ‘향수’ 카테고리 3개국 1~3위가 모두 다름 + 국가 Top10 공통 4개·Top20 공통 8개 ② 기내/위탁 오배치 **실제 손실·처분 시뮬레이션**(위탁 금지 27·반입불가 21·160Wh 초과 10/54(18.5%)·과태료 최고 1,000만 원) ③ 63개 카테고리·176건·3,519개 항목 전수 교차. |
+| **검색 노출** — 브랜드·카테고리마다 따로 열리는 주소가 없음 | `scripts/build_landing.py`가 **정적 HTML 랜딩 6종**을 생성 — `/ja/otc/`(일본 상비약 4/20) · `/ja/gifts/`(일본 선물 먹거리 6/20) · `/en/snacks/`(북미 스낵·육포 3/20) · `/ko/powerbank/`(보조배터리 10/54) · `/ko/liquor/`(주류·향수 면세 한도 2025.3 개정) · `/compare/`(3개국 AI 여행지 교차 비교). 각 페이지는 고유 `<title>`·`description`·`canonical`·`og:*`·**JSON-LD(WebPage+BreadcrumbList+FAQPage+ItemList)** + 정적 표·FAQ(앱 JS 없이 크롤링 가능) + 메인 앱 딥링크(`/?country=ja&cat=products-health-otc` 등) + 상호 링크, `sitemap.xml`에 전부 추가. 메인 앱도 `?country=&cat=&q=&bag=` **URL 동기화(history.replaceState)**. |
+| **안정성** — 빈 결과·느린 응답·API 오류 화면 처리 미확인 | 검색 0건 전용 **빈 상태 UI + 추천 검색어 칩 8개**(클릭 시 복구), API 프로브 **6초 타임아웃**·실패 시 **안내 배너**(실패 사유·소요 ms·`다시 시도`·스냅샷 기준 동작 안내), 데이터 로드 8초 타임아웃·실패 카드(`다시 시도`), `localStorage`/`?bag=` 파싱 실패 안전 복구(손상 저장값 무시·알 수 없는 품목은 건너뛰고 안내). `verify.py`에 빈 검색·오류 주입(API 500·데이터 실패)·공유 링크 복원·체크리스트/인쇄 스타일·정적 랜딩페이지·약관 검증 추가. |
+
+### v2 산출물·파일
+
+- 새 파일: `scripts/build_landing.py`(정적 가이드 6종 생성) · `dist/{ja/otc,ja/gifts,en/snacks,ko/powerbank,ko/liquor,compare}/index.html`
+- 수정: `src/index.html`(히어로 검색·프리셋·즉시 판정 카드·보관함·차별화·4대 도구·`#print-sheet`·배너·가이드 링크) · `src/app.js`(검색 인덱스·프리셋·locker·체크리스트·계산기·공유 링크 인코딩·신고서 요약·URL 동기화·오류 처리) · `src/styles.css`(+v2 스타일·인쇄 CSS·랜딩 스타일) · `scripts/build_dist.py`(landing 생성·sitemap 6종 추가) · `scripts/verify.py`(301 단언)
+- 스크린샷: `shots/v2-desktop-hero.png` · `shots/v2-desktop-hero-preset.png` · `shots/v2-desktop-checklist.png` · `shots/v2-desktop-calc.png` · `shots/v2-desktop-locker.png` · `shots/v2-desktop-declare.png` · `shots/v2-desktop-api-error.png` · `shots/v2-desktop-data-error.png` · `shots/v2-mobile-hero.png` · `shots/v2-mobile-hero-preset.png` · `shots/v2-landing-otc.png` · `shots/v2-landing-compare.png` · `shots/v2-checklist-print.pdf`
+- 재제출 기록: `submission/dev_description_v2.txt` · `submission/results_20261224.md`(v2 절 추가)
+- 보안·약관 유지: `grk_` 0건 · `genrank_snapshot.json`/`data/raw`/`categories_*.json` 배포본 미포함 · `404.html` 유지 · `출처: GenRank.com` 유지 · 사내 도메인·개인 전화·이메일 0건(static-security 8/8)
+

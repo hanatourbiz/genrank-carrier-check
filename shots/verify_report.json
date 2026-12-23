@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-24 06:12:24",
+  "generated_at": "2026-12-24 08:39:53",
   "results": [
     {
       "tag": "desktop",
@@ -10,11 +10,31 @@
       "assertions": {
         "title": {
           "ok": true,
-          "detail": "귀국 캐리어 판독기 — AI 추천 여행지·선물, 한국 입국 세관·검역·기내 반입 판정"
+          "detail": "귀국 캐리어 판독기 — 3개국 AI 추천 2,859개 전수 교차 분석 · 한국 입국 세관·검역·기내 반입 판정"
         },
         "hero-h1": {
           "ok": true,
-          "detail": "AI가 추천한 귀국 선물,\n공항에서 뺏길까?"
+          "detail": "AI가 추천한 귀국 선물, 공항에서 뺏길까?"
+        },
+        "hero-search-visible": {
+          "ok": true,
+          "detail": "{'x': 107, 'y': 387.03125, 'width': 518.359375, 'height': 41.109375}"
+        },
+        "hero-presets-visible": {
+          "ok": true,
+          "detail": "{'x': 74, 'y': 445.140625, 'width': 619.359375, 'height': 37.046875}"
+        },
+        "hero-instant-card-visible": {
+          "ok": true,
+          "detail": "{'x': 719.359375, 'y': 91, 'width': 486.625, 'height': 183.796875}"
+        },
+        "hero-preset-labels": {
+          "ok": true,
+          "detail": "원클릭 프리셋 🧳 도쿄 3박4일 쇼핑백 🥓 미국 서부 스낵 캐리어 🍷 유럽 와인·향수 캐리어"
+        },
+        "instant-card-empty": {
+          "ok": true,
+          "detail": "실시간 즉시 판정 카드 D-Day 미설정  EMPTY BAG  검색하거나 프리셋을 누르면 바로 판정합니다  ‘도쿄 3박4일 쇼핑백’을 누르면 담기·판정·게이지가 1초 만에 갱신됩니다.  담은 캐리어는 내 캐리어 보관함에 자동 저장됩니다."
         },
         "hook-numbers": {
           "ok": true,
@@ -35,6 +55,18 @@
         "bp-mini-hidden-desktop": {
           "ok": true,
           "detail": "bp-mini hidden on desktop"
+        },
+        "diff-section": {
+          "ok": true,
+          "detail": "✦ ‘뺏길 약’이 아니라 — 한·일·북미 3개국 AI 추천 전수 교차 분석  같은 질문인데 나라별 AI가 무엇을 다르게 추천하는지, 기내·위탁을 잘못 넣었을 때 공항에서 무엇을 잃는지까지 시뮬레이션합니다.  01 같은 질문, 다른 나라 AI의 답  한국·일본·북미 AI에게 같은 카테고리를 물어도 1위가 갈립니다. 3개국 추천을 나란히 비교하고, 국가 순위는"
+        },
+        "locker-section": {
+          "ok": true,
+          "detail": "◷ 내 캐리어 보관함 0개  담은 캐리어는 이 기기에 자동 저장됩니다. 출국·귀국일을 넣으면 D-Day를 세고, 최근 판정 기록을 눌러 그대로 되돌릴 수 있습니다. 공유 링크로 다른 기기에서도 열 수 있습니다.  여행 D-Day 출국일 귀국일 출국일·귀국일을 입력하면 "
+        },
+        "guides-links": {
+          "ok": true,
+          "detail": "주제별 가이드 — 검색엔진·공유용 정적 페이지 일본 상비약 한국 입국 반입 체크 — 상비약 Top20 중 4개(20%) 반입 제한 성분 일본 선물 먹거리 검역 반입 체크 — Top20 중 6개(30%) 확인 대상 북미 스낵·육포 반입 체크 — Top20 중 3개(15%) 육포 검역 반입금지 보조배터리·파워스테이션 기내 반입 체크 — 160Wh 초과 10/5"
         },
         "no-horizontal-overflow-top": {
           "ok": true,
@@ -120,6 +152,10 @@
           "ok": true,
           "detail": "면세 한도 게이지 기본 면세 $800 $0 / $800 해외(국내외 면세점 포함) 취득 물품 합계 · 주류·향수·담배는 별도 면세 주류 2L · $400 2,250mL / 2,000mL · $0 / $400 총 2L·$400 이하(2025-03-21 병수 제한 폐지) · 만 19세 미만 면세 없음 향수 100mL 150mL / 100mL 100mL(100g"
         },
+        "instant-card-live": {
+          "ok": true,
+          "detail": "실시간 즉시 판정 카드 D-Day 미설정 일본 시나리오 (주류·향수·松阪牛·パブロン) 품목 6개 · D-Day 미설정 반입 불가 품목이 있습니다 공항에서 압수·과태료 위험 — 지금 빼거나 성분을 확인하세요 2 반입불가 2 신고 신고 獺祭 純米大吟醸 45 ×3 신고 SHIRO サボン オードパルファン ×1 반입불가 松阪牛 ×"
+        },
         "no-horizontal-overflow-verdict": {
           "ok": true,
           "detail": "overflow=0px"
@@ -197,11 +233,31 @@
       "assertions": {
         "title": {
           "ok": true,
-          "detail": "귀국 캐리어 판독기 — AI 추천 여행지·선물, 한국 입국 세관·검역·기내 반입 판정"
+          "detail": "귀국 캐리어 판독기 — 3개국 AI 추천 2,859개 전수 교차 분석 · 한국 입국 세관·검역·기내 반입 판정"
         },
         "hero-h1": {
           "ok": true,
-          "detail": "AI가 추천한 귀국 선물,\n공항에서 뺏길까?"
+          "detail": "AI가 추천한 귀국 선물, 공항에서 뺏길까?"
+        },
+        "hero-search-visible": {
+          "ok": true,
+          "detail": "{'x': 45.203125, 'y': 363, 'width': 267.796875, 'height': 39.484375}"
+        },
+        "hero-presets-visible": {
+          "ok": true,
+          "detail": "{'x': 14, 'y': 418.484375, 'width': 362, 'height': 147.5625}"
+        },
+        "hero-instant-card-visible": {
+          "ok": true,
+          "detail": "{'x': 14, 'y': 671.34375, 'width': 362, 'height': 228.59375}"
+        },
+        "hero-preset-labels": {
+          "ok": true,
+          "detail": "원클릭 프리셋 🧳 도쿄 3박4일 쇼핑백 🥓 미국 서부 스낵 캐리어 🍷 유럽 와인·향수 캐리어"
+        },
+        "instant-card-empty": {
+          "ok": true,
+          "detail": "실시간 즉시 판정 카드 D-Day 미설정  EMPTY BAG  검색하거나 프리셋을 누르면 바로 판정합니다  ‘도쿄 3박4일 쇼핑백’을 누르면 담기·판정·게이지가 1초 만에 갱신됩니다.  담은 캐리어는 내 캐리어 보관함에 자동 저장됩니다."
         },
         "hook-numbers": {
           "ok": true,
@@ -222,6 +278,18 @@
         "bp-mini-visible": {
           "ok": true,
           "detail": "compact boarding pass on first screen"
+        },
+        "diff-section": {
+          "ok": true,
+          "detail": "✦ ‘뺏길 약’이 아니라 — 한·일·북미 3개국 AI 추천 전수 교차 분석  같은 질문인데 나라별 AI가 무엇을 다르게 추천하는지, 기내·위탁을 잘못 넣었을 때 공항에서 무엇을 잃는지까지 시뮬레이션합니다.  01 같은 질문, 다른 나라 AI의 답  한국·일본·북미 AI에게 같은 카테고리를 물어도 1위가 갈립니다. 3개국 추천을 나란히 비교하고, 국가 순위는"
+        },
+        "locker-section": {
+          "ok": true,
+          "detail": "◷ 내 캐리어 보관함 0개  담은 캐리어는 이 기기에 자동 저장됩니다. 출국·귀국일을 넣으면 D-Day를 세고, 최근 판정 기록을 눌러 그대로 되돌릴 수 있습니다. 공유 링크로 다른 기기에서도 열 수 있습니다.  여행 D-Day 출국일 귀국일 출국일·귀국일을 입력하면 "
+        },
+        "guides-links": {
+          "ok": true,
+          "detail": "주제별 가이드 — 검색엔진·공유용 정적 페이지 일본 상비약 한국 입국 반입 체크 — 상비약 Top20 중 4개(20%) 반입 제한 성분 일본 선물 먹거리 검역 반입 체크 — Top20 중 6개(30%) 확인 대상 북미 스낵·육포 반입 체크 — Top20 중 3개(15%) 육포 검역 반입금지 보조배터리·파워스테이션 기내 반입 체크 — 160Wh 초과 10/5"
         },
         "no-horizontal-overflow-top": {
           "ok": true,
@@ -307,6 +375,10 @@
           "ok": true,
           "detail": "면세 한도 게이지 기본 면세 $800 $0 / $800 해외(국내외 면세점 포함) 취득 물품 합계 · 주류·향수·담배는 별도 면세 주류 2L · $400 2,250mL / 2,000mL · $0 / $400 총 2L·$400 이하(2025-03-21 병수 제한 폐지) · 만 19세 미만 면세 없음 향수 100mL 150mL / 100mL 100mL(100g"
         },
+        "instant-card-live": {
+          "ok": true,
+          "detail": "실시간 즉시 판정 카드 D-Day 미설정 일본 시나리오 (주류·향수·松阪牛·パブロン) 품목 6개 · D-Day 미설정 반입 불가 품목이 있습니다 공항에서 압수·과태료 위험 — 지금 빼거나 성분을 확인하세요 2 반입불가 2 신고 신고 獺祭 純米大吟醸 45 ×3 신고 SHIRO サボン オードパルファン ×1 반입불가 松阪牛 ×"
+        },
         "no-horizontal-overflow-verdict": {
           "ok": true,
           "detail": "overflow=0px"
@@ -378,6 +450,838 @@
         "page-errors-0": {
           "ok": true,
           "detail": ""
+        }
+      },
+      "consoleErrors": [],
+      "pageErrors": []
+    },
+    {
+      "tag": "v2-share-restore",
+      "assertions": {
+        "share-restores-items": {
+          "ok": true,
+          "detail": "4"
+        },
+        "share-restores-banner": {
+          "ok": true,
+          "detail": "신고·과세 대상이 있습니다 자진신고 시 관세 30% 경감(20만 원 한도) · 미신고 적발 시 40% 가산세 4 신고"
+        },
+        "share-restores-bag-name": {
+          "ok": true,
+          "detail": "실시간 즉시 판정 카드 출국 D-5 유럽 와인·향수 캐리어 품목 5개 · 출국 D-5 신고·과세 대상이 있습니다 자진신고 시 관세 30% 경감(20만 원 한도) · 미신고 적발 시 40% 가산세 4 신고 신고 Veu"
+        },
+        "share-restores-dday": {
+          "ok": true,
+          "detail": "출국까지 D-5 · 귀국까지 D-12 오늘 2026-12-24 기준 (Asia/Seoul)"
+        },
+        "share-restores-calc-extra": {
+          "ok": true,
+          "detail": "calc extra empty"
+        },
+        "share-restores-console": {
+          "ok": true,
+          "detail": "[]"
+        }
+      },
+      "consoleErrors": [],
+      "pageErrors": []
+    },
+    {
+      "tag": "v2-flow",
+      "assertions": {
+        "search-results-meat": {
+          "ok": true,
+          "detail": "‘육포’ 검색 결과 8개 출처: GenRank.com 농심 육포깡 한국 AI #19 · 스낵·과자 주의·조건부 육포맛 스낵 — 성분 확인 — 이름에 '육포'가 든 스낵 — 실제 육포·쇠고기 가공 성분이 있으면 축산물 검역 대상(수출국 검역증명서 없는 육가공품은 반입 불가), 가열·가공 조미료 성분뿐이면 반입 가능. 성분표 확인 ＋ 담기 Jack Link’s"
+        },
+        "search-url-q": {
+          "ok": true,
+          "detail": "http://127.0.0.1:35163/?q=%EC%9C%A1%ED%8F%AC"
+        },
+        "search-empty-state": {
+          "ok": true,
+          "detail": "‘zzzz없는검색어’ 검색 결과가 없습니다. 추천 검색어로 바로 찾아보세요. 육포 보조배터리 향수 パブロン 와인 치즈 도쿄 상비약"
+        },
+        "search-chip-recover": {
+          "ok": true,
+          "detail": "chip restored results"
+        },
+        "search-add-to-cart": {
+          "ok": true,
+          "detail": "1"
+        },
+        "search-add-instant": {
+          "ok": true,
+          "detail": "실시간 즉시 판정 카드 D-Day 미설정 내 캐리어 품목 1개 · D-Day 미설정 주의·조건부 배치(기내/위탁)·한도·성분을 확인하세요 1 주의 주의 농심 육포깡 ×1 기본 $800 $0 주류 2L 0mL 향수 100mL 0mL 보조배터리 0개 ③ 판정 상세 보기 ↓ 공유 링크 복사"
+        },
+        "search-add-result-marked": {
+          "ok": true,
+          "detail": "in-cart state in results"
+        },
+        "preset-tokyo-card": {
+          "ok": true,
+          "detail": "실시간 즉시 판정 카드 D-Day 미설정 도쿄 3박4일 쇼핑백 품목 4개 · D-Day 미설정 반입 불가 품목이 있습니다 공항에서 압수·과태료 위험 — 지금 빼거나 성분을 확인하세요 2 반입불가 2 주의 주의 獺祭 純米大吟醸 45 ×1 주의 SHIRO サボン オードパルファン ×1 반입불가 松阪牛 ×1 반입불가 パブロンSゴールドW ×1 기본 $800 $18 주류 2L 720mL 향수 100mL"
+        },
+        "preset-tokyo-items": {
+          "ok": true,
+          "detail": "4"
+        },
+        "preset-tokyo-locker-bag": {
+          "ok": true,
+          "detail": "도쿄 3박4일 쇼핑백 2026-12-23 23:39 · 품목 4개 · 반입금지·검역 불러오기 삭제"
+        },
+        "preset-tokyo-history": {
+          "ok": true,
+          "detail": "2"
+        },
+        "locker-badge-count": {
+          "ok": true,
+          "detail": "4개"
+        },
+        "preset-url-country": {
+          "ok": true,
+          "detail": "http://127.0.0.1:35163/?country=ja"
+        },
+        "preset-uswest-card": {
+          "ok": true,
+          "detail": "실시간 즉시 판정 카드 D-Day 미설정 미국 서부 스낵 캐리어 품목 6개 · D-Day 미설정 반입 불가 품목이 있습니다 공항에서 압수·과태료 위험 — 지금 빼거나 성분을 확인하세요 3 반입불가 1 주의 1 통과 반입불가 Jack Link’s ×1 반입불가 Delsym ×1 반입불가 Jackery Explorer 1000 v2 ×1 통과 Anker Prime 100W GaN Wall Cha"
+        },
+        "preset-uswest-items": {
+          "ok": true,
+          "detail": "5"
+        },
+        "preset-europe-card": {
+          "ok": true,
+          "detail": "실시간 즉시 판정 카드 D-Day 미설정 유럽 와인·향수 캐리어 품목 5개 · D-Day 미설정 신고·과세 대상이 있습니다 자진신고 시 관세 30% 경감(20만 원 한도) · 미신고 적발 시 40% 가산세 4 신고 신고 Veuve Clicquot Yellow Label ×2 신고 Whispering Angel ×1 신고 Bleu de Chanel ×1 신고 Dior Sauvage Elixir"
+        },
+        "preset-europe-warn": {
+          "ok": true,
+          "detail": "주의 안내 주류 2,250mL — 면세 2L 초과 주류 면세는 총 2L·$400 이하(2025-03-21 병수 제한 폐지). 초과 구간은 신고·과세 대상이며 자진신고 시 관세 30%를 경감(20만 원 한도)받습니다. 미신고 적발 시 40% 가산세(2년 내 2회 이상 60%). 향수 160mL — 면세 100mL 초과 향수 별도 면세는 100mL(100g·3.4oz) 이하입니다. 초과 시 전체"
+        },
+        "preset-europe-lang": {
+          "ok": true,
+          "detail": "en tab selected"
+        },
+        "url-sync-cat": {
+          "ok": true,
+          "detail": "http://127.0.0.1:35163/?country=en&cat=products-food-snacks"
+        },
+        "url-sync-q": {
+          "ok": true,
+          "detail": "http://127.0.0.1:35163/?country=en&cat=products-food-snacks&q=%ED%96%A5%EC%88%98"
+        },
+        "locker-dday": {
+          "ok": true,
+          "detail": "출국까지 D-5 · 귀국까지 D-12 오늘 2026-12-24 기준 (Asia/Seoul)"
+        },
+        "instant-dday": {
+          "ok": true,
+          "detail": "실시간 즉시 판정 카드 출국 D-5 유럽 와인·향수 캐리어 품목 5개 · 출국 D-5 신고·과세 대상이 있습니다 자진신고 시 관세 30% 경감(20만 원 한도) · 미신고 적발 시 40% 가산세 4 신고 신고 Veu"
+        },
+        "locker-save": {
+          "ok": true,
+          "detail": "유럽 출장 쇼핑 2026-12-23 23:39 · 품목 5개 · 신고·과세 불러오기 삭제 유럽 와인·향수 캐리어 2026-12-23 23:39 · 품목 5개 · 신고·과세 불러오기 삭제 미국 서부 스낵 캐리어 2026-12-23 23:39 · 품목 6개 · 반입금지·검역 불러오기 삭제 도쿄 3박4일 쇼핑백 2026-12-23 23:39 · 품목 4개 · 반"
+        },
+        "locker-bags-count": {
+          "ok": true,
+          "detail": "4"
+        },
+        "cart-cleared": {
+          "ok": true,
+          "detail": "empty"
+        },
+        "locker-load-restore": {
+          "ok": true,
+          "detail": "4"
+        },
+        "history-entries": {
+          "ok": true,
+          "detail": "4"
+        },
+        "history-restore": {
+          "ok": true,
+          "detail": "4"
+        },
+        "checklist-3cols": {
+          "ok": true,
+          "detail": "3"
+        },
+        "checklist-groups": {
+          "ok": true,
+          "detail": "① 기내 가방 0  기내 전용·위탁 불가 (보조배터리 등)  기내 전용 품목이 없습니다.  ② 위탁 캐리어 2  위탁(캐리어) · 기내·위탁 모두 가능  獺祭 純米大吟醸 45 ×1 위탁(캐리어) SHIRO サボン オードパルファン ×1 위탁(캐리어) ③ 두고가기·확인 2  반입 불가·검역 반입금지·성분 확인  松阪牛 ×1 반입불가 パブロンSゴールドW ×1 반"
+        },
+        "checklist-leave-prohibited": {
+          "ok": true,
+          "detail": "③ 두고가기·확인 2  반입 불가·검역 반입금지·성분 확인  松阪牛 ×1 반입불가 パブロンSゴールドW ×1 반입불가"
+        },
+        "checklist-check-alcohol": {
+          "ok": true,
+          "detail": "② 위탁 캐리어 2  위탁(캐리어) · 기내·위탁 모두 가능  獺祭 純米大吟醸 45 ×1 위탁(캐리어) SHIRO サボン オードパルファン ×1 위탁(캐리어)"
+        },
+        "checklist-progress": {
+          "ok": true,
+          "detail": "0/4 체크 -> 1/4 체크"
+        },
+        "checklist-ls-saved": {
+          "ok": true,
+          "detail": "{'uogcpb': True}"
+        },
+        "print-css-a4": {
+          "ok": true,
+          "detail": "@page rule with size A4"
+        },
+        "print-sheet-body-child": {
+          "ok": true,
+          "detail": "direct body child"
+        },
+        "print-sheet-visible": {
+          "ok": true,
+          "detail": "print sheet visible under print media"
+        },
+        "print-header-hidden": {
+          "ok": true,
+          "detail": "site header hidden under print media"
+        },
+        "print-sheet-content": {
+          "ok": true,
+          "detail": "귀국 캐리어 체크리스트 — 도쿄 3박4일 쇼핑백 생성 2026-12-24 08:39 · 여행 D-Day: 출국까지 D-5 · 귀국까지 D-12 (출국 2026-12-29 / 귀국 2027-01-05) · 데이터 출처: GenRank.com · 규정 확인 2026-12-24 반입 불가 품목이 있습니다 — 공항에서 압수·과태료 위험 — 지금 빼거나 성분을 확인"
+        },
+        "calc-rows-5": {
+          "ok": true,
+          "detail": "5"
+        },
+        "calc-limits": {
+          "ok": true,
+          "detail": "기본 면세 $800 남은 $782 사용 $18 / $800 · 해외취득가격 합계 · 주류·향수·담배·의약품은 별도 면세 주류 2L · $400 남은 1,280mL · $355 사용 720mL · $45 / 2L·$400 (2025-03-21 병수 제한 폐지) 향수 100mL 남은 0mL 사용 100mL / 100mL · 초과 시 전체 가격 과세 담배 200"
+        },
+        "calc-from-cart": {
+          "ok": true,
+          "detail": "기본 면세 $800 남은 $782 사용 $18 / $800 · 해외취득가격 합계 · 주류·향수·담배·의약품은 별도 면세 주류 2L · $400 남은 1,280mL · $355 사용 720mL · $45 / 2L·$400 (2025-03-21 병수 제한 폐지) 향수 100mL 남은 0mL 사용 100mL / 100mL · 초과 시 전체 가격 과세 담배 200개비 남은 200개비 사용 0개비 / 200개비 (궐련 기준) · 전자담배 궐련형 200개비·니코틴용액 20"
+        },
+        "calc-add-item": {
+          "ok": true,
+          "detail": "품은 별도 면세 주류 2L · $400 남은 1,280mL · $355 사용 720mL · $45 / 2L·$400 (2025-03-21 병수 제한 폐지) 향수 100mL 남은 0mL 사용 100mL / 100mL · 초과 시 전체 가격 과세 담배 200개비 남은 0개비 사용 200개비 / 200개비 (궐련 기준) · 전자담배 궐련형 200개비·니코틴용액 20mL·기타유형 110g 의약품·건기식 6병 남은 5병 사용 1병 / 6병 · 초과 시 3개월 복용량 확인"
+        },
+        "calc-qty-change": {
+          "ok": true,
+          "detail": "은 별도 면세 주류 2L · $400 남은 1,280mL · $355 사용 720mL · $45 / 2L·$400 (2025-03-21 병수 제한 폐지) 향수 100mL 남은 0mL 사용 100mL / 100mL · 초과 시 전체 가격 과세 담배 200개비 초과 50개비 사용 250개비 / 200개비 (궐련 기준) · 전자담배 궐련형 200개비·니코틴용액 20mL·기타유형 110g 의약품·건기식 6병 남은 5병 사용 1병 / 6병 · 초과 시 3개월 복용량 확인"
+        },
+        "calc-over-class": {
+          "ok": true,
+          "detail": "1"
+        },
+        "calc-basic-over": {
+          "ok": true,
+          "detail": "기본 면세 $800 초과 $118 사용 $918 / $800 · 해외취득가격 합계 · 주류·향수·담배·의약품은 별도 면세 주류 2L · $400 남은 1,280mL · $355 사용 720mL · $45 / 2L·$400 (2025-03-21 병수 제한 폐지) 향수 100mL 남은 0mL 사용 100mL / 100mL · 초과 시 전체 가격 과세 담배 200개비 초과 50개비 사용 250개비"
+        },
+        "calc-remove": {
+          "ok": true,
+          "detail": "removed"
+        },
+        "reload-cart-persist": {
+          "ok": true,
+          "detail": "4"
+        },
+        "reload-dday-persist": {
+          "ok": true,
+          "detail": "출국까지 D-5 · 귀국까지 D-12 오늘 2026-12-24 기준 (Asia/Seoul)"
+        },
+        "reload-check-persist": {
+          "ok": true,
+          "detail": "1"
+        },
+        "reload-locker-bags": {
+          "ok": true,
+          "detail": "도쿄 3박4일 쇼핑백 2026-12-23 23:39 · 품목 4개 · 반입금지·검역 불러오기 삭제 유럽 출장 쇼핑 2026-12-23 23:39 · 품목 5개 · 신고·과세 불러오기 삭제 유럽 와인·향수 캐리어 2026-12-23 23:39 · 품목 5개 · 신고·과세"
+        },
+        "declare-blocked-tokyo": {
+          "ok": true,
+          "detail": "반입 불가·확인 필요 2건 松阪牛 ×1 — 육류·육가공 검역 반입금지 パブロンSゴールドW ×1 — 성분 반입 제한(디히드로코데인) 면세 범위 내·주의 2건 獺祭 純米大吟醸 45 ×1 — 주류 2L·$400 SHIRO サボン オードパルファン ×1 — 향수 100mL·기내 100mL  자진신고 시 관세 30% 경감(20만 원 한도) · 미신고 적발 시 40% "
+        },
+        "declare-blocks": {
+          "ok": true,
+          "detail": "신고·과세 대상 4건 Veuve Clicquot Yellow Label ×2 — 주류 2,250mL — 2L 초과 (주류 합계 2,250mL > 면세 2L. 초과분은 신고·과세 대상(병수 제한은 2025-03-21 폐지, 용량·금액 기준)) Whispering Angel ×1 — 주류 2,250mL — 2L 초과 (주류 합계 2,250mL > 면세 2L. 초과분은 신고·과세 대상(병수 제한은"
+        },
+        "declare-text": {
+          "ok": true,
+          "detail": "[세관 자진신고서 요약] 생성: 2026-12-24 08:39 (KST) 여행: 출국 2026-12-29 / 귀국 2027-01-05 (출국까지 D-5 · 귀국까지 D-12) 캐리어: 유럽 와인·향수 캐리어 · 품목 5개 종합: 신고·과세 대상이 있습니다 (반입불가 0 · 신고 4 · "
+        },
+        "declare-official-links": {
+          "ok": true,
+          "detail": "['https://www.customs.go.kr', 'tel:125', 'https://www.qia.go.kr', 'https://www2.customs.go.kr/incheon_airport/', 'https://www.airport.kr']"
+        },
+        "declare-copy-toast": {
+          "ok": true,
+          "detail": "자진신고서 요약을 복사했습니다."
+        },
+        "share-url-has-bag": {
+          "ok": true,
+          "detail": "http://127.0.0.1:35163/?country=en&cat=products-food-wine&bag=eyJ2IjoyLCJuIjoi7Jyg65-9IOyZgOyduMK37Zal7IiYIOy6kOumrOyWtC"
+        },
+        "share-copy-status": {
+          "ok": true,
+          "detail": "공유 링크를 복사했습니다 — URL을 열면 같은 캐리어와 판정이 복원됩니다."
+        },
+        "share-url-in-addressbar": {
+          "ok": true,
+          "detail": "http://127.0.0.1:35163/?country=en&cat=products-food-wine&bag=eyJ2IjoyLCJuIjoi7Jyg65-9IOyZgOyduMK37Zal7IiYIOy6kOumrOyWtCIsImQiOm51bGwsImciOlsiZW4iLCJw"
+        },
+        "share-clipboard": {
+          "ok": true,
+          "detail": "http://127.0.0.1:35163/?country=en&cat=products-food-wine&bag=eyJ2IjoyLCJuIjoi7Jyg65-9IOyZgOyduMK37Zal7IiYIOy6kOumrOyWtC"
+        },
+        "reload-console-errors-0": {
+          "ok": true,
+          "detail": ""
+        }
+      },
+      "consoleErrors": [],
+      "pageErrors": []
+    },
+    {
+      "tag": "v2-deeplink",
+      "assertions": {
+        "deeplink-ja-otc": {
+          "ok": true,
+          "detail": "일반의약품 및 상비약 products-health-otc GenRank 2026-11-29 에디션 · v6.1 질문 6개 · 브랜드 89개 일본 AI 인덱스 규정 계열: 의약품·성"
+        },
+        "deeplink-title": {
+          "ok": true,
+          "detail": "귀국 캐리어 판독기 — 3개국 AI 추천 2,859개 전수 교차 분석 · 한국 입국 세관·검역·기내 반입 판정"
+        },
+        "deeplink-en-snacks": {
+          "ok": true,
+          "detail": "1 통과 GenRank 138.6 Lay’s Classic↗ 가공 스낵  가공 스낵 — 검역 대상 아님(면세 $800 합산). 육포·육가공 성분이 들어간 제품은 검역 대상  ＋ 캐리어에 담기 기내·위탁 가능 2 통과"
+        },
+        "deeplink-dest-cat": {
+          "ok": true,
+          "detail": "국가 · 한국 AI 상위 10 / 전체 86개 · GenRank 2026-12-20 측정 · v7.2 · 질문 7개 · 브랜드 86개 · 출처: GenRank.com"
+        },
+        "deeplink-q-prefill": {
+          "ok": true,
+          "detail": "‘パブロン’ 검색 결과 1개 출처: GenRank.com パブロンSゴールドW 일본 AI #9 · 상비약 반입금지·검역 성분 반입 제한(디히드로코데인) — 파브론 시리즈(파브론 골드A·S골드W) — 디히드로코데인(마약"
+        },
+        "broken-bag-notice": {
+          "ok": true,
+          "detail": "공유 링크(?bag=)를 읽을 수 없어 빈 캐리어로 시작했습니다. 링크가 잘렸거나 형식이 올바르지 않습니다. 닫기"
+        },
+        "broken-bag-app-ok": {
+          "ok": true,
+          "detail": "app works with empty bag"
+        },
+        "broken-bag-cleaned-url": {
+          "ok": true,
+          "detail": "http://127.0.0.1:35163/"
+        },
+        "notice-close": {
+          "ok": true,
+          "detail": "closed"
+        },
+        "partial-bag-skip": {
+          "ok": true,
+          "detail": "공유 링크의 품목 1개를 현재 데이터에서 찾지 못해 건너뛰었습니다. 닫기"
+        },
+        "partial-bag-console": {
+          "ok": true,
+          "detail": ""
+        }
+      },
+      "consoleErrors": [],
+      "pageErrors": []
+    },
+    {
+      "tag": "v2-errors",
+      "assertions": {
+        "api-error-banner": {
+          "ok": true,
+          "detail": "실시간 API 연결 실패 — 정적 스냅샷으로 계속 동작합니다. 실패 사유: HTTP 500 (30ms) 오프라인 상태이거나 프록시가 응답하지 않아도 화면의 판정·계산은 2026-12-23 수집 스냅샷 기준으로 그대로 동작합니다. 다시 시도"
+        },
+        "api-error-retry-btn": {
+          "ok": true,
+          "detail": "retry button present"
+        },
+        "api-error-mode-snapshot": {
+          "ok": true,
+          "detail": "GenRank.com API v2 · 정적 스냅샷 모드 (실시간 프록시 미응답 — HTTP 500)"
+        },
+        "api-error-app-still-works": {
+          "ok": true,
+          "detail": "app still usable"
+        },
+        "api-retry-live": {
+          "ok": true,
+          "detail": "GenRank.com API v2 실시간 연결 · 한국 인덱스 week_start 2026-12-20 (Pages Function 프록시)"
+        },
+        "api-banner-hidden-after-retry": {
+          "ok": true,
+          "detail": "banner hidden"
+        }
+      },
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 500 (Internal Server Error)"
+      ],
+      "pageErrors": []
+    },
+    {
+      "tag": "v2-data-error",
+      "assertions": {
+        "data-error-card": {
+          "ok": true,
+          "detail": "데이터를 불러오지 못했습니다  실패 사유: Failed to fetch  data/simulation.json·data/rules.json 요청이 실패했습니다. 네트워크 연결을 확인한 뒤 다시 시도하세요. (오프라인 캐시가 없으면 판정 데이터를 표시할 수 없습니다.)  다시 시도"
+        },
+        "data-error-no-ready": {
+          "ok": true,
+          "detail": "not marked ready while failed"
+        },
+        "data-retry-recovered": {
+          "ok": true,
+          "detail": "recovered after retry"
+        },
+        "data-retry-console": {
+          "ok": true,
+          "detail": "Failed to load resource: net::ERR_FAILED"
+        }
+      },
+      "consoleErrors": [
+        "Failed to load resource: net::ERR_FAILED"
+      ],
+      "pageErrors": []
+    },
+    {
+      "tag": "v2-corrupt-storage",
+      "assertions": {
+        "corrupt-storage-recovers": {
+          "ok": true,
+          "detail": "app booted with clean state"
+        },
+        "corrupt-storage-no-errors": {
+          "ok": true,
+          "detail": ""
+        },
+        "corrupt-storage-search": {
+          "ok": true,
+          "detail": "9"
+        }
+      },
+      "consoleErrors": [],
+      "pageErrors": []
+    },
+    {
+      "tag": "v2-landing",
+      "assertions": {
+        "landing-/ja/otc/-status": {
+          "ok": true,
+          "detail": "status=200"
+        },
+        "landing-/ja/otc/-title": {
+          "ok": true,
+          "detail": "일본 상비약 한국 입국 반입 체크 — 상비약 Top20 중 4개 반입 제한 성분 | 귀국 캐리어 판독기"
+        },
+        "landing-/ja/otc/-desc": {
+          "ok": true,
+          "detail": "len=145"
+        },
+        "landing-/ja/otc/-canonical": {
+          "ok": true,
+          "detail": "https://genrank-carrier-check.pages.dev/ja/otc/"
+        },
+        "landing-/ja/otc/-og": {
+          "ok": true,
+          "detail": "og:url/og:image"
+        },
+        "landing-/ja/otc/-must": {
+          "ok": true,
+          "detail": "[]"
+        },
+        "landing-/ja/otc/-source": {
+          "ok": true,
+          "detail": "source mark"
+        },
+        "landing-/ja/otc/-deeplink": {
+          "ok": true,
+          "detail": "/?country=ja&cat=products-health-otc"
+        },
+        "landing-/ja/otc/-no-appjs": {
+          "ok": true,
+          "detail": "static page without app.js"
+        },
+        "landing-/ja/otc/-h1": {
+          "ok": true,
+          "detail": "1"
+        },
+        "landing-/ja/otc/-rows": {
+          "ok": true,
+          "detail": "20"
+        },
+        "landing-/ja/otc/-jsonld": {
+          "ok": true,
+          "detail": "['WebPage', 'BreadcrumbList', 'FAQPage', 'ItemList']"
+        },
+        "landing-/ja/otc/-faq-visible": {
+          "ok": true,
+          "detail": "4"
+        },
+        "landing-/ja/otc/-related": {
+          "ok": true,
+          "detail": "['/?country=ja&cat=products-health-otc', '/ja/gifts/', '/en/snacks/', '/ko/powerbank/', '/ko/liquor/', '/compare/', '/']"
+        },
+        "landing-/ja/otc/-console": {
+          "ok": true,
+          "detail": ""
+        },
+        "landing-/ja/gifts/-status": {
+          "ok": true,
+          "detail": "status=200"
+        },
+        "landing-/ja/gifts/-title": {
+          "ok": true,
+          "detail": "일본 선물 먹거리 검역 반입 체크 — Top20 중 6개(30%) 확인 대상 | 귀국 캐리어 판독기"
+        },
+        "landing-/ja/gifts/-desc": {
+          "ok": true,
+          "detail": "len=123"
+        },
+        "landing-/ja/gifts/-canonical": {
+          "ok": true,
+          "detail": "https://genrank-carrier-check.pages.dev/ja/gifts/"
+        },
+        "landing-/ja/gifts/-og": {
+          "ok": true,
+          "detail": "og:url/og:image"
+        },
+        "landing-/ja/gifts/-must": {
+          "ok": true,
+          "detail": "[]"
+        },
+        "landing-/ja/gifts/-source": {
+          "ok": true,
+          "detail": "source mark"
+        },
+        "landing-/ja/gifts/-deeplink": {
+          "ok": true,
+          "detail": "/?country=ja&cat=products-food-souvenirs"
+        },
+        "landing-/ja/gifts/-no-appjs": {
+          "ok": true,
+          "detail": "static page without app.js"
+        },
+        "landing-/ja/gifts/-h1": {
+          "ok": true,
+          "detail": "1"
+        },
+        "landing-/ja/gifts/-rows": {
+          "ok": true,
+          "detail": "20"
+        },
+        "landing-/ja/gifts/-jsonld": {
+          "ok": true,
+          "detail": "['WebPage', 'BreadcrumbList', 'FAQPage', 'ItemList']"
+        },
+        "landing-/ja/gifts/-faq-visible": {
+          "ok": true,
+          "detail": "4"
+        },
+        "landing-/ja/gifts/-related": {
+          "ok": true,
+          "detail": "['/?country=ja&cat=products-food-souvenirs', '/ja/otc/', '/en/snacks/', '/ko/powerbank/', '/ko/liquor/', '/compare/', '/']"
+        },
+        "landing-/ja/gifts/-console": {
+          "ok": true,
+          "detail": ""
+        },
+        "landing-/en/snacks/-status": {
+          "ok": true,
+          "detail": "status=200"
+        },
+        "landing-/en/snacks/-title": {
+          "ok": true,
+          "detail": "북미 스낵·육포 한국 반입 체크 — Top20 중 3개(15%) 육포 검역 반입금지 | 귀국 캐리어 판독기"
+        },
+        "landing-/en/snacks/-desc": {
+          "ok": true,
+          "detail": "len=139"
+        },
+        "landing-/en/snacks/-canonical": {
+          "ok": true,
+          "detail": "https://genrank-carrier-check.pages.dev/en/snacks/"
+        },
+        "landing-/en/snacks/-og": {
+          "ok": true,
+          "detail": "og:url/og:image"
+        },
+        "landing-/en/snacks/-must": {
+          "ok": true,
+          "detail": "[]"
+        },
+        "landing-/en/snacks/-source": {
+          "ok": true,
+          "detail": "source mark"
+        },
+        "landing-/en/snacks/-deeplink": {
+          "ok": true,
+          "detail": "/?country=en&cat=products-food-snacks"
+        },
+        "landing-/en/snacks/-no-appjs": {
+          "ok": true,
+          "detail": "static page without app.js"
+        },
+        "landing-/en/snacks/-h1": {
+          "ok": true,
+          "detail": "1"
+        },
+        "landing-/en/snacks/-rows": {
+          "ok": true,
+          "detail": "20"
+        },
+        "landing-/en/snacks/-jsonld": {
+          "ok": true,
+          "detail": "['WebPage', 'BreadcrumbList', 'FAQPage', 'ItemList']"
+        },
+        "landing-/en/snacks/-faq-visible": {
+          "ok": true,
+          "detail": "4"
+        },
+        "landing-/en/snacks/-related": {
+          "ok": true,
+          "detail": "['/?country=en&cat=products-food-snacks', '/ja/otc/', '/ja/gifts/', '/ko/powerbank/', '/ko/liquor/', '/compare/', '/']"
+        },
+        "landing-/en/snacks/-console": {
+          "ok": true,
+          "detail": ""
+        },
+        "landing-/ko/powerbank/-status": {
+          "ok": true,
+          "detail": "status=200"
+        },
+        "landing-/ko/powerbank/-title": {
+          "ok": true,
+          "detail": "보조배터리·파워스테이션 기내 반입 체크 — 160Wh 초과 10/54(18.5%) 반입 불가 | 귀국 캐리어 판독기"
+        },
+        "landing-/ko/powerbank/-desc": {
+          "ok": true,
+          "detail": "len=150"
+        },
+        "landing-/ko/powerbank/-canonical": {
+          "ok": true,
+          "detail": "https://genrank-carrier-check.pages.dev/ko/powerbank/"
+        },
+        "landing-/ko/powerbank/-og": {
+          "ok": true,
+          "detail": "og:url/og:image"
+        },
+        "landing-/ko/powerbank/-must": {
+          "ok": true,
+          "detail": "[]"
+        },
+        "landing-/ko/powerbank/-source": {
+          "ok": true,
+          "detail": "source mark"
+        },
+        "landing-/ko/powerbank/-deeplink": {
+          "ok": true,
+          "detail": "/?country=ko&cat=products-electronics-power"
+        },
+        "landing-/ko/powerbank/-no-appjs": {
+          "ok": true,
+          "detail": "static page without app.js"
+        },
+        "landing-/ko/powerbank/-h1": {
+          "ok": true,
+          "detail": "1"
+        },
+        "landing-/ko/powerbank/-rows": {
+          "ok": true,
+          "detail": "70"
+        },
+        "landing-/ko/powerbank/-jsonld": {
+          "ok": true,
+          "detail": "['WebPage', 'BreadcrumbList', 'FAQPage', 'ItemList']"
+        },
+        "landing-/ko/powerbank/-faq-visible": {
+          "ok": true,
+          "detail": "4"
+        },
+        "landing-/ko/powerbank/-related": {
+          "ok": true,
+          "detail": "['/?country=ko&cat=products-electronics-power', '/ja/otc/', '/ja/gifts/', '/en/snacks/', '/ko/liquor/', '/compare/', '/']"
+        },
+        "landing-/ko/powerbank/-console": {
+          "ok": true,
+          "detail": ""
+        },
+        "landing-/ko/liquor/-status": {
+          "ok": true,
+          "detail": "status=200"
+        },
+        "landing-/ko/liquor/-title": {
+          "ok": true,
+          "detail": "해외 주류·향수 면세 한도 계산 — 주류 2L·$400, 향수 100mL (2025.3 개정) | 귀국 캐리어 판독기"
+        },
+        "landing-/ko/liquor/-desc": {
+          "ok": true,
+          "detail": "len=149"
+        },
+        "landing-/ko/liquor/-canonical": {
+          "ok": true,
+          "detail": "https://genrank-carrier-check.pages.dev/ko/liquor/"
+        },
+        "landing-/ko/liquor/-og": {
+          "ok": true,
+          "detail": "og:url/og:image"
+        },
+        "landing-/ko/liquor/-must": {
+          "ok": true,
+          "detail": "[]"
+        },
+        "landing-/ko/liquor/-source": {
+          "ok": true,
+          "detail": "source mark"
+        },
+        "landing-/ko/liquor/-deeplink": {
+          "ok": true,
+          "detail": "/?country=ko&cat=products-food-wine"
+        },
+        "landing-/ko/liquor/-no-appjs": {
+          "ok": true,
+          "detail": "static page without app.js"
+        },
+        "landing-/ko/liquor/-h1": {
+          "ok": true,
+          "detail": "1"
+        },
+        "landing-/ko/liquor/-rows": {
+          "ok": true,
+          "detail": "40"
+        },
+        "landing-/ko/liquor/-jsonld": {
+          "ok": true,
+          "detail": "['WebPage', 'BreadcrumbList', 'FAQPage', 'ItemList']"
+        },
+        "landing-/ko/liquor/-faq-visible": {
+          "ok": true,
+          "detail": "4"
+        },
+        "landing-/ko/liquor/-related": {
+          "ok": true,
+          "detail": "['/?country=ko&cat=products-food-wine#tool-calc', '/ja/otc/', '/ja/gifts/', '/en/snacks/', '/ko/powerbank/', '/compare/', '/']"
+        },
+        "landing-/ko/liquor/-console": {
+          "ok": true,
+          "detail": ""
+        },
+        "landing-/compare/-status": {
+          "ok": true,
+          "detail": "status=200"
+        },
+        "landing-/compare/-title": {
+          "ok": true,
+          "detail": "한·일·북미 3개국 AI 추천 여행지 교차 비교 — 공통 Top10 4개·Top20 8개 | 귀국 캐리어 판독기"
+        },
+        "landing-/compare/-desc": {
+          "ok": true,
+          "detail": "len=177"
+        },
+        "landing-/compare/-canonical": {
+          "ok": true,
+          "detail": "https://genrank-carrier-check.pages.dev/compare/"
+        },
+        "landing-/compare/-og": {
+          "ok": true,
+          "detail": "og:url/og:image"
+        },
+        "landing-/compare/-must": {
+          "ok": true,
+          "detail": "[]"
+        },
+        "landing-/compare/-source": {
+          "ok": true,
+          "detail": "source mark"
+        },
+        "landing-/compare/-deeplink": {
+          "ok": true,
+          "detail": "/?cat=places-travel-countries"
+        },
+        "landing-/compare/-no-appjs": {
+          "ok": true,
+          "detail": "static page without app.js"
+        },
+        "landing-/compare/-h1": {
+          "ok": true,
+          "detail": "1"
+        },
+        "landing-/compare/-jsonld": {
+          "ok": true,
+          "detail": "['WebPage', 'BreadcrumbList', 'FAQPage', 'ItemList']"
+        },
+        "landing-/compare/-faq-visible": {
+          "ok": true,
+          "detail": "4"
+        },
+        "landing-/compare/-related": {
+          "ok": true,
+          "detail": "['/?cat=places-travel-countries#destinations', '/ja/otc/', '/ja/gifts/', '/en/snacks/', '/ko/powerbank/', '/ko/liquor/', '/']"
+        },
+        "landing-/compare/-console": {
+          "ok": true,
+          "detail": ""
+        },
+        "landing-titles-unique": {
+          "ok": true,
+          "detail": "['일본 상비약 한국 입국 반입 체크 — 상비약 Top20 중 4개 반입 제한 성분 | 귀국 캐리어 판독기', '일본 선물 먹거리 검역 반입 체크 — Top20 중 6개(30%) 확인 대상 | 귀국 캐리어 판독기', '북미 스낵·육포 한국 반입 체크 — Top20 중 3개(15%) 육포 검역 반입금지 | 귀국 캐리어 판독기', '보조배터리·파워스테이션 기내 반입 체크 — 160Wh 초과 10/54(18.5%) 반입 불가 | 귀국 캐리어 판독기', '해외 주류·향수 면세 한도 계산 — 주류 2L·$400, 향수 100mL (2025."
+        },
+        "landing-canonicals-unique": {
+          "ok": true,
+          "detail": "['https://genrank-carrier-check.pages.dev/ja/otc/', 'https://genrank-carrier-check.pages.dev/ja/gifts/', 'https://genrank-carrier-check.pages.dev/en/snacks/', 'https://genrank-carrier-check.pages.dev/ko/powerbank/', 'https://genrank-carrier-check.pages.dev/ko/liquor/', 'https://genrank-carrier-check"
+        },
+        "sitemap-all-landings": {
+          "ok": true,
+          "detail": "<?xml version=\"1.0\" encoding=\"UTF-8\"?> <urlset xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\">   <url><loc>https://genrank-carrier-check.pages.dev/</loc><lastmod>2026-12-23</lastmod><changefreq>w"
+        },
+        "sitemap-main": {
+          "ok": true,
+          "detail": "main url in sitemap"
+        },
+        "robots-sitemap": {
+          "ok": true,
+          "detail": "User-agent: * Allow: /  Sitemap: https://genrank-carrier-check.pages.dev/sitemap.xml "
+        }
+      },
+      "consoleErrors": [],
+      "pageErrors": []
+    },
+    {
+      "tag": "static-security",
+      "assertions": {
+        "dist-no-snapshot": {
+          "ok": true,
+          "detail": "[]"
+        },
+        "dist-no-raw": {
+          "ok": true,
+          "detail": "no raw/categories files"
+        },
+        "dist-no-grk-key": {
+          "ok": true,
+          "detail": "[]"
+        },
+        "src-no-grk-key": {
+          "ok": true,
+          "detail": "[]"
+        },
+        "dist-has-404": {
+          "ok": true,
+          "detail": "404.html present"
+        },
+        "no-company-internal-leak": {
+          "ok": true,
+          "detail": "no internal domains/emails"
+        },
+        "no-plain-personal-phone": {
+          "ok": true,
+          "detail": "no personal phone in dist"
+        },
+        "dist-bundle-size": {
+          "ok": true,
+          "detail": "max=1,491,865"
         }
       },
       "consoleErrors": [],

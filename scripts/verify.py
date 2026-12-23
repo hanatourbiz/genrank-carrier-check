@@ -1,24 +1,67 @@
 #!/usr/bin/env python3
-"""로컬 dist/ 를 띄우고 Playwright(Chromium)로 데스크톱·모바일 검수 + 스크린샷.
+"""로컬 dist/ 를 띄우고 Playwright(Chromium)로 데스크톱·모바일 검수 + v2 기능 검증 + 스크린샷.
 
 사용법: python3 scripts/verify.py [--headed]
-산출물: shots/desktop-*.png, shots/mobile-*.png, shots/verify_report.json
+산출물: shots/desktop-*.png, shots/mobile-*.png, shots/v2-*.png, shots/verify_report.json
 """
 from __future__ import annotations
 
+import datetime
 import functools
 import http.server
 import json
 import os
+import re
 import socketserver
 import threading
 import time
+from urllib.parse import urlparse, parse_qs, unquote
 
 from playwright.sync_api import sync_playwright
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DIST = os.path.join(ROOT, "dist")
 SHOTS = os.path.join(ROOT, "shots")
+SITE = "https://genrank-carrier-check.pages.dev"
+
+LANDINGS = {
+    "/ja/otc/": {
+        "title": "일본 상비약 한국 입국 반입 체크",
+        "must": ["パブロンSゴールドW", "新ルルAゴールドDXα", "イブA錠", "イブクイック頭痛薬DX", "반입금지", "6병", "디히드로코데인"],
+        "deeplink": "/?country=ja&cat=products-health-otc",
+        "min_rows": 20,
+    },
+    "/ja/gifts/": {
+        "title": "일본 선물 먹거리 검역 반입 체크",
+        "must": ["松阪牛", "伊達のくら", "シガール", "검역", "1,000만 원"],
+        "deeplink": "/?country=ja&cat=products-food-souvenirs",
+        "min_rows": 20,
+    },
+    "/en/snacks/": {
+        "title": "북미 스낵·육포 한국 반입 체크",
+        "must": ["Jack Link’s", "Country Archer", "Chomps", "육포", "1,000만 원"],
+        "deeplink": "/?country=en&cat=products-food-snacks",
+        "min_rows": 20,
+    },
+    "/ko/powerbank/": {
+        "title": "보조배터리·파워스테이션 기내 반입 체크",
+        "must": ["160Wh", "Anker SOLIX C1000 Gen 2", "Jackery Explorer 1000 v2", "2026-04-20", "위탁"],
+        "deeplink": "/?country=ko&cat=products-electronics-power",
+        "min_rows": 60,
+    },
+    "/ko/liquor/": {
+        "title": "해외 주류·향수 면세 한도 계산",
+        "must": ["2L", "$400", "100mL", "2025-03-21", "2병", "향수"],
+        "deeplink": "/?country=ko&cat=products-food-wine",
+        "min_rows": 30,
+    },
+    "/compare/": {
+        "title": "한·일·북미 3개국 AI 추천 여행지 교차 비교",
+        "must": ["베트남", "태국", "이탈리아", "스페인", "ISO 3166-1 alpha-2", "공통"],
+        "deeplink": "/?cat=places-travel-countries",
+        "min_rows": 0,
+    },
+}
 
 
 class QuietHandler(http.server.SimpleHTTPRequestHandler):
@@ -36,11 +79,38 @@ def serve():
     return httpd, port
 
 
+class Rec:
+    def __init__(self, tag):
+        self.tag = tag
+        self.assertions = {}
+        self.consoleErrors = []
+        self.pageErrors = []
+
+    def check(self, name, cond, detail=""):
+        self.assertions[name] = {"ok": bool(cond), "detail": str(detail)[:300].replace("\n", " ")}
+
+    def watch(self, page):
+        page.on("console", lambda m: self.consoleErrors.append(m.text) if m.type == "error" else None)
+        page.on("pageerror", lambda e: self.pageErrors.append(str(e)))
+
+
 def scroll_to(page, selector):
     page.evaluate("(sel) => { const el = document.querySelector(sel); if (el) el.scrollIntoView({block:'start', behavior:'instant'}); }", selector)
     page.wait_for_timeout(350)
 
 
+def overflow(page, width):
+    return page.evaluate("(w) => Math.max(document.documentElement.scrollWidth, window.innerWidth) - w", width)
+
+
+def wait_ready(page, timeout=20000):
+    page.wait_for_selector('html[data-app-ready="1"]', timeout=timeout)
+    page.wait_for_timeout(400)
+
+
+# ──────────────────────────────────────────────────────────────
+# A. 데스크톱 / 모바일 기본 흐름
+# ──────────────────────────────────────────────────────────────
 def run(viewport, tag, results, browser, base_url):
     is_mobile = viewport["width"] < 600
     context = browser.new_context(
@@ -52,23 +122,32 @@ def run(viewport, tag, results, browser, base_url):
         timezone_id="Asia/Seoul",
     )
     page = context.new_page()
-    console_errors, page_errors = [], []
-    page.on("console", lambda m: console_errors.append(m.text) if m.type == "error" else None)
-    page.on("pageerror", lambda e: page_errors.append(str(e)))
-
-    out = {"tag": tag, "viewport": viewport, "assertions": {}, "consoleErrors": console_errors, "pageErrors": page_errors}
+    rec = Rec(tag)
+    rec.watch(page)
+    out = {"tag": tag, "viewport": viewport, "assertions": rec.assertions, "consoleErrors": rec.consoleErrors, "pageErrors": rec.pageErrors}
     page.goto(base_url + "/", wait_until="networkidle")
-    page.wait_for_selector('html[data-app-ready="1"]', timeout=15000)
-    page.wait_for_timeout(500)
+    wait_ready(page)
 
-    def check(name, cond, detail=""):
-        out["assertions"][name] = {"ok": bool(cond), "detail": detail}
+    check = rec.check
 
-    # 0) 기본
+    # 0) 기본 · 히어로
     title = page.title()
     check("title", "귀국 캐리어 판독기" in title, title)
     hero_txt = page.inner_text("#hero-title")
     check("hero-h1", "공항에서 뺏길까" in hero_txt, hero_txt)
+    # 히어로 첫 화면: 검색창·프리셋·즉시 판정 카드가 뷰포트(스크롤 전) 안에 있는지
+    hs_box = page.locator("#hero-search").bounding_box()
+    ic_box = page.locator("#instant-card").bounding_box()
+    pr_box = page.locator("#hero-presets").bounding_box()
+    vh = viewport["height"]
+    check("hero-search-visible", bool(hs_box) and hs_box["y"] < vh, hs_box)
+    check("hero-presets-visible", bool(pr_box) and pr_box["y"] < vh, pr_box)
+    check("hero-instant-card-visible", bool(ic_box) and ic_box["y"] < vh, ic_box)
+    preset_txt = page.inner_text("#hero-presets")
+    check("hero-preset-labels", all(x in preset_txt for x in ["도쿄 3박4일 쇼핑백", "미국 서부 스낵 캐리어", "유럽 와인·향수 캐리어"]), preset_txt.replace("\n", " "))
+    ic_txt = page.inner_text("#instant-card")
+    check("instant-card-empty", "실시간 즉시 판정 카드" in ic_txt and "EMPTY BAG" in ic_txt, ic_txt.replace("\n", " ")[:150])
+
     hook_txt = page.inner_text(".hook-card")
     check("hook-numbers", ("2,859" in hook_txt) and ("1,409" in hook_txt) and ("49.3%" in hook_txt) and ("21" in hook_txt), hook_txt.replace("\n", " ")[:180])
     check("hook-polite-metric", ("세관·검역 확인 대상 비율" in hook_txt) and ("닿는다" not in hook_txt) and ("전용)다" not in hook_txt), hook_txt.replace("\n", " ")[:200])
@@ -80,8 +159,15 @@ def run(viewport, tag, results, browser, base_url):
     else:
         check("bp-mini-hidden-desktop", not page.locator(".bp-mini").is_visible(), "bp-mini hidden on desktop")
 
-    overflow0 = page.evaluate("(w) => Math.max(document.documentElement.scrollWidth, window.innerWidth) - w", viewport["width"])
-    check("no-horizontal-overflow-top", overflow0 <= 1, f"overflow={overflow0}px")
+    diff_txt = page.inner_text("#different")
+    check("diff-section", ("3개국 AI 추천" in diff_txt) and ("교차 분석" in diff_txt) and ("같은 질문" in diff_txt) and ("손실" in diff_txt) and ("3,519" in diff_txt), diff_txt.replace("\n", " ")[:200])
+    locker_txt = page.inner_text("#locker")
+    check("locker-section", ("내 캐리어 보관함" in locker_txt) and ("D-Day" in locker_txt) and ("최근 판정 기록" in locker_txt), locker_txt.replace("\n", " ")[:150])
+    guides_txt = page.inner_text("#guides")
+    check("guides-links", all(x in guides_txt for x in ["일본 상비약", "일본 선물 먹거리", "북미 스낵", "보조배터리", "주류", "3개국 AI 추천 여행지"]), guides_txt.replace("\n", " ")[:200])
+
+    ov0 = overflow(page, viewport["width"])
+    check("no-horizontal-overflow-top", ov0 <= 1, f"overflow={ov0}px")
 
     page.evaluate("window.scrollTo(0, 0)")
     page.wait_for_timeout(200)
@@ -96,12 +182,10 @@ def run(viewport, tag, results, browser, base_url):
     check("dest-iso-note", "ISO" in compare_txt and "Grab" in compare_txt, "ISO/Grab note")
     page.screenshot(path=os.path.join(SHOTS, f"{tag}-02-destinations.png"))
 
-    # 일본 AI 탭 → 1위 台湾
     page.click('[data-dest-lang="ja"]')
     page.wait_for_timeout(250)
     first_ja = page.inner_text("#dest-list .dest-item:first-child .dest-name")
     check("dest-ja-first", "台湾" in first_ja, first_ja.replace("\n", " "))
-    # 다시 ko → 1위 일본 선택
     page.click('[data-dest-lang="ko"]')
     page.wait_for_timeout(250)
     page.click("#dest-list .dest-item:first-child .dest-pick")
@@ -116,12 +200,10 @@ def run(viewport, tag, results, browser, base_url):
     check("gift-default-otc", "일반의약품" in head_txt, head_txt.replace("\n", " ")[:160])
     page.screenshot(path=os.path.join(SHOTS, f"{tag}-04-gifts-ko.png"))
 
-    # 선물 언어 ja 전환
     page.click('[data-gift-lang="ja"]')
     page.wait_for_timeout(300)
     grid_txt = page.inner_text("#gift-grid")
     check("gift-ja-otc", "パブロンSゴールドW" in grid_txt and "반입금지·검역" in grid_txt, "パブロン present")
-    # 카테고리 칩으로 선물 먹거리 이동가능한지
     page.click("#gift-cat-toggle")
     page.wait_for_timeout(200)
     if page.locator('[data-gift-cat="products-food-souvenirs"]').count():
@@ -134,19 +216,20 @@ def run(viewport, tag, results, browser, base_url):
         check("gift-e-slug-link", page.locator("#gift-grid .gc-ext").count() >= 20, f"ext links={page.locator('#gift-grid .gc-ext').count()}")
     else:
         check("gift-souvenir-ja", False, "chip missing")
-    page.wait_for_timeout(1600)
+    page.wait_for_timeout(1200)
     page.screenshot(path=os.path.join(SHOTS, f"{tag}-05-gifts-ja.png"))
-    ov_gift = page.evaluate("(w) => Math.max(document.documentElement.scrollWidth, window.innerWidth) - w", viewport["width"])
+    ov_gift = overflow(page, viewport["width"])
     check("no-horizontal-overflow-gifts", ov_gift <= 1, f"overflow={ov_gift}px")
     page.evaluate("() => { const el = document.querySelector('#gift-head'); if (el) el.scrollIntoView({block:'start', behavior:'instant'}); window.scrollBy(0, -80); }")
     page.wait_for_timeout(300)
     page.screenshot(path=os.path.join(SHOTS, f"{tag}-05b-gifts-ja-grid.png"))
-    # 3) 시나리오 A — 일본
+
+    # 3) 예시 시나리오 A — 일본
     scroll_to(page, "#verdict")
     page.click('[data-demo="japan"]')
     page.wait_for_timeout(700)
     scroll_to(page, "#verdict")
-    page.wait_for_timeout(2200)  # 토스트가 사라질 때까지 대기
+    page.wait_for_timeout(2300)
     sum_txt = page.inner_text("#verdict-summary")
     warn_txt = page.inner_text("#warnings")
     items_txt = page.inner_text("#verdict-items")
@@ -159,15 +242,15 @@ def run(viewport, tag, results, browser, base_url):
     check("demo-jp-declare-stamps", ("신고" in sum_txt) and ("반입불가" in sum_txt), sum_txt.replace("\n", " "))
     gauges_txt = page.inner_text("#gauges")
     check("gauges-values", ("2,250mL" in gauges_txt) and ("150mL" in gauges_txt), gauges_txt.replace("\n", " ")[:200])
+    inst_txt = page.inner_text("#instant-card")
+    check("instant-card-live", ("반입 불가 품목이 있습니다" in inst_txt) and ("松阪牛" in inst_txt), inst_txt.replace("\n", " ")[:180])
     page.screenshot(path=os.path.join(SHOTS, f"{tag}-06-verdict-japan-top.png"))
-    ov_verd = page.evaluate("(w) => Math.max(document.documentElement.scrollWidth, window.innerWidth) - w", viewport["width"])
+    ov_verd = overflow(page, viewport["width"])
     check("no-horizontal-overflow-verdict", ov_verd <= 1, f"overflow={ov_verd}px")
     page.evaluate("() => { const el = document.querySelector('#gauges'); if (el) el.scrollIntoView({block:'center', behavior:'instant'}); }")
     page.wait_for_timeout(300)
     page.screenshot(path=os.path.join(SHOTS, f"{tag}-07-verdict-japan-side.png"))
 
-    # 수량/가격 입력 상호작용: 첫 품목 가격 입력 → 기본 합계는 주류라 안 오르지만, 향수 가격 입력 확인
-    # (직접 입력 테스트: 향수 가격 120 → $800 게이지에는 안 들어가고, 약 가격 30 → 기본 합계 30)
     inputs = page.locator('#verdict-items input[data-field="usd"]')
     if inputs.count() >= 4:
         inputs.nth(3).fill("30")
@@ -179,7 +262,7 @@ def run(viewport, tag, results, browser, base_url):
     page.click('[data-demo="north-america"]')
     page.wait_for_timeout(700)
     scroll_to(page, "#verdict")
-    page.wait_for_timeout(2200)  # 토스트가 사라질 때까지 대기
+    page.wait_for_timeout(2300)
     sum_b = page.inner_text("#verdict-summary")
     warn_b = page.inner_text("#warnings")
     items_b = page.inner_text("#verdict-items")
@@ -210,8 +293,8 @@ def run(viewport, tag, results, browser, base_url):
     page.screenshot(path=os.path.join(SHOTS, f"{tag}-10-sources.png"))
 
     # 7) 오버플로 최종 + 모바일 바
-    overflow1 = page.evaluate("(w) => Math.max(document.documentElement.scrollWidth, window.innerWidth) - w", viewport["width"])
-    check("no-horizontal-overflow-end", overflow1 <= 1, f"overflow={overflow1}px")
+    ov1 = overflow(page, viewport["width"])
+    check("no-horizontal-overflow-end", ov1 <= 1, f"overflow={ov1}px")
     if is_mobile:
         check("mobile-bar-visible", page.locator("#mobile-bar").is_visible(), "mobile bar")
         check("mobile-count", page.inner_text("#mobile-count") != "0", page.inner_text("#mobile-count"))
@@ -219,11 +302,507 @@ def run(viewport, tag, results, browser, base_url):
         page.wait_for_timeout(300)
         page.screenshot(path=os.path.join(SHOTS, f"{tag}-11-bottom.png"))
 
-    check("console-errors-0", len(console_errors) == 0, "; ".join(console_errors)[:300])
-    check("page-errors-0", len(page_errors) == 0, "; ".join(page_errors)[:300])
+    check("console-errors-0", len(rec.consoleErrors) == 0, "; ".join(rec.consoleErrors)[:300])
+    check("page-errors-0", len(rec.pageErrors) == 0, "; ".join(rec.pageErrors)[:300])
 
     results.append(out)
     context.close()
+
+
+# ──────────────────────────────────────────────────────────────
+# B. v2 기능 테스트 (검색·프리셋·보관함·도구 4종·URL·오류)
+# ──────────────────────────────────────────────────────────────
+def test_v2_flow(results, browser, base_url):
+    context = browser.new_context(
+        viewport={"width": 1280, "height": 800}, locale="ko-KR", timezone_id="Asia/Seoul",
+        permissions=["clipboard-read", "clipboard-write"],
+    )
+    page = context.new_page()
+    rec = Rec("v2-flow")
+    rec.watch(page)
+    out = {"tag": "v2-flow", "assertions": rec.assertions, "consoleErrors": rec.consoleErrors, "pageErrors": rec.pageErrors}
+    check = rec.check
+    page.goto(base_url + "/", wait_until="networkidle")
+    wait_ready(page)
+
+    # 스크린샷: 깨끗한 히어로(검색·프리셋·즉시 판정 카드)
+    page.screenshot(path=os.path.join(SHOTS, "v2-desktop-hero.png"))
+
+    # 1) 히어로 즉시 검색 — 결과 / 빈 결과 + 추천 검색어 / 검색에서 담기
+    page.fill("#hero-search", "육포")
+    page.wait_for_timeout(350)
+    res_txt = page.inner_text("#hero-search-results")
+    check("search-results-meat", ("Jack Link’s" in res_txt) and ("Country Archer" in res_txt) and ("반입금지" in res_txt), res_txt.replace("\n", " ")[:200])
+    check("search-url-q", parse_qs(urlparse(page.url).query).get("q", [""])[0] == "육포", page.url)
+    page.fill("#hero-search", "zzzz없는검색어")
+    page.wait_for_timeout(350)
+    empty_txt = page.inner_text("#hero-search-results")
+    check("search-empty-state", ("검색 결과가 없습니다" in empty_txt) and ("추천 검색어" in empty_txt) and (page.locator("#hero-search-results .hsr-chip").count() >= 6), empty_txt.replace("\n", " ")[:200])
+    page.click('#hero-search-results .hsr-chip:has-text("육포")')
+    page.wait_for_timeout(350)
+    check("search-chip-recover", "Jack Link’s" in page.inner_text("#hero-search-results"), "chip restored results")
+    # 검색 결과에서 바로 담기
+    btn = page.locator('#hero-search-results [data-add="1"]').first
+    btn.click()
+    page.wait_for_timeout(300)
+    check("search-add-to-cart", page.locator("#verdict-items .cart-item").count() == 1, str(page.locator("#verdict-items .cart-item").count()))
+    inst_after_add = page.inner_text("#instant-card")
+    check("search-add-instant", ("품목 1개" in inst_after_add) and page.locator("#instant-card.ic-has").count() == 1, inst_after_add.replace("\n", " ")[:160])
+    check("search-add-result-marked", "✓ 담김" in page.inner_text("#hero-search-results"), "in-cart state in results")
+    page.click("#clear-cart")
+    page.wait_for_timeout(300)
+
+    # 2) 원클릭 프리셋 3개
+    page.click('[data-preset="tokyo"]')
+    page.wait_for_timeout(500)
+    ic = page.inner_text("#instant-card")
+    check("preset-tokyo-card", ("도쿄 3박4일 쇼핑백" in ic) and ("반입 불가 품목이 있습니다" in ic) and ("松阪牛" in ic) and ("パブロンSゴールドW" in ic), ic.replace("\n", " ")[:220])
+    check("preset-tokyo-items", page.locator("#verdict-items .cart-item").count() == 4, str(page.locator("#verdict-items .cart-item").count()))
+    check("preset-tokyo-locker-bag", "도쿄 3박4일 쇼핑백" in page.inner_text("#locker-bags"), page.inner_text("#locker-bags").replace("\n", " ")[:120])
+    check("preset-tokyo-history", page.locator("#locker-history .hist-item").count() >= 1, str(page.locator("#locker-history .hist-item").count()))
+    check("locker-badge-count", page.inner_text("#locker-badge") == "4개", page.inner_text("#locker-badge"))
+    check("preset-url-country", parse_qs(urlparse(page.url).query).get("country", [""])[0] == "ja", page.url)
+    page.screenshot(path=os.path.join(SHOTS, "v2-desktop-hero-preset.png"))
+
+    page.click('[data-preset="us-west"]')
+    page.wait_for_timeout(500)
+    ic = page.inner_text("#instant-card")
+    check("preset-uswest-card", ("미국 서부 스낵 캐리어" in ic) and ("Jack Link’s" in ic) and ("Delsym" in ic) and ("Jackery" in ic), ic.replace("\n", " ")[:220])
+    check("preset-uswest-items", page.locator("#verdict-items .cart-item").count() == 5, str(page.locator("#verdict-items .cart-item").count()))
+
+    page.click('[data-preset="europe"]')
+    page.wait_for_timeout(500)
+    ic = page.inner_text("#instant-card")
+    check("preset-europe-card", ("유럽 와인·향수 캐리어" in ic) and ("신고·과세 대상이 있습니다" in ic) and ("Veuve Clicquot" in ic), ic.replace("\n", " ")[:220])
+    check("preset-europe-warn", ("2,250mL" in page.inner_text("#warnings")) and ("향수 160mL" in page.inner_text("#warnings")), page.inner_text("#warnings").replace("\n", " ")[:220])
+    check("preset-europe-lang", page.get_attribute('[data-gift-lang="en"]', "aria-selected") == "true", "en tab selected")
+
+    # URL 동기화: 카테고리·검색어
+    page.click('[data-gift-lang="en"]')
+    page.wait_for_timeout(200)
+    page.click('[data-gift-cat="products-food-snacks"]')
+    page.wait_for_timeout(250)
+    q = parse_qs(urlparse(page.url).query)
+    check("url-sync-cat", q.get("cat", [""])[0] == "products-food-snacks", page.url)
+    page.fill("#hero-search", "향수")
+    page.wait_for_timeout(400)
+    q = parse_qs(urlparse(page.url).query)
+    check("url-sync-q", unquote(q.get("q", [""])[0]) == "향수", page.url)
+    page.fill("#hero-search", "")
+    page.wait_for_timeout(350)
+
+    # 3) 보관함: D-Day · 저장/불러오기 · 최근 판정 기록 복원
+    today = datetime.date.today()
+    out_d = (today + datetime.timedelta(days=5)).isoformat()
+    in_d = (today + datetime.timedelta(days=12)).isoformat()
+    page.fill("#locker-outbound", out_d)
+    page.fill("#locker-inbound", in_d)
+    page.wait_for_timeout(250)
+    dd_txt = page.inner_text("#locker-dday")
+    check("locker-dday", ("출국까지 D-5" in dd_txt) and ("귀국까지 D-12" in dd_txt), dd_txt.replace("\n", " "))
+    check("instant-dday", "출국 D-5" in page.inner_text("#instant-card"), page.inner_text("#instant-card").replace("\n", " ")[:120])
+
+    # 현재 캐리어 저장 (이름 지정)
+    page.fill("#locker-name", "유럽 출장 쇼핑")
+    page.click("#locker-save")
+    page.wait_for_timeout(300)
+    lb_txt = page.inner_text("#locker-bags")
+    check("locker-save", "유럽 출장 쇼핑" in lb_txt, lb_txt.replace("\n", " ")[:200])
+    check("locker-bags-count", page.locator("#locker-bags .locker-bag").count() >= 2, str(page.locator("#locker-bags .locker-bag").count()))
+    scroll_to(page, "#locker")
+    page.wait_for_timeout(200)
+    page.screenshot(path=os.path.join(SHOTS, "v2-desktop-locker.png"))
+
+    # 비우고 → 불러오기로 복원
+    page.click("#clear-cart")
+    page.wait_for_timeout(300)
+    check("cart-cleared", page.locator("#verdict-items .cart-item").count() == 0, "empty")
+    page.click('#locker-bags [data-locker-load]')
+    page.wait_for_timeout(400)
+    check("locker-load-restore", page.locator("#verdict-items .cart-item").count() == 4, str(page.locator("#verdict-items .cart-item").count()))
+
+    # 최근 판정 기록 복원 (가장 최근 = 도쿄 프리셋 4품목)
+    hist_n = page.locator("#locker-history .hist-item").count()
+    check("history-entries", hist_n >= 2, str(hist_n))
+    page.locator("#locker-history .hist-item").first.click()
+    page.wait_for_timeout(400)
+    check("history-restore", page.locator("#verdict-items .cart-item").count() == 4, str(page.locator("#verdict-items .cart-item").count()))
+
+    # 4) 4대 액션 도구 — ① 체크리스트
+    page.click('[data-preset="tokyo"]')
+    page.wait_for_timeout(500)
+    scroll_to(page, "#tool-checklist")
+    chk = page.inner_text("#checklist")
+    check("checklist-3cols", page.locator("#checklist .chk-col").count() == 3, str(page.locator("#checklist .chk-col").count()))
+    check("checklist-groups", ("기내 가방" in chk) and ("위탁 캐리어" in chk) and ("두고가기·확인" in chk), chk.replace("\n", " ")[:200])
+    check("checklist-leave-prohibited", "松阪牛" in page.inner_text("#checklist .chk-leave") and "パブロンSゴールドW" in page.inner_text("#checklist .chk-leave"), page.inner_text("#checklist .chk-leave").replace("\n", " ")[:200])
+    check("checklist-check-alcohol", "獺祭" in page.inner_text("#checklist .chk-check"), page.inner_text("#checklist .chk-check").replace("\n", " ")[:120])
+    before_prog = page.inner_text("#chk-progress")
+    first_cb = page.locator("#checklist input[data-chk]").first
+    first_cb.check()
+    page.wait_for_timeout(250)
+    after_prog = page.inner_text("#chk-progress")
+    check("checklist-progress", before_prog != after_prog and after_prog.startswith("1/"), f"{before_prog} -> {after_prog}")
+    checks_ls = page.evaluate("JSON.parse(localStorage.getItem('carrier-check-checks-v1')||'{}')")
+    check("checklist-ls-saved", isinstance(checks_ls, dict) and len(checks_ls) == 1, str(checks_ls)[:120])
+
+    # 인쇄 스타일 검증: print 미디어에서 #print-sheet 만 보이고 나머지는 숨김
+    print_rule = page.evaluate("""() => {
+      const sheets = Array.from(document.styleSheets);
+      let found = false;
+      for (const sh of sheets) {
+        let rules = [];
+        try { rules = Array.from(sh.cssRules); } catch (e) { continue; }
+        for (const r of rules) {
+          if (r.cssText && r.cssText.includes('@page') && /A4/i.test(r.cssText)) found = true;
+        }
+      }
+      return found;
+    }""")
+    check("print-css-a4", print_rule, "@page rule with size A4")
+    check("print-sheet-body-child", page.evaluate("document.querySelector('#print-sheet').parentElement.tagName") == "BODY", "direct body child")
+    page.emulate_media(media="print")
+    page.wait_for_timeout(200)
+    check("print-sheet-visible", page.locator("#print-sheet").is_visible(), "print sheet visible under print media")
+    check("print-header-hidden", not page.locator(".site-header").is_visible(), "site header hidden under print media")
+    ps_txt = page.inner_text("#print-sheet") if page.locator("#print-sheet").is_visible() else ""
+    check("print-sheet-content", ("귀국 캐리어 체크리스트" in ps_txt) and ("도쿄 3박4일 쇼핑백" in ps_txt) and ("松阪牛" in ps_txt) and ("출처: GenRank.com" in ps_txt), ps_txt.replace("\n", " ")[:200])
+    # print 미디어 스크린샷(PDF 대용) 저장
+    page.pdf(path=os.path.join(SHOTS, "v2-checklist-print.pdf"), format="A4", print_background=True)
+    page.emulate_media(media="screen")
+    page.wait_for_timeout(200)
+    scroll_to(page, "#tool-checklist")
+    page.evaluate("window.scrollBy(0, -70)")
+    page.wait_for_timeout(250)
+    page.screenshot(path=os.path.join(SHOTS, "v2-desktop-checklist.png"))
+
+    # ② 면세 한도 잔액 계산기 — 품목 추가·수량 변경 → 남은 한도 바 갱신
+    scroll_to(page, "#tool-calc")
+    calc0 = page.inner_text("#calc-rows")
+    check("calc-rows-5", page.locator("#calc-rows .calc-row").count() == 5, str(page.locator("#calc-rows .calc-row").count()))
+    check("calc-limits", all(x in calc0 for x in ["기본 면세 $800", "주류 2L · $400", "향수 100mL", "담배 200개비", "의약품·건기식 6병"]), calc0.replace("\n", " ")[:200])
+    check("calc-from-cart", ("720mL" in calc0) and ("100mL" in calc0) and ("1병" in calc0), calc0.replace("\n", " ")[:260])
+    page.select_option("#calc-kind", "tobacco")
+    page.fill("#calc-name", "면세 담배")
+    page.fill("#calc-qty", "200")
+    page.click('#calc-add-form button[type="submit"]')
+    page.wait_for_timeout(300)
+    calc1 = page.inner_text("#calc-rows")
+    check("calc-add-item", ("담배 200개비" in calc1) and ("남은 0개비" in calc1) and ("면세 담배" in page.inner_text("#calc-extra")), calc1.replace("\n", " ")[-260:])
+    qty_inp = page.locator("#calc-extra input[data-calc-qty]").first
+    qty_inp.fill("250")
+    page.wait_for_timeout(300)
+    calc2 = page.inner_text("#calc-rows")
+    check("calc-qty-change", "초과 50개비" in calc2, calc2.replace("\n", " ")[-260:])
+    check("calc-over-class", page.locator("#calc-rows .calc-row.over").count() >= 1, str(page.locator("#calc-rows .calc-row.over").count()))
+    page.fill("#calc-kind", "basic") if False else None
+    page.select_option("#calc-kind", "basic")
+    page.fill("#calc-name", "면세점 스카프")
+    page.fill("#calc-usd", "900")
+    page.fill("#calc-qty", "1")
+    page.click('#calc-add-form button[type="submit"]')
+    page.wait_for_timeout(300)
+    calc3 = page.inner_text("#calc-rows")
+    check("calc-basic-over", "초과 $" in calc3 and "기본 면세 $800" in calc3, calc3.replace("\n", " ")[:220])
+    # 정리: 추가 품목 삭제
+    while page.locator("#calc-extra [data-calc-remove]").count():
+        page.locator("#calc-extra [data-calc-remove]").first.click()
+        page.wait_for_timeout(150)
+    check("calc-remove", page.locator("#calc-extra [data-calc-remove]").count() == 0, "removed")
+    page.screenshot(path=os.path.join(SHOTS, "v2-desktop-calc.png"))
+
+    # 5) 새로고침 후 유지: 캐리어·D-Day·체크 상태·프리셋 (도쿄 프리셋 상태)
+    page.reload(wait_until="networkidle")
+    wait_ready(page)
+    check("reload-cart-persist", page.locator("#verdict-items .cart-item").count() == 4, str(page.locator("#verdict-items .cart-item").count()))
+    check("reload-dday-persist", ("출국까지 D-5" in page.inner_text("#locker-dday")) and ("귀국까지 D-12" in page.inner_text("#locker-dday")), page.inner_text("#locker-dday").replace("\n", " "))
+    chk_after = page.locator("#checklist input[data-chk]:checked").count()
+    check("reload-check-persist", chk_after >= 1, str(chk_after))
+    check("reload-locker-bags", "도쿄 3박4일 쇼핑백" in page.inner_text("#locker-bags"), page.inner_text("#locker-bags").replace("\n", " ")[:150])
+    dec_tokyo = page.inner_text("#declaration")
+    check("declare-blocked-tokyo", ("반입 불가·확인 필요" in dec_tokyo) and ("松阪牛" in dec_tokyo) and ("パブロンSゴールドW" in dec_tokyo), dec_tokyo.replace("\n", " ")[:200])
+
+    # ④ 세관 자진신고서 요약 + 공식 링크 — 유럽 프리셋(신고·과세 + 반입불가 둘 다 있는 상태)
+    page.click('[data-preset="europe"]')
+    page.wait_for_timeout(600)
+    scroll_to(page, "#tool-declare")
+    dec = page.inner_text("#declaration")
+    check("declare-blocks", ("신고·과세 대상" in dec) and ("주류 2,250mL" in dec) and ("향수 160mL" in dec), dec.replace("\n", " ")[:220])
+    check("declare-text", "자진신고" in page.inner_text("#declare-text") and "관세청 125" in page.inner_text("#declare-text"), page.inner_text("#declare-text")[:160].replace("\n", " "))
+    links = page.eval_on_selector_all("#official-links a", "els => els.map(a => a.getAttribute('href'))")
+    check("declare-official-links", any("customs.go.kr" in (h or "") for h in links) and any("qia.go.kr" in (h or "") for h in links) and any("tel:125" in (h or "") for h in links) and any("incheon_airport" in (h or "") for h in links), str(links))
+    page.click("#declare-copy")
+    page.wait_for_timeout(300)
+    check("declare-copy-toast", "자진신고서 요약" in page.inner_text("#toast"), page.inner_text("#toast"))
+    page.screenshot(path=os.path.join(SHOTS, "v2-desktop-declare.png"))
+
+    # ③ 공유 링크 (유럽 프리셋: 품목 4개 + D-Day 포함)
+    scroll_to(page, "#tool-share")
+    share_url = page.input_value("#share-url")
+    check("share-url-has-bag", "bag=" in share_url, share_url[:120])
+    page.click("#share-btn")
+    page.wait_for_timeout(400)
+    status = page.inner_text("#share-status")
+    check("share-copy-status", "복사" in status, status)
+    check("share-url-in-addressbar", "bag=" in page.url, page.url[:150])
+    try:
+        clip = page.evaluate("navigator.clipboard.readText()")
+    except Exception:  # noqa: BLE001
+        clip = ""
+    if clip:
+        check("share-clipboard", clip == share_url, clip[:120])
+
+    page2 = context.new_page()
+    rec2 = Rec("v2-share-restore")
+    rec2.watch(page2)
+    out2 = {"tag": "v2-share-restore", "assertions": rec2.assertions, "consoleErrors": rec2.consoleErrors, "pageErrors": rec2.pageErrors}
+    page2.goto(share_url, wait_until="networkidle")
+    wait_ready(page2)
+    rec2.check("share-restores-items", page2.locator("#verdict-items .cart-item").count() == 4, str(page2.locator("#verdict-items .cart-item").count()))
+    rec2.check("share-restores-banner", "신고·과세 대상이 있습니다" in page2.inner_text("#verdict-summary"), page2.inner_text("#verdict-summary")[:140].replace("\n", " "))
+    rec2.check("share-restores-bag-name", "유럽 와인·향수 캐리어" in page2.inner_text("#instant-card"), page2.inner_text("#instant-card")[:120].replace("\n", " "))
+    rec2.check("share-restores-dday", "출국까지 D-5" in page2.inner_text("#locker-dday"), page2.inner_text("#locker-dday").replace("\n", " "))
+    rec2.check("share-restores-calc-extra", page2.locator("#calc-extra [data-calc-remove]").count() == 0, "calc extra empty")
+    rec2.check("share-restores-console", len(rec2.consoleErrors) == 0 and len(rec2.pageErrors) == 0, str(rec2.pageErrors)[:200])
+    page2.close()
+    results.append(out2)
+
+    check("reload-console-errors-0", len(rec.consoleErrors) == 0 and len(rec.pageErrors) == 0, "; ".join(rec.consoleErrors + rec.pageErrors)[:300])
+
+    results.append(out)
+    context.close()
+
+
+def test_v2_deeplinks(results, browser, base_url):
+    rec = Rec("v2-deeplink")
+    context = browser.new_context(viewport={"width": 1280, "height": 800}, locale="ko-KR", timezone_id="Asia/Seoul")
+    page = context.new_page()
+    rec.watch(page)
+    out = {"tag": "v2-deeplink", "assertions": rec.assertions, "consoleErrors": rec.consoleErrors, "pageErrors": rec.pageErrors}
+    check = rec.check
+
+    # /?country=ja&cat=products-health-otc (랜딩 딥링크)
+    page.goto(base_url + "/?country=ja&cat=products-health-otc", wait_until="networkidle")
+    wait_ready(page)
+    check("deeplink-ja-otc", page.get_attribute('[data-gift-lang="ja"]', "aria-selected") == "true" and "일반의약품" in page.inner_text("#gift-head") and page.locator("#gift-grid .gift-card").count() == 20, page.inner_text("#gift-head")[:100].replace("\n", " "))
+    check("deeplink-title", "귀국 캐리어 판독기" in page.title(), page.title())
+
+    # /?country=en&cat=products-food-snacks
+    page.goto(base_url + "/?country=en&cat=products-food-snacks", wait_until="networkidle")
+    wait_ready(page)
+    grid = page.inner_text("#gift-grid")
+    check("deeplink-en-snacks", page.get_attribute('[data-gift-lang="en"]', "aria-selected") == "true" and "Jack Link" in grid and "Chomps" in grid, grid[:120].replace("\n", " "))
+
+    # /?cat=places-travel-countries (여행지 카테고리 딥링크)
+    page.goto(base_url + "/?cat=places-travel-countries#destinations", wait_until="networkidle")
+    wait_ready(page)
+    check("deeplink-dest-cat", "국가" in page.inner_text("#dest-caption") and "일본" in page.inner_text("#dest-list"), page.inner_text("#dest-caption")[:120])
+
+    # /?q=パブロン
+    page.goto(base_url + "/?q=" + "パブロン", wait_until="networkidle")
+    wait_ready(page)
+    check("deeplink-q-prefill", page.input_value("#hero-search") == "パブロン" and "パブロンSゴールドW" in page.inner_text("#hero-search-results"), page.inner_text("#hero-search-results")[:120].replace("\n", " "))
+
+    # 깨진 ?bag= → 안전 복구 + 안내 배너
+    page.goto(base_url + "/?bag=@@@not-a-bag@@@", wait_until="networkidle")
+    wait_ready(page)
+    notice = page.inner_text("#notice-banner")
+    check("broken-bag-notice", page.locator("#notice-banner").is_visible() and "읽을 수 없어" in notice and "빈 캐리어로" in notice, notice[:140])
+    check("broken-bag-app-ok", page.locator("#verdict-items .cart-item").count() == 0 and "2,859" in page.inner_text(".hook-card"), "app works with empty bag")
+    check("broken-bag-cleaned-url", "bag=" not in page.url, page.url)
+    page.click("[data-notice-close]")
+    page.wait_for_timeout(150)
+    check("notice-close", not page.locator("#notice-banner").is_visible(), "closed")
+
+    # ?bag= 가 유효하지 않은 품목명을 포함해도 건너뛰고 동작 (인코딩 형식은 정상)
+    import base64
+    bad_payload = json.dumps({"v": 2, "n": "부분 복구", "d": None, "g": ["ko", "products-health-otc"], "t": ["", ""],
+                              "c": [["products-health-otc", "ko", "없는품목XYZ", 1, "", "", ""],
+                                    ["products-health-otc", "ko", "타이레놀", "1", "", "", "5"]], "x": []}, ensure_ascii=False)
+    b = base64.urlsafe_b64encode(bad_payload.encode("utf-8")).decode("ascii").rstrip("=")
+    page.goto(base_url + "/?bag=" + b, wait_until="networkidle")
+    wait_ready(page)
+    check("partial-bag-skip", page.locator("#verdict-items .cart-item").count() == 1 and "건너뛰었" in page.inner_text("#notice-banner"), page.inner_text("#notice-banner")[:120])
+    check("partial-bag-console", len(rec.consoleErrors) == 0 and len(rec.pageErrors) == 0, "; ".join(rec.consoleErrors + rec.pageErrors)[:300])
+
+    results.append(out)
+    context.close()
+
+
+def test_v2_errors(results, browser, base_url):
+    rec = Rec("v2-errors")
+    context = browser.new_context(viewport={"width": 1280, "height": 800}, locale="ko-KR", timezone_id="Asia/Seoul")
+    page = context.new_page()
+    rec.watch(page)
+    out = {"tag": "v2-errors", "assertions": rec.assertions, "consoleErrors": rec.consoleErrors, "pageErrors": rec.pageErrors}
+    check = rec.check
+
+    # 1) API 프록시 오류(500) → 안내 배너 + 실패 사유 + 다시 시도 → 성공하면 해제
+    page.route("**/api/genrank/**", lambda route: route.fulfill(status=500, content_type="application/json", body='{"error":"upstream"}'))
+    page.goto(base_url + "/?api=1", wait_until="networkidle")
+    wait_ready(page)
+    page.wait_for_selector("#api-banner:not([hidden])", timeout=5000)
+    banner = page.inner_text("#api-banner")
+    check("api-error-banner", ("실시간 API 연결 실패" in banner) and ("실패 사유: HTTP 500" in banner) and ("정적 스냅샷으로 계속 동작" in banner), banner.replace("\n", " ")[:200])
+    check("api-error-retry-btn", page.locator("#api-retry").count() == 1, "retry button present")
+    check("api-error-mode-snapshot", page.get_attribute("#api-mode", "data-state") == "snapshot" and "정적 스냅샷" in page.inner_text("#api-mode"), page.inner_text("#api-mode")[:120])
+    check("api-error-app-still-works", page.locator("#verdict-empty").is_visible() and "2,859" in page.inner_text(".hook-card"), "app still usable")
+    page.screenshot(path=os.path.join(SHOTS, "v2-desktop-api-error.png"))
+
+    page.unroute("**/api/genrank/**")
+    page.route("**/api/genrank/**", lambda route: route.fulfill(status=200, content_type="application/json", body='{"week_start":"2026-12-20"}'))
+    page.click("#api-retry")
+    page.wait_for_timeout(600)
+    check("api-retry-live", page.get_attribute("#api-mode", "data-state") == "live" and "실시간 연결" in page.inner_text("#api-mode"), page.inner_text("#api-mode")[:120])
+    check("api-banner-hidden-after-retry", not page.locator("#api-banner").is_visible(), "banner hidden")
+
+    results.append(out)
+    context.close()
+
+    # 2) 데이터 로드 실패 → 오류 카드 + 사유 + 다시 시도 → 복구
+    rec2 = Rec("v2-data-error")
+    context2 = browser.new_context(viewport={"width": 1280, "height": 800}, locale="ko-KR", timezone_id="Asia/Seoul")
+    page2 = context2.new_page()
+    rec2.watch(page2)
+    out2 = {"tag": "v2-data-error", "assertions": rec2.assertions, "consoleErrors": rec2.consoleErrors, "pageErrors": rec2.pageErrors}
+    page2.route("**/data/simulation.json", lambda route: route.abort())
+    page2.goto(base_url + "/", wait_until="domcontentloaded")
+    page2.wait_for_selector("#data-error:not([hidden])", timeout=8000)
+    err_txt = page2.inner_text("#data-error")
+    rec2.check("data-error-card", ("데이터를 불러오지 못했습니다" in err_txt) and ("실패 사유" in err_txt) and ("다시 시도" in err_txt), err_txt.replace("\n", " ")[:200])
+    rec2.check("data-error-no-ready", page2.get_attribute("html", "data-app-ready") is None, "not marked ready while failed")
+    page2.screenshot(path=os.path.join(SHOTS, "v2-desktop-data-error.png"))
+    page2.unroute("**/data/simulation.json")
+    page2.click("#data-retry")
+    page2.wait_for_selector('html[data-app-ready="1"]', timeout=15000)
+    page2.wait_for_timeout(400)
+    rec2.check("data-retry-recovered", not page2.locator("#data-error").is_visible() and "2,859" in page2.inner_text(".hook-card"), "recovered after retry")
+    rec2.check("data-retry-console", len(rec2.consoleErrors) <= 1 and len(rec2.pageErrors) == 0, "; ".join(rec2.consoleErrors)[:200])
+    results.append(out2)
+    context2.close()
+
+    # 3) 손상된 localStorage → 안전 초기화
+    rec3 = Rec("v2-corrupt-storage")
+    context3 = browser.new_context(viewport={"width": 1280, "height": 800}, locale="ko-KR", timezone_id="Asia/Seoul")
+    context3.add_init_script("""() => { try {
+      localStorage.setItem('carrier-check-v1', '{corrupt');
+      localStorage.setItem('carrier-check-locker-v1', '[]');
+      localStorage.setItem('carrier-check-checks-v1', '"oops"');
+      localStorage.setItem('carrier-check-calc-v1', '{bad json');
+    } catch (e) {} }""")
+    page3 = context3.new_page()
+    rec3.watch(page3)
+    out3 = {"tag": "v2-corrupt-storage", "assertions": rec3.assertions, "consoleErrors": rec3.consoleErrors, "pageErrors": rec3.pageErrors}
+    page3.goto(base_url + "/", wait_until="networkidle")
+    wait_ready(page3)
+    rec3.check("corrupt-storage-recovers", "2,859" in page3.inner_text(".hook-card") and page3.locator("#verdict-empty").is_visible(), "app booted with clean state")
+    rec3.check("corrupt-storage-no-errors", len(rec3.consoleErrors) == 0 and len(rec3.pageErrors) == 0, "; ".join(rec3.consoleErrors + rec3.pageErrors)[:200])
+    # 초기화 후 정상 동작(검색 → 담기)
+    page3.fill("#hero-search", "향수")
+    page3.wait_for_timeout(350)
+    rec3.check("corrupt-storage-search", page3.locator("#hero-search-results .hsr-item").count() >= 1, str(page3.locator("#hero-search-results .hsr-item").count()))
+    results.append(out3)
+    context3.close()
+
+
+def test_v2_landing(results, browser, base_url):
+    context = browser.new_context(viewport={"width": 1280, "height": 800}, locale="ko-KR", timezone_id="Asia/Seoul")
+    page = context.new_page()
+    rec = Rec("v2-landing")
+    rec.watch(page)
+    out = {"tag": "v2-landing", "assertions": rec.assertions, "consoleErrors": rec.consoleErrors, "pageErrors": rec.pageErrors}
+    check = rec.check
+    titles, canonicals = [], []
+    for path, spec in LANDINGS.items():
+        resp = page.goto(base_url + path, wait_until="domcontentloaded")
+        page.wait_for_timeout(200)
+        check(f"landing-{path}-status", resp is not None and resp.status == 200, f"status={resp.status if resp else None}")
+        title = page.title()
+        titles.append(title)
+        canonical = page.get_attribute('link[rel="canonical"]', "href") or ""
+        canonicals.append(canonical)
+        desc = page.get_attribute('meta[name="description"]', "content") or ""
+        check(f"landing-{path}-title", spec["title"] in title, title)
+        check(f"landing-{path}-desc", len(desc) >= 60, f"len={len(desc)}")
+        check(f"landing-{path}-canonical", canonical == SITE + path, canonical)
+        check(f"landing-{path}-og", (page.get_attribute('meta[property="og:url"]', "content") or "") == SITE + path and (page.get_attribute('meta[property="og:image"]', "content") or "").endswith("/og.png"), "og:url/og:image")
+        body_txt = page.inner_text("body")
+        check(f"landing-{path}-must", all(m in body_txt for m in spec["must"]), str([m for m in spec["must"] if m not in body_txt]))
+        check(f"landing-{path}-source", ("출처: GenRank.com" in body_txt or "Source: GenRank.com" in body_txt), "source mark")
+        check(f"landing-{path}-deeplink", page.locator(f'a[href^="{spec["deeplink"]}"]').count() >= 1, spec["deeplink"])
+        check(f"landing-{path}-no-appjs", page.locator('script[src*="app.js"]').count() == 0, "static page without app.js")
+        check(f"landing-{path}-h1", page.locator("h1").count() == 1, str(page.locator("h1").count()))
+        if spec["min_rows"]:
+            check(f"landing-{path}-rows", page.locator(".landing-table tbody tr").count() >= spec["min_rows"], str(page.locator(".landing-table tbody tr").count()))
+        # JSON-LD 검사
+        lds = page.eval_on_selector_all('script[type="application/ld+json"]', "els => els.map(e => e.textContent)")
+        ld_ok = False
+        types = []
+        try:
+            data = json.loads(lds[0])
+            graph = data.get("@graph", [])
+            types = [g.get("@type") for g in graph]
+            faq = next((g for g in graph if g.get("@type") == "FAQPage"), None)
+            crumb = next((g for g in graph if g.get("@type") == "BreadcrumbList"), None)
+            item = next((g for g in graph if g.get("@type") == "ItemList"), None)
+            ld_ok = bool(faq and faq.get("mainEntity") and crumb and crumb.get("itemListElement") and "WebPage" in types and item and item.get("itemListElement"))
+        except Exception as ex:  # noqa: BLE001
+            check(f"landing-{path}-jsonld-parse", False, str(ex))
+        check(f"landing-{path}-jsonld", ld_ok, str(types))
+        # FAQ 가시 텍스트 존재
+        check(f"landing-{path}-faq-visible", page.locator("#faq details").count() >= 3, str(page.locator("#faq details").count()))
+        # 관련 페이지 상호 링크
+        rel = page.eval_on_selector_all(".landing-related a", "els => els.map(a => a.getAttribute('href'))")
+        check(f"landing-{path}-related", all(p in rel for p in LANDINGS if p != path), str(rel)[:200])
+        check(f"landing-{path}-console", len(rec.consoleErrors) == 0 and len(rec.pageErrors) == 0, "; ".join(rec.consoleErrors + rec.pageErrors)[:200])
+        if path == "/ja/otc/":
+            page.screenshot(path=os.path.join(SHOTS, "v2-landing-otc.png"), full_page=False)
+        if path == "/compare/":
+            page.screenshot(path=os.path.join(SHOTS, "v2-landing-compare.png"), full_page=False)
+    check("landing-titles-unique", len(set(titles)) == len(titles), str(titles)[:300])
+    check("landing-canonicals-unique", len(set(canonicals)) == len(canonicals), str(canonicals)[:300])
+
+    # sitemap·robots
+    sm = page.goto(base_url + "/sitemap.xml", wait_until="domcontentloaded").text()
+    check("sitemap-all-landings", all(f"{SITE}{p}" in sm for p in LANDINGS), sm[:200])
+    check("sitemap-main", f"{SITE}/</loc>" in sm, "main url in sitemap")
+    rb = page.goto(base_url + "/robots.txt", wait_until="domcontentloaded").text()
+    check("robots-sitemap", f"Sitemap: {SITE}/sitemap.xml" in rb, rb[:120])
+    results.append(out)
+    context.close()
+
+
+def test_security_static(results):
+    rec = Rec("static-security")
+    out = {"tag": "static-security", "assertions": rec.assertions, "consoleErrors": [], "pageErrors": []}
+    check = rec.check
+    files = []
+    for root, _, names in os.walk(DIST):
+        for n in names:
+            files.append(os.path.join(root, n))
+    rels = [os.path.relpath(f, DIST) for f in files]
+    check("dist-no-snapshot", not any("genrank_snapshot" in r for r in rels), str([r for r in rels if "snapshot" in r]))
+    check("dist-no-raw", not any(r.startswith("data/raw") or "categories_" in r for r in rels), "no raw/categories files")
+    grk = []
+    for f in files:
+        try:
+            data = open(f, "rb").read()
+        except Exception:  # noqa: BLE001
+            continue
+        if b"grk_" in data:
+            grk.append(os.path.relpath(f, DIST))
+    check("dist-no-grk-key", len(grk) == 0, str(grk))
+    grk_src = []
+    for f in [os.path.join(ROOT, "src", "app.js"), os.path.join(ROOT, "src", "index.html"), os.path.join(ROOT, "src", "styles.css")]:
+        if b"grk_" in open(f, "rb").read():
+            grk_src.append(os.path.basename(f))
+    check("src-no-grk-key", len(grk_src) == 0, str(grk_src))
+    check("dist-has-404", "404.html" in rels, "404.html present")
+    dist_txt = open(os.path.join(DIST, "index.html"), encoding="utf-8").read() + open(os.path.join(DIST, "app.js"), encoding="utf-8").read()
+    check("no-company-internal-leak", ("hanatour.biz" not in dist_txt) and ("hanatour.com" not in dist_txt) and ("ugi@" not in dist_txt), "no internal domains/emails")
+    check("no-plain-personal-phone", "8560-6258" not in dist_txt and "010-8560" not in dist_txt, "no personal phone in dist")
+    check("dist-bundle-size", all(os.path.getsize(f) < 3_000_000 for f in files), f"max={max(os.path.getsize(f) for f in files):,}")
+    results.append(out)
 
 
 def main() -> int:
@@ -235,8 +814,23 @@ def main() -> int:
         browser = p.chromium.launch(headless=True, args=["--no-sandbox", "--disable-dev-shm-usage"])
         run({"width": 1280, "height": 800}, "desktop", results, browser, base_url)
         run({"width": 390, "height": 844}, "mobile", results, browser, base_url)
+        test_v2_flow(results, browser, base_url)
+        test_v2_deeplinks(results, browser, base_url)
+        test_v2_errors(results, browser, base_url)
+        test_v2_landing(results, browser, base_url)
+        # 모바일 v2 히어로 스크린샷
+        ctx = browser.new_context(viewport={"width": 390, "height": 844}, device_scale_factor=2, is_mobile=True, has_touch=True, locale="ko-KR", timezone_id="Asia/Seoul")
+        mp = ctx.new_page()
+        mp.goto(base_url + "/", wait_until="networkidle")
+        wait_ready(mp)
+        mp.screenshot(path=os.path.join(SHOTS, "v2-mobile-hero.png"))
+        mp.click('[data-preset="tokyo"]')
+        mp.wait_for_timeout(500)
+        mp.screenshot(path=os.path.join(SHOTS, "v2-mobile-hero-preset.png"))
+        ctx.close()
         browser.close()
     httpd.shutdown()
+    test_security_static(results)
 
     report = {"generated_at": time.strftime("%Y-%m-%d %H:%M:%S"), "results": results}
     with open(os.path.join(SHOTS, "verify_report.json"), "w", encoding="utf-8") as f:
@@ -248,7 +842,7 @@ def main() -> int:
         all_ok = all_ok and not bad
         print(f"[{r['tag']}] assertions={len(r['assertions'])} failed={len(bad)} consoleErrors={len(r['consoleErrors'])} pageErrors={len(r['pageErrors'])}")
         for k in bad:
-            print(f"   FAIL {k}: {r['assertions'][k]['detail'][:200]}")
+            print(f"   FAIL {k}: {r['assertions'][k]['detail'][:220]}")
     print("ALL OK" if all_ok else "SOME FAILED")
     return 0 if all_ok else 1
 

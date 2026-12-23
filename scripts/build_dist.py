@@ -12,7 +12,11 @@ from __future__ import annotations
 import json
 import os
 import shutil
+import sys
 from datetime import datetime, timezone
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import build_landing  # noqa: E402  (같은 scripts/ 폴더)
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = os.path.join(ROOT, "src")
@@ -162,6 +166,14 @@ def main() -> int:
     copy(os.path.join(SRC, "data", "simulation.json"), os.path.join(DIST, "data", "simulation.json"))
     # genrank_snapshot.json 은 배포본에 복사하지 않는다(GenRank.com 약관 §3 보호).
 
+    # 주제별 정적 가이드 랜딩 페이지 6종 (검색 노출: 고유 title·description·canonical·og·JSON-LD + 정적 표·FAQ)
+    with open(os.path.join(SRC, "data", "simulation.json"), encoding="utf-8") as f:
+        sim_data = json.load(f)
+    with open(os.path.join(SRC, "data", "rules.json"), encoding="utf-8") as f:
+        rules_data = json.load(f)
+    landing_paths = build_landing.build_pages(sim_data, rules_data, DIST)
+    print("landing pages:", ", ".join(landing_paths))
+
     now = datetime.now(timezone.utc).strftime("%Y-%m-%d")
     with open(os.path.join(DIST, "robots.txt"), "w", encoding="utf-8") as f:
         f.write(
@@ -171,14 +183,26 @@ def main() -> int:
             f"Sitemap: {SITE}/sitemap.xml\n"
         )
     with open(os.path.join(DIST, "sitemap.xml"), "w", encoding="utf-8") as f:
+        urls = [
+            f'  <url><loc>{SITE}/</loc><lastmod>{now}</lastmod><changefreq>weekly</changefreq><priority>1.0</priority></url>\n',
+            f'  <url><loc>{SITE}/#destinations</loc><lastmod>{now}</lastmod><priority>0.8</priority></url>\n',
+            f'  <url><loc>{SITE}/#gifts</loc><lastmod>{now}</lastmod><priority>0.8</priority></url>\n',
+            f'  <url><loc>{SITE}/#verdict</loc><lastmod>{now}</lastmod><priority>0.8</priority></url>\n',
+            f'  <url><loc>{SITE}/#simulation</loc><lastmod>{now}</lastmod><priority>0.8</priority></url>\n',
+        ]
+        landing_priority = {
+            "/ja/otc/": "0.9", "/ja/gifts/": "0.9", "/en/snacks/": "0.9",
+            "/ko/powerbank/": "0.9", "/ko/liquor/": "0.9", "/compare/": "0.9",
+        }
+        for path in landing_paths:
+            urls.append(
+                f'  <url><loc>{SITE}{path}</loc><lastmod>{now}</lastmod><changefreq>weekly</changefreq>'
+                f'<priority>{landing_priority.get(path, "0.9")}</priority></url>\n'
+            )
         f.write(
             '<?xml version="1.0" encoding="UTF-8"?>\n'
             '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-            f"  <url><loc>{SITE}/</loc><lastmod>{now}</lastmod><changefreq>weekly</changefreq><priority>1.0</priority></url>\n"
-            f"  <url><loc>{SITE}/#destinations</loc><lastmod>{now}</lastmod><priority>0.8</priority></url>\n"
-            f"  <url><loc>{SITE}/#gifts</loc><lastmod>{now}</lastmod><priority>0.8</priority></url>\n"
-            f"  <url><loc>{SITE}/#verdict</loc><lastmod>{now}</lastmod><priority>0.8</priority></url>\n"
-            f"  <url><loc>{SITE}/#simulation</loc><lastmod>{now}</lastmod><priority>0.8</priority></url>\n"
+            + "".join(urls) +
             "</urlset>\n"
         )
     manifest = {
