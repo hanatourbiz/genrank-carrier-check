@@ -20,6 +20,37 @@ DATA = os.path.join(ROOT, "data")
 DIST = os.path.join(ROOT, "dist")
 SITE = "https://genrank-carrier-check.pages.dev"
 
+NOT_FOUND_HTML = """<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>404 — 페이지를 찾을 수 없습니다 · 귀국 캐리어 판독기</title>
+<style>
+  body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: #f2ecdf; color: #16233a;
+         font-family: "Noto Sans CJK KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; }
+  main { max-width: 34em; padding: 32px 24px; text-align: center; }
+  .stamp { display: inline-block; border: 3px double #c2372c; color: #c2372c; border-radius: 10px; padding: 8px 16px;
+           font-weight: 800; font-size: 22px; transform: rotate(-6deg); }
+  h1 { font-size: 26px; margin: 18px 0 8px; }
+  p { color: #4a5568; line-height: 1.6; }
+  a { display: inline-block; margin-top: 16px; background: #16233a; color: #fbf7ee; text-decoration: none;
+      padding: 12px 20px; border-radius: 10px; font-weight: 700; }
+</style>
+</head>
+<body>
+<main>
+  <div class="stamp">404 · 세관 보류</div>
+  <h1>이 페이지는 없습니다</h1>
+  <p>주소를 다시 확인해 주세요. 이 앱은 한 장짜리 페이지이며, 데이터는 <code>/data/simulation.json</code> 과 <code>/data/rules.json</code> 만 제공합니다.</p>
+  <a href="__SITE__/">귀국 캐리어 판독기로 돌아가기</a>
+  <p style="margin-top:18px;font-size:12px">데이터 출처: GenRank.com</p>
+</main>
+</body>
+</html>
+"""
+
 FONT_SANS = "/usr/share/fonts/pickle-hwp/NotoSansCJKkr-Regular.ttf"
 FONT_SERIF = "/usr/share/fonts/pickle-hwp/NotoSerifCJKkr-Regular.ttf"
 FONT_MONO = "/usr/share/fonts/pickle-hwp/NotoSansMonoCJKkr-Regular.ttf"
@@ -162,6 +193,11 @@ def main() -> int:
     }
     with open(os.path.join(DIST, "site.webmanifest"), "w", encoding="utf-8") as f:
         json.dump(manifest, f, ensure_ascii=False, indent=2)
+
+    # 404.html 이 있어야 Cloudflare Pages 가 없는 경로에 index.html(200) 대신 404 를 돌려준다.
+    # (예: /data/genrank_snapshot.json 같은 제외 파일 — 약관 §3 보호 확인용)
+    with open(os.path.join(DIST, "404.html"), "w", encoding="utf-8") as f:
+        f.write(NOT_FOUND_HTML.replace("__SITE__", SITE))
 
     try:
         make_og(os.path.join(DIST, "og.png"))

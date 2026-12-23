@@ -149,11 +149,13 @@ python3 scripts/verify.py                   # shots/
 ```
 work/genrank-carrier-check/
 ├── README.md
+├── demo_genrank_carrier_check.mp4    # 시연 영상 48초 · 1280×720 H.264 (라이브 URL 화면 녹화)
 ├── dist/                              # 배포용 정적 빌드 (그대로 업로드)
 │   ├── index.html                     # 시맨틱 HTML + meta/OG/JSON-LD + noscript 요약
 │   ├── styles.css                     # 탑승권·세관 스탬프 톤 디자인 (반응형)
 │   ├── app.js                         # 바닐라 JS — 여행지/선물/판독/시뮬레이션 렌더 + 규칙 엔진
 │   ├── og.png                         # 1200×630 OG 이미지
+│   ├── 404.html                       # 없는 경로 404 응답용 (Pages SPA 폴백 방지)
 │   ├── robots.txt · sitemap.xml · site.webmanifest
 │   └── data/{simulation.json, rules.json}
 ├── src/
@@ -162,19 +164,19 @@ work/genrank-carrier-check/
 ├── scripts/
 │   ├── fetch_genrank.py               # GenRank API v2 수집(키는 환경변수 전용)
 │   ├── simulate.py                    # 규정 판정 + 시뮬레이션 인사이트
-│   ├── build_dist.py                  # dist/ 빌드 + OG 이미지 생성
+│   ├── build_dist.py                  # dist/ 빌드 + OG 이미지·404 페이지 생성
 │   ├── verify.py                      # Playwright 스크린샷·단언 검수
 │   ├── targets.json                   # 수집 대상 63개 카테고리
 │   └── dest_aliases.json              # 여행지 표기 정규화 매핑(ISO 코드 등)
 ├── data/
-│   ├── api_docs.md                    # GenRank API v2.13.1 문서 캡처
-│   ├── categories_{ko,ja,en}.json     # 카테고리 트리 (622개)
-│   ├── raw/{ko,ja,en}/{key}.json      # 순위 원응답 176건
-│   ├── genrank_snapshot.json          # 정규화 스냅샷
+│   ├── raw/{ko,ja,en}/{key}.json      # 순위 원응답 176건  (로컬 전용 · .gitignore)
+│   ├── categories_{ko,ja,en}.json     # 카테고리 트리 622개  (로컬 전용 · .gitignore)
+│   ├── genrank_snapshot.json          # 정규화 스냅샷 3,519항목  (로컬 전용 · .gitignore)
+│   ├── api_docs.md                    # GenRank API v2.13.1 문서 캐처  (로컬 전용 · .gitignore)
 │   └── simulation.json                # 시뮬레이션 결과(1.5MB)
 ├── worker/genrank-proxy.js            # (선택) Cloudflare Worker 프록시
-├── functions/api/genrank/[[path]].js  # (선택) Cloudflare Pages Function 프록시
-└── shots/                             # 검수 스크린샷 + verify_report.json
+├── functions/api/genrank/[[path]].js  # Cloudflare Pages Function 프록시 (/api/genrank/*)
+└── shots/                             # 대표 스크린샷 5장 + verify_report.json (나머지는 .gitignore)
 ```
 
 ---
@@ -186,9 +188,10 @@ work/genrank-carrier-check/
 - **프록시 시크릿**: Cloudflare Pages production secret `GENRANK_API_KEY`(암호화)만 설정. `ALLOWED_ORIGINS`는 비어 있어 같은 출처(`*.pages.dev` 자신)만 허용. 브라우저에는 키가 내려가지 않는다.
 - **`functions/api/genrank/[[path]].js`**: `/api/genrank/*` → `https://www.genrank.com/api/v2/*`.
   - 프록시 안전장치: GET 전용, 엔드포인트 허용 목록(`categories`, `categories/{key}`, `categories/{key}/{rankings|history|graph|matrix}`, `questions…`, `entities/search`, `entities/{id}`, `entities/{id}/overview`, `regions`, `openapi.json`), 쿼리 파라미터 허용 목록·최대 8개, 같은 출처가 아닌 Origin 은 `ALLOWED_ORIGINS` 에 명시된 것만(미설정 시 403), 오류 응답에는 상태코드만(본문·스택·키 미포함), 200 응답만 `Cache-Control: public, max-age=300`, `cf.cacheTtl 300`. 응답에 `X-GenRank-Source: GenRank.com` 헤더.
-- 배포본(=`dist/`)에는 `index.html`·`styles.css`·`app.js`·`og.png`·`robots.txt`·`sitemap.xml`·`site.webmanifest`·`data/{simulation.json, rules.json}` 만 들어간다. `data/genrank_snapshot.json` 은 의도적으로 제외(약관 §3) → `/data/genrank_snapshot.json` 은 404.
+- 배포본(=`dist/`)에는 `index.html`·`styles.css`·`app.js`·`og.png`·`404.html`·`robots.txt`·`sitemap.xml`·`site.webmanifest`·`data/{simulation.json, rules.json}` 만 들어간다. `data/genrank_snapshot.json` 은 의도적으로 제외(약관 §3) → `/data/genrank_snapshot.json` 은 404. (`dist/404.html` 이 있어야 Cloudflare Pages 가 없는 경로에 index.html(200) 대신 404 를 돌려준다.)
+- 실서버 검증(2026-12-24): `/`·`/data/rules.json`·`/data/simulation.json`·`/og.png`·`/robots.txt`·`/sitemap.xml` 200 · `/data/genrank_snapshot.json`·`/data/raw/...`·`/data/categories_ko.json` 404 · `/api/genrank/categories?language=ko` 200 + `X-GenRank-Source: GenRank.com` · `/api/genrank/admin/users` 403 · POST 405 · 외부 Origin 403 · 응답·번들에 `grk_` 0건 · 라이브 브라우저 콘솔·페이지 에러 0(`#api-mode` = `실시간 연결`).
 - 배포된 `*.pages.dev` 에서는 앱이 가벼운 단발 조회(`/api/genrank/categories/products-health-otc/rankings?language=ko&limit=1`)로 API 연결을 확인해 `#api-mode` 에 "실시간 연결" 또는 "정적 스냅샷 모드"를 표시합니다(로컬 정적 서버에서는 네트워크 호출 없음).
-- **시연 영상**: `demo_genrank_carrier_check.mp4` — 라이브 URL을 Playwright로 조작한 1280×720 H.264 45초 화면 녹화(히어로 → 01 일본 선택 → 02 伊達のくら·パブロンSゴールドW·Anker 보조배터리 담기 → 03 판독 → 04 시뮬레이션 → 05 출처).
+- **시연 영상**: `demo_genrank_carrier_check.mp4` — 라이브 URL을 Playwright로 조작한 1280×720 H.264 48초 화면 녹화(히어로 → 01 일본 선택 → 02 伊達のくら·パブロンSゴールドW·Anker Nano Power Bank 담기 → 03 판독 → 04 시뮬레이션 → 05 출처).`shots/live-desktop-hero.png`·`shots/live-mobile-hero.png` 는 실서버 화면.
 - **남은 것**: 공모전 제출 폼(참가 번호 0588) 제출 — 영상 공개 업로드 URL이 나온 뒤.
 
 ---
