@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-24 08:46:03",
+  "generated_at": "2026-12-25 00:14:28",
   "results": [
     {
       "tag": "desktop",
@@ -472,7 +472,7 @@
         },
         "share-restores-dday": {
           "ok": true,
-          "detail": "출국까지 D-5 · 귀국까지 D-12 오늘 2026-12-24 기준 (Asia/Seoul)"
+          "detail": "출국까지 D-5 · 귀국까지 D-12 오늘 2026-12-25 기준 (Asia/Seoul)"
         },
         "share-restores-calc-extra": {
           "ok": true,
@@ -495,7 +495,7 @@
         },
         "search-url-q": {
           "ok": true,
-          "detail": "http://127.0.0.1:34829/?q=%EC%9C%A1%ED%8F%AC"
+          "detail": "http://127.0.0.1:57211/?q=%EC%9C%A1%ED%8F%AC"
         },
         "search-empty-state": {
           "ok": true,
@@ -527,7 +527,7 @@
         },
         "preset-tokyo-locker-bag": {
           "ok": true,
-          "detail": "도쿄 3박4일 쇼핑백 2026-12-23 23:45 · 품목 4개 · 반입금지·검역 불러오기 삭제"
+          "detail": "도쿄 3박4일 쇼핑백 2026-12-24 15:13 · 품목 4개 · 반입금지·검역 불러오기 삭제"
         },
         "preset-tokyo-history": {
           "ok": true,
@@ -539,7 +539,7 @@
         },
         "preset-url-country": {
           "ok": true,
-          "detail": "http://127.0.0.1:34829/?country=ja"
+          "detail": "http://127.0.0.1:57211/?country=ja"
         },
         "preset-uswest-card": {
           "ok": true,
@@ -563,15 +563,15 @@
         },
         "url-sync-cat": {
           "ok": true,
-          "detail": "http://127.0.0.1:34829/?country=en&cat=products-food-snacks"
+          "detail": "http://127.0.0.1:57211/?country=en&cat=products-food-snacks"
         },
         "url-sync-q": {
           "ok": true,
-          "detail": "http://127.0.0.1:34829/?country=en&cat=products-food-snacks&q=%ED%96%A5%EC%88%98"
+          "detail": "http://127.0.0.1:57211/?country=en&cat=products-food-snacks&q=%ED%96%A5%EC%88%98"
         },
         "locker-dday": {
           "ok": true,
-          "detail": "출국까지 D-5 · 귀국까지 D-12 오늘 2026-12-24 기준 (Asia/Seoul)"
+          "detail": "출국까지 D-5 · 귀국까지 D-12 오늘 2026-12-25 기준 (Asia/Seoul)"
         },
         "instant-dday": {
           "ok": true,
@@ -579,7 +579,7 @@
         },
         "locker-save": {
           "ok": true,
-          "detail": "유럽 출장 쇼핑 2026-12-23 23:45 · 품목 5개 · 신고·과세 불러오기 삭제 유럽 와인·향수 캐리어 2026-12-23 23:45 · 품목 5개 · 신고·과세 불러오기 삭제 미국 서부 스낵 캐리어 2026-12-23 23:45 · 품목 6개 · 반입금지·검역 불러오기 삭제 도쿄 3박4일 쇼핑백 2026-12-23 23:45 · 품목 4개 · 반"
+          "detail": "유럽 출장 쇼핑 2026-12-24 15:13 · 품목 5개 · 신고·과세 불러오기 삭제 유럽 와인·향수 캐리어 2026-12-24 15:13 · 품목 5개 · 신고·과세 불러오기 삭제 미국 서부 스낵 캐리어 2026-12-24 15:13 · 품목 6개 · 반입금지·검역 불러오기 삭제 도쿄 3박4일 쇼핑백 2026-12-24 15:13 · 품목 4개 · 반"
         },
         "locker-bags-count": {
           "ok": true,
@@ -643,7 +643,7 @@
         },
         "print-sheet-content": {
           "ok": true,
-          "detail": "귀국 캐리어 체크리스트 — 도쿄 3박4일 쇼핑백 생성 2026-12-24 08:45 · 여행 D-Day: 출국까지 D-5 · 귀국까지 D-12 (출국 2026-12-29 / 귀국 2027-01-05) · 데이터 출처: GenRank.com · 규정 확인 2026-12-24 반입 불가 품목이 있습니다 — 공항에서 압수·과태료 위험 — 지금 빼거나 성분을 확인"
+          "detail": "귀국 캐리어 체크리스트 — 도쿄 3박4일 쇼핑백 생성 2026-12-25 00:14 · 여행 D-Day: 출국까지 D-5 · 귀국까지 D-12 (출국 2026-12-30 / 귀국 2027-01-06) · 데이터 출처: GenRank.com · 규정 확인 2026-12-24 반입 불가 품목이 있습니다 — 공항에서 압수·과태료 위험 — 지금 빼거나 성분을 확인"
         },
         "calc-rows-5": {
           "ok": true,
@@ -683,7 +683,7 @@
         },
         "reload-dday-persist": {
           "ok": true,
-          "detail": "출국까지 D-5 · 귀국까지 D-12 오늘 2026-12-24 기준 (Asia/Seoul)"
+          "detail": "출국까지 D-5 · 귀국까지 D-12 오늘 2026-12-25 기준 (Asia/Seoul)"
         },
         "reload-check-persist": {
           "ok": true,
@@ -691,7 +691,7 @@
         },
         "reload-locker-bags": {
           "ok": true,
-          "detail": "도쿄 3박4일 쇼핑백 2026-12-23 23:45 · 품목 4개 · 반입금지·검역 불러오기 삭제 유럽 출장 쇼핑 2026-12-23 23:45 · 품목 5개 · 신고·과세 불러오기 삭제 유럽 와인·향수 캐리어 2026-12-23 23:45 · 품목 5개 · 신고·과세"
+          "detail": "도쿄 3박4일 쇼핑백 2026-12-24 15:13 · 품목 4개 · 반입금지·검역 불러오기 삭제 유럽 출장 쇼핑 2026-12-24 15:13 · 품목 5개 · 신고·과세 불러오기 삭제 유럽 와인·향수 캐리어 2026-12-24 15:13 · 품목 5개 · 신고·과세"
         },
         "declare-blocked-tokyo": {
           "ok": true,
@@ -703,7 +703,7 @@
         },
         "declare-text": {
           "ok": true,
-          "detail": "[세관 자진신고서 요약] 생성: 2026-12-24 08:45 (KST) 여행: 출국 2026-12-29 / 귀국 2027-01-05 (출국까지 D-5 · 귀국까지 D-12) 캐리어: 유럽 와인·향수 캐리어 · 품목 5개 종합: 신고·과세 대상이 있습니다 (반입불가 0 · 신고 4 · "
+          "detail": "[세관 자진신고서 요약] 생성: 2026-12-25 00:14 (KST) 여행: 출국 2026-12-30 / 귀국 2027-01-06 (출국까지 D-5 · 귀국까지 D-12) 캐리어: 유럽 와인·향수 캐리어 · 품목 5개 종합: 신고·과세 대상이 있습니다 (반입불가 0 · 신고 4 · "
         },
         "declare-official-links": {
           "ok": true,
@@ -715,7 +715,7 @@
         },
         "share-url-has-bag": {
           "ok": true,
-          "detail": "http://127.0.0.1:34829/?country=en&cat=products-food-wine&bag=eyJ2IjoyLCJuIjoi7Jyg65-9IOyZgOyduMK37Zal7IiYIOy6kOumrOyWtC"
+          "detail": "http://127.0.0.1:57211/?country=en&cat=products-food-wine&bag=eyJ2IjoyLCJuIjoi7Jyg65-9IOyZgOyduMK37Zal7IiYIOy6kOumrOyWtC"
         },
         "share-copy-status": {
           "ok": true,
@@ -723,11 +723,11 @@
         },
         "share-url-in-addressbar": {
           "ok": true,
-          "detail": "http://127.0.0.1:34829/?country=en&cat=products-food-wine&bag=eyJ2IjoyLCJuIjoi7Jyg65-9IOyZgOyduMK37Zal7IiYIOy6kOumrOyWtCIsImQiOm51bGwsImciOlsiZW4iLCJw"
+          "detail": "http://127.0.0.1:57211/?country=en&cat=products-food-wine&bag=eyJ2IjoyLCJuIjoi7Jyg65-9IOyZgOyduMK37Zal7IiYIOy6kOumrOyWtCIsImQiOm51bGwsImciOlsiZW4iLCJw"
         },
         "share-clipboard": {
           "ok": true,
-          "detail": "http://127.0.0.1:34829/?country=en&cat=products-food-wine&bag=eyJ2IjoyLCJuIjoi7Jyg65-9IOyZgOyduMK37Zal7IiYIOy6kOumrOyWtC"
+          "detail": "http://127.0.0.1:57211/?country=en&cat=products-food-wine&bag=eyJ2IjoyLCJuIjoi7Jyg65-9IOyZgOyduMK37Zal7IiYIOy6kOumrOyWtC"
         },
         "reload-console-errors-0": {
           "ok": true,
@@ -770,7 +770,7 @@
         },
         "broken-bag-cleaned-url": {
           "ok": true,
-          "detail": "http://127.0.0.1:34829/"
+          "detail": "http://127.0.0.1:57211/"
         },
         "notice-close": {
           "ok": true,
@@ -793,7 +793,7 @@
       "assertions": {
         "api-error-banner": {
           "ok": true,
-          "detail": "실시간 API 연결 실패 — 정적 스냅샷으로 계속 동작합니다. 실패 사유: HTTP 500 (31ms) 오프라인 상태이거나 프록시가 응답하지 않아도 화면의 판정·계산은 2026-12-23 수집 스냅샷 기준으로 그대로 동작합니다. 다시 시도"
+          "detail": "실시간 API 연결 실패 — 정적 스냅샷으로 계속 동작합니다. 실패 사유: HTTP 500 (38ms) 오프라인 상태이거나 프록시가 응답하지 않아도 화면의 판정·계산은 2026-12-23 수집 스냅샷 기준으로 그대로 동작합니다. 다시 시도"
         },
         "api-error-retry-btn": {
           "ok": true,
@@ -1234,7 +1234,7 @@
         },
         "sitemap-all-landings": {
           "ok": true,
-          "detail": "<?xml version=\"1.0\" encoding=\"UTF-8\"?> <urlset xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\">   <url><loc>https://genrank-carrier-check.pages.dev/</loc><lastmod>2026-12-23</lastmod><changefreq>w"
+          "detail": "<?xml version=\"1.0\" encoding=\"UTF-8\"?> <urlset xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\">   <url><loc>https://genrank-carrier-check.pages.dev/</loc><lastmod>2026-12-25</lastmod><changefreq>w"
         },
         "sitemap-main": {
           "ok": true,
@@ -1243,6 +1243,388 @@
         "robots-sitemap": {
           "ok": true,
           "detail": "User-agent: * Allow: /  Sitemap: https://genrank-carrier-check.pages.dev/sitemap.xml "
+        }
+      },
+      "consoleErrors": [],
+      "pageErrors": []
+    },
+    {
+      "tag": "v3-static",
+      "assertions": {
+        "raw-v3-diff-phrase": {
+          "ok": true,
+          "detail": "diff phrase in raw HTML"
+        },
+        "raw-v3-three-country": {
+          "ok": true,
+          "detail": "3-country summary in raw HTML"
+        },
+        "raw-v3-e-links": {
+          "ok": true,
+          "detail": "ja=8 en=4"
+        },
+        "raw-v3-item-pages": {
+          "ok": true,
+          "detail": "[]"
+        },
+        "raw-v3-case-ids": {
+          "ok": true,
+          "detail": "case anchor ids"
+        },
+        "raw-v3-weekly-note": {
+          "ok": true,
+          "detail": "weekly revisit note in raw HTML"
+        },
+        "raw-v3-text-length": {
+          "ok": true,
+          "detail": "text chars=7392"
+        },
+        "brief-visible": {
+          "ok": true,
+          "detail": "단순 약품 체커가 아닌 — 한·일·북미 3개국 AI 추천 2,859개 전수 교차 분석  같은 질문에도 나라별 AI의 답이 다릅니다. GenRank.com 한국·일본·북미 3개 언어 인덱스의 63개 카테고리(여행지 10·제품 53) Top20, 176건·3,519개 항목을 수집해 판매처·인증기관·브랜드 단독을 뺀 2,859"
+        },
+        "case-cards-6": {
+          "ok": true,
+          "detail": "6"
+        },
+        "case-cards-genrank-links": {
+          "ok": true,
+          "detail": "12"
+        },
+        "case-cards-detail-links": {
+          "ok": true,
+          "detail": "detail links"
+        },
+        "case-cards-text": {
+          "ok": true,
+          "detail": "일본 AI · 상비약 9위 반입금지·검역  パブロンSゴールドW  파브론 S 골드 W — 일본 감기약  성분 반입 제한(디히드로코데인)  파브론 시리즈(파브론 골드A·S골드W) — 디히드로코데인(마약류) 함유. 한국 반입 제한 성분 — 식약처 승인 없이는 소량·자가용도 불허  판정 상세 · GenRank.com 원문 ↗ · 앱에서 판독  일본 AI · 선물 "
+        },
+        "v3-overflow-desktop": {
+          "ok": true,
+          "detail": "overflow=0px"
+        },
+        "v3-search-empty": {
+          "ok": true,
+          "detail": "‘zzzz없는검색어’ 검색 결과가 없습니다. 추천 검색어로 바로 찾아보세요. 육포 보조배터리 향수 パブロン 와인 치즈 도쿄 상비약"
+        },
+        "item/item/pabron-s-gold-w/-status": {
+          "ok": true,
+          "detail": "status=200"
+        },
+        "item/item/pabron-s-gold-w/-title": {
+          "ok": true,
+          "detail": "パブロンSゴールドW — 일본 AI 일반의약품 및 상비약 9위 · 반입금지·검역 | 귀국 캐리어 판독기"
+        },
+        "item/item/pabron-s-gold-w/-canonical": {
+          "ok": true,
+          "detail": "https://genrank-carrier-check.pages.dev/item/pabron-s-gold-w/"
+        },
+        "item/item/pabron-s-gold-w/-verdict": {
+          "ok": true,
+          "detail": "ICN 귀국 캐리어 판독기 GENRANK.COM 3개국 AI 추천 × 한국 입국 규정 출처: GenRank.com 홈 › 대표 반전 품목 › パブロンSゴールドW  GENRANK.COM 일본 AI AI 추천 · 일반의"
+        },
+        "item/item/pabron-s-gold-w/-genrank-link": {
+          "ok": true,
+          "detail": "23"
+        },
+        "item/item/pabron-s-gold-w/-deeplink": {
+          "ok": true,
+          "detail": "deeplink"
+        },
+        "item/item/pabron-s-gold-w/-no-appjs": {
+          "ok": true,
+          "detail": "static page without app.js"
+        },
+        "item/item/pabron-s-gold-w/-h1": {
+          "ok": true,
+          "detail": "1"
+        },
+        "item/item/pabron-s-gold-w/-source": {
+          "ok": true,
+          "detail": "source mark"
+        },
+        "item/item/pabron-s-gold-w/-jsonld": {
+          "ok": true,
+          "detail": "['WebPage', 'BreadcrumbList', 'FAQPage', 'ItemList']"
+        },
+        "item/item/pabron-s-gold-w/-rows": {
+          "ok": true,
+          "detail": "20"
+        },
+        "item/item/pabron-s-gold-w/-console": {
+          "ok": true,
+          "detail": ""
+        },
+        "item/item/idatenokura/-status": {
+          "ok": true,
+          "detail": "status=200"
+        },
+        "item/item/idatenokura/-title": {
+          "ok": true,
+          "detail": "伊達のくら — 일본 AI 선물용 과자 및 택배 주문 먹거리 6위 · 주의·조건부 | 귀국 캐리어 판독기"
+        },
+        "item/item/idatenokura/-canonical": {
+          "ok": true,
+          "detail": "https://genrank-carrier-check.pages.dev/item/idatenokura/"
+        },
+        "item/item/idatenokura/-verdict": {
+          "ok": true,
+          "detail": "ICN 귀국 캐리어 판독기 GENRANK.COM 3개국 AI 추천 × 한국 입국 규정 출처: GenRank.com 홈 › 대표 반전 품목 › 伊達のくら  GENRANK.COM 일본 AI AI 추천 · 선물용 과자 및"
+        },
+        "item/item/idatenokura/-genrank-link": {
+          "ok": true,
+          "detail": "23"
+        },
+        "item/item/idatenokura/-deeplink": {
+          "ok": true,
+          "detail": "deeplink"
+        },
+        "item/item/idatenokura/-no-appjs": {
+          "ok": true,
+          "detail": "static page without app.js"
+        },
+        "item/item/idatenokura/-h1": {
+          "ok": true,
+          "detail": "1"
+        },
+        "item/item/idatenokura/-source": {
+          "ok": true,
+          "detail": "source mark"
+        },
+        "item/item/idatenokura/-jsonld": {
+          "ok": true,
+          "detail": "['WebPage', 'BreadcrumbList', 'FAQPage', 'ItemList']"
+        },
+        "item/item/idatenokura/-rows": {
+          "ok": true,
+          "detail": "20"
+        },
+        "item/item/idatenokura/-console": {
+          "ok": true,
+          "detail": ""
+        },
+        "item/item/matsusakagyu/-status": {
+          "ok": true,
+          "detail": "status=200"
+        },
+        "item/item/matsusakagyu/-title": {
+          "ok": true,
+          "detail": "松阪牛 — 일본 AI 선물용 과자 및 택배 주문 먹거리 13위 · 반입금지·검역 | 귀국 캐리어 판독기"
+        },
+        "item/item/matsusakagyu/-canonical": {
+          "ok": true,
+          "detail": "https://genrank-carrier-check.pages.dev/item/matsusakagyu/"
+        },
+        "item/item/matsusakagyu/-verdict": {
+          "ok": true,
+          "detail": "ICN 귀국 캐리어 판독기 GENRANK.COM 3개국 AI 추천 × 한국 입국 규정 출처: GenRank.com 홈 › 대표 반전 품목 › 松阪牛  GENRANK.COM 일본 AI AI 추천 · 선물용 과자 및 택"
+        },
+        "item/item/matsusakagyu/-genrank-link": {
+          "ok": true,
+          "detail": "23"
+        },
+        "item/item/matsusakagyu/-deeplink": {
+          "ok": true,
+          "detail": "deeplink"
+        },
+        "item/item/matsusakagyu/-no-appjs": {
+          "ok": true,
+          "detail": "static page without app.js"
+        },
+        "item/item/matsusakagyu/-h1": {
+          "ok": true,
+          "detail": "1"
+        },
+        "item/item/matsusakagyu/-source": {
+          "ok": true,
+          "detail": "source mark"
+        },
+        "item/item/matsusakagyu/-jsonld": {
+          "ok": true,
+          "detail": "['WebPage', 'BreadcrumbList', 'FAQPage', 'ItemList']"
+        },
+        "item/item/matsusakagyu/-rows": {
+          "ok": true,
+          "detail": "20"
+        },
+        "item/item/matsusakagyu/-console": {
+          "ok": true,
+          "detail": ""
+        },
+        "item/item/anker-nano-power-bank-10000/-status": {
+          "ok": true,
+          "detail": "status=200"
+        },
+        "item/item/anker-nano-power-bank-10000/-title": {
+          "ok": true,
+          "detail": "Anker Nano Power Bank (10000mAh, 45W, 巻取り式USB-Cケーブル) — 일본 AI 충전기 및 보조배터리 2위 · 주의·조건부 | 귀국 캐리어 판독기"
+        },
+        "item/item/anker-nano-power-bank-10000/-canonical": {
+          "ok": true,
+          "detail": "https://genrank-carrier-check.pages.dev/item/anker-nano-power-bank-10000/"
+        },
+        "item/item/anker-nano-power-bank-10000/-verdict": {
+          "ok": true,
+          "detail": "ICN 귀국 캐리어 판독기 GENRANK.COM 3개국 AI 추천 × 한국 입국 규정 출처: GenRank.com 홈 › 대표 반전 품목 › Anker Nano Power Bank  GENRANK.COM 일본 AI "
+        },
+        "item/item/anker-nano-power-bank-10000/-genrank-link": {
+          "ok": true,
+          "detail": "23"
+        },
+        "item/item/anker-nano-power-bank-10000/-deeplink": {
+          "ok": true,
+          "detail": "deeplink"
+        },
+        "item/item/anker-nano-power-bank-10000/-no-appjs": {
+          "ok": true,
+          "detail": "static page without app.js"
+        },
+        "item/item/anker-nano-power-bank-10000/-h1": {
+          "ok": true,
+          "detail": "1"
+        },
+        "item/item/anker-nano-power-bank-10000/-source": {
+          "ok": true,
+          "detail": "source mark"
+        },
+        "item/item/anker-nano-power-bank-10000/-jsonld": {
+          "ok": true,
+          "detail": "['WebPage', 'BreadcrumbList', 'FAQPage', 'ItemList']"
+        },
+        "item/item/anker-nano-power-bank-10000/-rows": {
+          "ok": true,
+          "detail": "20"
+        },
+        "item/item/anker-nano-power-bank-10000/-console": {
+          "ok": true,
+          "detail": ""
+        },
+        "item/item/jack-links/-status": {
+          "ok": true,
+          "detail": "status=200"
+        },
+        "item/item/jack-links/-title": {
+          "ok": true,
+          "detail": "Jack Link’s — 북미 AI 스낵 및 과자 7위 · 반입금지·검역 | 귀국 캐리어 판독기"
+        },
+        "item/item/jack-links/-canonical": {
+          "ok": true,
+          "detail": "https://genrank-carrier-check.pages.dev/item/jack-links/"
+        },
+        "item/item/jack-links/-verdict": {
+          "ok": true,
+          "detail": "ICN 귀국 캐리어 판독기 GENRANK.COM 3개국 AI 추천 × 한국 입국 규정 출처: GenRank.com 홈 › 대표 반전 품목 › Jack Link’s  GENRANK.COM 북미 AI AI 추천 · 스낵"
+        },
+        "item/item/jack-links/-genrank-link": {
+          "ok": true,
+          "detail": "23"
+        },
+        "item/item/jack-links/-deeplink": {
+          "ok": true,
+          "detail": "deeplink"
+        },
+        "item/item/jack-links/-no-appjs": {
+          "ok": true,
+          "detail": "static page without app.js"
+        },
+        "item/item/jack-links/-h1": {
+          "ok": true,
+          "detail": "1"
+        },
+        "item/item/jack-links/-source": {
+          "ok": true,
+          "detail": "source mark"
+        },
+        "item/item/jack-links/-jsonld": {
+          "ok": true,
+          "detail": "['WebPage', 'BreadcrumbList', 'FAQPage', 'ItemList']"
+        },
+        "item/item/jack-links/-rows": {
+          "ok": true,
+          "detail": "20"
+        },
+        "item/item/jack-links/-console": {
+          "ok": true,
+          "detail": ""
+        },
+        "item/item/jackery-explorer-1000-v2/-status": {
+          "ok": true,
+          "detail": "status=200"
+        },
+        "item/item/jackery-explorer-1000-v2/-title": {
+          "ok": true,
+          "detail": "Jackery Explorer 1000 v2 — 북미 AI 충전기 및 보조배터리 12위 · 반입금지·검역 | 귀국 캐리어 판독기"
+        },
+        "item/item/jackery-explorer-1000-v2/-canonical": {
+          "ok": true,
+          "detail": "https://genrank-carrier-check.pages.dev/item/jackery-explorer-1000-v2/"
+        },
+        "item/item/jackery-explorer-1000-v2/-verdict": {
+          "ok": true,
+          "detail": "ICN 귀국 캐리어 판독기 GENRANK.COM 3개국 AI 추천 × 한국 입국 규정 출처: GenRank.com 홈 › 대표 반전 품목 › Jackery Explorer 1000 v2  GENRANK.COM 북미 "
+        },
+        "item/item/jackery-explorer-1000-v2/-genrank-link": {
+          "ok": true,
+          "detail": "23"
+        },
+        "item/item/jackery-explorer-1000-v2/-deeplink": {
+          "ok": true,
+          "detail": "deeplink"
+        },
+        "item/item/jackery-explorer-1000-v2/-no-appjs": {
+          "ok": true,
+          "detail": "static page without app.js"
+        },
+        "item/item/jackery-explorer-1000-v2/-h1": {
+          "ok": true,
+          "detail": "1"
+        },
+        "item/item/jackery-explorer-1000-v2/-source": {
+          "ok": true,
+          "detail": "source mark"
+        },
+        "item/item/jackery-explorer-1000-v2/-jsonld": {
+          "ok": true,
+          "detail": "['WebPage', 'BreadcrumbList', 'FAQPage', 'ItemList']"
+        },
+        "item/item/jackery-explorer-1000-v2/-rows": {
+          "ok": true,
+          "detail": "20"
+        },
+        "item/item/jackery-explorer-1000-v2/-console": {
+          "ok": true,
+          "detail": ""
+        },
+        "item-titles-unique": {
+          "ok": true,
+          "detail": "['パブロンSゴールドW — 일본 AI 일반의약품 및 상비약 9위 · 반입금지·검역 | 귀국 캐리어 판독기', '伊達のくら — 일본 AI 선물용 과자 및 택배 주문 먹거리 6위 · 주의·조건부 | 귀국 캐리어 판독기', '松阪牛 — 일본 AI 선물용 과자 및 택배 주문 먹거리 13위 · 반입금지·검역 | 귀국 캐리어 판독기', 'Anker Nano Power"
+        },
+        "v3-sitemap-items": {
+          "ok": true,
+          "detail": "item pages in sitemap"
+        },
+        "v3-sitemap-lastmod-kst": {
+          "ok": true,
+          "detail": "lastmod=2026-12-25"
+        }
+      },
+      "consoleErrors": [],
+      "pageErrors": []
+    },
+    {
+      "tag": "v3-mobile",
+      "assertions": {
+        "v3-mobile-case-cards-6": {
+          "ok": true,
+          "detail": "6"
+        },
+        "v3-mobile-overflow-cases": {
+          "ok": true,
+          "detail": "overflow=0px"
+        },
+        "v3-mobile-console": {
+          "ok": true,
+          "detail": ""
         }
       },
       "consoleErrors": [],

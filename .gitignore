@@ -29,5 +29,14 @@ shots/*
 !shots/v2-desktop-hero.png
 !shots/v2-desktop-checklist.png
 !shots/v2-mobile-hero.png
+!shots/v2-mobile-hero-preset.png
 !shots/v2-landing-otc.png
+!shots/v2-desktop-api-error.png
+!shots/v2-desktop-data-error.png
+!shots/v3-desktop-hero-brief.png
+!shots/v3-desktop-static-cases.png
+!shots/v3-desktop-search-empty.png
+!shots/v3-item-pabron.png
+!shots/v3-mobile-hero-brief.png
+!shots/v3-mobile-static-cases.png
 !shots/verify_report.json

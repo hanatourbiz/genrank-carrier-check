@@ -33,6 +33,42 @@ GUIDES = [
     ("/compare/", "한·일·북미 3개국 AI 추천 여행지 교차 비교"),
 ]
 
+# ── v3: 대표 반전 품목 정적 페이지(/item/{slug}/) — 품목별 고유 주소·검색 노출 보강 ──
+# (path, lang, category key, rank in category, short label, ko gloss, anchor id on main page)
+REVERSAL_ITEMS = [
+    {"path": "/item/pabron-s-gold-w/", "lang": "ja", "key": "products-health-otc", "rank": 9,
+     "short": "パブロンSゴールドW", "gloss": "파브론 S 골드 W — 일본 감기약", "anchor": "case-pabron"},
+    {"path": "/item/idatenokura/", "lang": "ja", "key": "products-food-souvenirs", "rank": 6,
+     "short": "伊達のくら", "gloss": "다테노쿠라 — 육류·모츠나베 선물 브랜드(브랜드 단독)", "anchor": "case-idatenokura"},
+    {"path": "/item/matsusakagyu/", "lang": "ja", "key": "products-food-souvenirs", "rank": 13,
+     "short": "松阪牛", "gloss": "마쓰사카 소고기", "anchor": "case-matsusakagyu"},
+    {"path": "/item/anker-nano-power-bank-10000/", "lang": "ja", "key": "products-electronics-power", "rank": 2,
+     "short": "Anker Nano Power Bank", "gloss": "앙커 나노 보조배터리 10,000mAh 45W", "anchor": "case-anker"},
+    {"path": "/item/jack-links/", "lang": "en", "key": "products-food-snacks", "rank": 7,
+     "short": "Jack Link’s", "gloss": "잭링크스 육포·육가공 스틱", "anchor": "case-jack-links"},
+    {"path": "/item/jackery-explorer-1000-v2/", "lang": "en", "key": "products-electronics-power", "rank": 12,
+     "short": "Jackery Explorer 1000 v2", "gloss": "재커리 익스플로러 1000 v2 — 휴대용 파워스테이션", "anchor": "case-jackery"},
+]
+
+CATEGORY_LANDING = {
+    "products-health-otc": ("/ja/otc/", "일본 상비약 한국 입국 반입 체크"),
+    "products-food-souvenirs": ("/ja/gifts/", "일본 선물 먹거리 검역 반입 체크"),
+    "products-food-snacks": ("/en/snacks/", "북미 스낵·육포 반입 체크"),
+    "products-electronics-power": ("/ko/powerbank/", "보조배터리·파워스테이션 기내 반입 체크"),
+    "products-food-wine": ("/ko/liquor/", "해외 주류·향수 면세 한도 계산"),
+    "products-food-spirits": ("/ko/liquor/", "해외 주류·향수 면세 한도 계산"),
+    "products-beauty-fragrance": ("/ko/liquor/", "해외 주류·향수 면세 한도 계산"),
+}
+
+PLACEMENT_KO = {
+    "기내(위탁불가)": "기내 전용 · 위탁 불가",
+    "기내": "기내 권장",
+    "위탁": "위탁(캐리어)",
+    "반입불가": "반입 불가",
+    "": "기내·위탁 가능",
+    "-": "기내·위탁 가능",
+}
+
 JA_GLOSS = {
     "シガール": "얇게 구운 버터 쿠키",
     "ドゥーブルフロマージュ": "두 겹 치즈 케이크",
@@ -198,8 +234,10 @@ def ld_json(path: str, name: str, desc: str, crumbs: list[tuple[str, str]],
 
 def page_shell(*, path: str, title: str, desc: str, crumb_current: str, h1: str, kicker: str,
                lead: str, body: str, faqs: list[tuple[str, str]], ld_items: tuple[str, list[tuple[str, str]]] | None,
-               deeplink: str, deeplink_label: str, current: str) -> str:
-    crumbs = [("귀국 캐리어 판독기", SITE + "/"), ("주제별 가이드", SITE + "/#guides"), (crumb_current, SITE + path)]
+               deeplink: str, deeplink_label: str, current: str,
+               crumb_mid: tuple[str, str] | None = None) -> str:
+    mid = crumb_mid or ("주제별 가이드", SITE + "/#guides")
+    crumbs = [("귀국 캐리어 판독기", SITE + "/"), mid, (crumb_current, SITE + path)]
     ld = ld_json(path, title, desc, crumbs, faqs, ld_items)
     faq_section = f"""
     <section class="landing-section" id="faq">
@@ -244,7 +282,7 @@ def page_shell(*, path: str, title: str, desc: str, crumb_current: str, h1: str,
     </div>
   </header>
   <main class="wrap">
-    <nav class="landing-crumbs" aria-label="breadcrumb"><a href="/">홈</a> › <a href="/#guides">주제별 가이드</a> › <span>{e(crumb_current)}</span></nav>
+    <nav class="landing-crumbs" aria-label="breadcrumb"><a href="/">홈</a> › <a href="{e(mid[1].replace(SITE, ''))}">{e(mid[0])}</a> › <span>{e(crumb_current)}</span></nav>
     <section class="landing-hero">
       <p class="kicker"><span class="kicker-line"></span> {e(kicker)}</p>
       <h1>{h1}</h1>
@@ -742,6 +780,109 @@ def build_pages(sim: dict, rules: dict, out_dir: str) -> list[str]:
     return written
 
 
+def build_item_pages(sim: dict, rules: dict, out_dir: str) -> list[str]:
+    """대표 반전 품목 6개의 정적 판정 페이지(/item/{slug}/)를 생성한다(JS 없이 크롤링 가능)."""
+    cats = {c["key"]: c for c in sim["categories"]}
+    vlabels = sim.get("verdictLabels", {})
+    written = []
+
+    def write(path: str, html_text: str) -> None:
+        d = os.path.join(out_dir, path.strip("/"))
+        os.makedirs(d, exist_ok=True)
+        with open(os.path.join(d, "index.html"), "w", encoding="utf-8") as f:
+            f.write(html_text)
+        written.append(path)
+
+    entries = []
+    for spec in REVERSAL_ITEMS:
+        cat = cats[spec["key"]]
+        b = cat["byLang"].get(spec["lang"]) or {}
+        it = next((x for x in b.get("items", []) if x.get("rank") == spec["rank"]), None)
+        if it:
+            entries.append({**spec, "cat": cat, "week": b.get("week_start", ""), "item": it})
+
+    for ent in entries:
+        cat, it, lang = ent["cat"], ent["item"], ent["lang"]
+        name, rank = it["name"], it["rank"]
+        v = it.get("verdict", "")
+        vlabel = vlabels.get(v, v)
+        label = it.get("label", "")
+        reason = it.get("reason", "")
+        placement = PLACEMENT_KO.get(it.get("placement", ""), "기내·위탁 가능")
+        score = float(it.get("score") or 0)
+        rows = rows_from_cat(sim, cat, lang)
+        url = entity_url(lang, it.get("slug", ""))
+        curl = cat_url(lang, cat["key"])
+        deeplink = f"/?country={lang}&cat={ent['key']}"
+        blocked = [r["name"] for r in rows if r["verdict"] == "PROHIBITED" and r["name"] != name]
+        cat_link = CATEGORY_LANDING.get(cat["key"])
+        others = [x for x in entries if x["path"] != ent["path"]]
+        blocked_q = (
+            f"이 품목 외에 {', '.join(blocked[:4])} 등 {len(blocked)}개가 반입금지·검역입니다."
+            if blocked else "이 카테고리 Top20에서는 이 품목이 유일한 반입금지·검역 품목입니다."
+        )
+        faqs = [
+            (f"{name}는 한국에 들여올 수 있나요?",
+             f"{vlabel} 판정입니다. {label} — {reason}. 최종 통관·검역 판단은 세관·검역관의 몫이며 관세청 125에 확인할 수 있습니다."),
+            (f"GenRank.com에서 {name}은 몇 위인가요?",
+             f"GenRank.com {LANG_LABEL[lang]} 인덱스의 {cat['name_ko']} 카테고리 {rank}위, GenRank 점수 {score:.1f}입니다(week_start {ent['week']}). "
+             f"원문 주소는 {url} 입니다."),
+            (f"같은 {cat['name_ko']} 카테고리에서 더 반입이 제한되는 품목은?", blocked_q),
+            ("측정 시점과 판정 기준은?",
+             "한국 인덱스는 week_start 2026-12-20, 일본·북미 인덱스는 week_start 2026-11-29로 측정 주차가 달라 동일 시점 비교가 아닙니다. "
+             "판정 기준은 관세법 시행규칙 제48조·인천공항 기내 액체 100mL·국토교통부 보조배터리 고시·농림축산검역본부 검역·식약처 의약품 규정(2026-12-24 확인)입니다."),
+        ]
+        case_links = "".join(
+            f'<a href="{x["path"]}">{e(x["short"])}</a>' for x in others
+        )
+        body = f"""
+    {stats_html([
+        (f"{rank}위", f"{LANG_LABEL[lang]} AI · {cat['name_ko']}", False),
+        (vlabel, "한국 입국 판정", v in ("PROHIBITED", "DECLARE")),
+        (placement, "가방 위치", False),
+        (f"{score:.1f}", "GenRank 점수", False),
+    ])}
+    <section class="landing-section" id="verdict">
+      <h2>판정 결과 — {e(name)}</h2>
+      <div class="card">
+        <p><span class="verdict-badge v-{e(v)}">{e(vlabel)}</span> <b>{e(label)}</b></p>
+        <p>{e(reason)}</p>
+        <ul class="diff-facts">
+          <li><b>GenRank.com 원문</b>: <a href="{e(url)}" target="_blank" rel="noopener">{e(url)}</a></li>
+          <li><b>GenRank.com 카테고리</b>: <a href="{e(curl)}" target="_blank" rel="noopener">{e(cat['name_ko'])} ({e(cat['key'])})</a></li>
+          <li><b>측정 주차</b>: {LANG_LABEL[lang]} week_start {e(ent['week'])}</li>
+          <li><b>같은 카테고리 가이드</b>: {f'<a href="{cat_link[0]}">{e(cat_link[1])}</a>' if cat_link else '—'}</li>
+        </ul>
+      </div>
+    </section>
+    <section class="landing-section" id="table">
+      <h2>{e(cat['name_ko'])} Top20 — {LANG_LABEL[lang]} AI 추천 판정</h2>
+      {table(f"{LANG_LABEL[lang]} 인덱스 · week_start {ent['week']} · GenRank.com · 상위 20개 품목 판정 (빨간 행 = 반입금지·성분 제한, 노란 행 = 주의·조건부)", rows)}
+      <p class="micro-note">출처: GenRank.com — 각 품목 이름을 누르면 GenRank.com 원문 페이지(/e/{{slug}})로 이동합니다. 판정은 카테고리 성격·성분·품목명 단서 기반 규칙 엔진의 참고 결과입니다.</p>
+    </section>
+    <section class="landing-section" id="cases">
+      <h2>대표 반전 품목 6선</h2>
+      <div class="landing-related">{case_links}<a href="/#static-cases">메인 앱에서 6선 보기</a></div>
+    </section>"""
+        write(ent["path"], page_shell(
+            path=ent["path"],
+            title=f"{name} — {LANG_LABEL[lang]} {cat['name_ko']} {rank}위 · {vlabel} | 귀국 캐리어 판독기",
+            desc=f"GenRank.com {LANG_LABEL[lang]} 인덱스 {cat['name_ko']} {rank}위 {name}. 한국 입국 판정: {vlabel} — {label}. {reason} GenRank.com 원문·같은 카테고리 Top20 판정 수록.",
+            crumb_current=ent["short"],
+            h1=f"{e(name)} <em>{e(vlabel)}</em>",
+            kicker=f"GENRANK.COM {LANG_LABEL[lang]} AI 추천 · {cat['name_ko']} {rank}위 × 한국 입국 규정",
+            lead=f'GenRank.com {LANG_LABEL[lang]} AI가 {cat["name_ko"]} 카테고리에서 {rank}위로 추천한 <strong>{e(name)}</strong>의 한국 입국 판정입니다. '
+                 f'결과는 <strong>{e(vlabel)}</strong> — {e(label)}. {e(ent["gloss"])}.',
+            body=body, faqs=faqs,
+            ld_items=(f"{cat['name_ko']} Top20 — {LANG_LABEL[lang]} AI 추천 판정", [(r["name"], r["url"]) for r in rows]),
+            deeplink=deeplink, deeplink_label=f"{cat['name_ko']} 카테고리를 앱에서 바로 판독하기",
+            current=ent["path"],
+            crumb_mid=("대표 반전 품목", SITE + "/#static-cases"),
+        ))
+
+    return written
+
+
 if __name__ == "__main__":  # 단독 실행(디버그용): dist/ 없이 임시 폴더에 생성
     import sys
     root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -750,3 +891,5 @@ if __name__ == "__main__":  # 단독 실행(디버그용): dist/ 없이 임시 �
     out = sys.argv[1] if len(sys.argv) > 1 else os.path.join(root, "dist")
     paths = build_pages(sim, rules, out)
     print("landing pages:", paths)
+    items = build_item_pages(sim, rules, out)
+    print("item pages:", items)

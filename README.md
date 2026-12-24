@@ -50,6 +50,7 @@ python3 scripts/verify.py                  # shots/desktop-*.png, shots/mobile-*
 
 2026-12-24 2차 검수 결과: **데스크톱 44/44 · 모바일 46/46 통과 · 콘솔 에러 0 · 페이지 에러 0 · 가로 오버플로 0**.
 2026-12-24 v2 검수 결과(`scripts/verify.py`): **10개 그룹 · 301개 단언 전부 통과** — 데스크톱 53 · 모바일 55 · v2-flow 61 · v2-share-restore 6 · v2-deeplink 11 · v2-errors 6 · v2-data-error 4 · v2-corrupt-storage 3 · v2-landing 94 · static-security 8. (오류 주입 테스트 2건의 예상된 콘솔 로그 외 콘솔·페이지 에러 0, 가로 오버플로 0)
+2026-12-25 v3 검수 결과(`scripts/verify.py`): **12개 그룹 · 393개 단언 전부 통과** — 위 10개 그룹 + **v3-static 89** + **v3-mobile 3**. (v3 정적 HTML·품목별 정적 페이지 6종·sitemap lastmod KST 검증 — §11 참고)
 
 ---
 
@@ -165,8 +166,9 @@ work/genrank-carrier-check/
 ├── scripts/
 │   ├── fetch_genrank.py               # GenRank API v2 수집(키는 환경변수 전용)
 │   ├── simulate.py                    # 규정 판정 + 시뮬레이션 인사이트
-│   ├── build_dist.py                  # dist/ 빌드 + OG 이미지·404 페이지 생성
-│   ├── verify.py                      # Playwright 스크린샷·단언 검수
+│   ├── build_dist.py                  # dist/ 빌드 + OG 이미지·404 페이지 생성 + sitemap(KST 날짜)
+│   ├── build_landing.py               # 정적 가이드 6종 + 품목별 정적 판정 페이지 6종(/item/*) 생성
+│   ├── verify.py                      # Playwright 스크린샷·단언 검수(v2 301 + v3 92)
 │   ├── targets.json                   # 수집 대상 63개 카테고리
 │   └── dest_aliases.json              # 여행지 표기 정규화 매핑(ISO 코드 등)
 ├── data/
@@ -260,3 +262,47 @@ work/genrank-carrier-check/
 - 재제출 기록: `submission/dev_description_v2.txt` · `submission/results_20261224.md`(v2 절 추가)
 - 보안·약관 유지: `grk_` 0건 · `genrank_snapshot.json`/`data/raw`/`categories_*.json` 배포본 미포함 · `404.html` 유지 · `출처: GenRank.com` 유지 · 사내 도메인·개인 전화·이메일 0건(static-security 8/8)
 
+---
+
+## 11. v3 정적 HTML·검색 노출 보강 — JS 미실행 심사 대응 (2026-12-25)
+
+v2 예선 점수 52.9/80의 최대 감점은 **GenRank.com 연결 +4.2**(“초기 정적 HTML(JS 미실행)에 품목별 원문 `/e/{slug}` 링크가 안 보임”), **독창성 +3.3**(“단순 약품 체커처럼 보임”), **검색 노출 +2.5**(“품목·질문별 주소 부재”), **사용자와 문제 +2.5**(재방문 장치), **디자인 +2.5**(모바일·반응형 근거), **안정성 +0.5**(오류 UI 문서화)였다. v3는 이 6가지를 모두 정적 HTML·문서에서 직접 확인할 수 있게 했다.
+
+| 감점 항목 | v3 보강 |
+|---|---|
+| **GenRank.com 연결 +4.2** | 초기 `src/index.html`(빌드 후 `dist/index.html`, 40KB · 본문 텍스트 약 7,400자) **섹션 `#static-cases`에 대표 반전 품목 6개를 정적 HTML로 렌더링** — `パブロンSゴールドW`(일본 상비약 9위 · 반입금지·성분 제한), `伊達のくら`(일본 선물 먹거리 6위 · 주의·조건부), `松阪牛`(13위 · 검역 반입금지), `Anker Nano Power Bank`(보조배터리 2위 · 기내 전용), `Jack Link’s`(북미 스낵 7위 · 육가공 검역 반입금지), `Jackery Explorer 1000 v2`(12위 · 160Wh 초과 반입 불가). 각 카드에 **실제 `https://www.genrank.com/{ja-jp\|en-us}/e/{slug}` 직접 링크**(ja 4 + en 2, 데이터 원문 slug로 생성)와 판정 요약·이유를 그대로 적었다. |
+| **독창성 +3.3** | 같은 초기 HTML의 히어로 바로 아래 `#hero-brief` 정적 블록에 **“단순 약품 체커가 아닌 — 한·일·북미 3개국 AI 추천 2,859개 전수 교차 분석”** 문구와 **3개국 비교 요약**(한국 50.5% · 941개 중 475개 / 일본 50.8% · 1,007개 중 512개 / 북미 46.3% · 911개 중 422개 / 3개국 여행지 Top10·Top20 공통 4·8)을 배치. |
+| **검색 노출 +2.5** | **품목별 정적 페이지 6종** `scripts/build_landing.py:build_item_pages()` → `/item/pabron-s-gold-w/` · `/item/idatenokura/` · `/item/matsusakagyu/` · `/item/anker-nano-power-bank-10000/` · `/item/jack-links/` · `/item/jackery-explorer-1000-v2/` (고유 title·description·canonical·og·JSON-LD WebPage/Breadcrumb/FAQ/ItemList + 같은 카테고리 Top20 표 + FAQ, app.js 없음). 메인 `#static-cases`에서 각 페이지로 앵커(`#case-pabron` 등)·링크를 걸고 `sitemap.xml`에 전부 추가, `lastmod`를 한국 시간(KST) 오늘 날짜(2026-12-25)로 통일(`build_dist.py`). |
+| **사용자와 문제 +2.5** | `#hero-brief`의 `#weekly-note`에 **측정 주차(한국 2026-12-20 · 일본·북미 2026-11-29)** 및 “주간 인덱스가 갱신되면 판정도 갱신 — **북마크**해 두고 다음 여행 전에 다시 확인, **공유 링크**(`#tool-share`)” 안내를 추가. |
+| **디자인 +2.5** | 모바일 반응형 레이아웃·스크린샷을 아래 11.3에 문서화. |
+| **안정성 +0.5** | 빈 검색·API 실패·데이터 로드 오류 UI를 아래 11.2에 문서화하고 스크린샷 경로를 붙였다. |
+
+### 11.1 v3 검수 결과
+
+`scripts/verify.py`(2026-12-25): **12개 그룹 · 393개 단언 전부 통과** — 데스크톱 53 · 모바일 55 · v2-share-restore 6 · v2-flow 61 · v2-deeplink 11 · v2-errors 6 · v2-data-error 4 · v2-corrupt-storage 3 · v2-landing 94 · **v3-static 89** · **v3-mobile 3** · static-security 8. (오류 주입 테스트 2건의 예상된 콘솔 로그 외 콘솔·페이지 에러 0, 가로 오버플로 0)
+
+새로 추가한 v3 단언(`test_v3_static`): JS를 전혀 실행하지 않은 `urllib` 원본 HTML 응답에서 ① “단순 약품 체커가 아닌 … 2,859개 전수 교차 분석” 문구 ② 3개국 비교 수치 6종 ③ GenRank `/e/{slug}` 링크 6개 이상 ④ `/item/` 링크 6개 ⑤ 반전 품목 앵커 id 6개 ⑥ 주간·북마크 안내 ⑦ 본문 텍스트 ≥ 6,000자, 렌더 후 ⑧ 카드 6개·GenRank 링크 6개 이상·상세 링크 ⑨ 품목 페이지 6종의 200·title·canonical·판정·링크·JSON-LD·표 20행 ⑩ sitemap에 6개 페이지·lastmod=KST 오늘(2026-12-25) ⑪ 모바일 390px 가로 오버플로 0.
+
+### 11.2 빈 검색 · API 실패 · 데이터 로드 오류 UI (안정성)
+
+| 상황 | 화면 처리 | 확인 방법 / 스크린샷 |
+|---|---|---|
+| **빈 검색**(검색 결과 0건) | 결과 영역에 “검색 결과가 없습니다” + **추천 검색어 칩 8개**(`육포`·`향수` 등, 클릭하면 바로 복구) + 입력을 지우면 전체 목록 복귀 | `verify.py` `search-empty-state`·`search-chip-recover`·`v3-search-empty` · `shots/v3-desktop-search-empty.png` |
+| **API 실패**(`/api/genrank/*` 500 · 타임아웃 6초) | `#api-banner`에 “실시간 API 연결 실패 · 실패 사유: HTTP 500 · 정적 스냅샷으로 계속 동작” + **다시 시도** 버튼. 재시도 성공하면 배너가 닫히고 `#api-mode`가 “실시간 연결”로 바뀜. 앱은 스냅샷으로 계속 동작 | `verify.py` `v2-errors` 6단언(라우트 500 주입 → 200 재시도) · `shots/v2-desktop-api-error.png` |
+| **데이터 로드 오류**(`/data/simulation.json` 차단 · 8초 타임아웃) | `#data-error` 카드에 “데이터를 불러오지 못했습니다 · 실패 사유 · 다시 시도” 버튼, 복구되면 정상 로드(앱 준비 표시는 성공 후에만) | `verify.py` `v2-data-error` 4단언(라우트 abort 주입 → 재시도 복구) · `shots/v2-desktop-data-error.png` |
+| **손상된 localStorage** | `carrier-check-v1`·`locker`·`checks`·`calc` 값이 깨져 있으면 무시하고 초기 상태로 부팅, 검색·담기 정상 | `verify.py` `v2-corrupt-storage` 3단언 |
+| **깨진 공유 링크 `?bag=`** | “링크를 읽을 수 없어 빈 캐리어로 시작합니다” 배너 + 주소 정리, 알 수 없는 품목은 건너뛰고 안내 | `verify.py` `broken-bag-notice`·`partial-bag-skip` |
+| **오프라인** | 정적 스냅샷(`data/simulation.json`·`data/rules.json`)만으로 100% 동작(외부 요청 없음) | `api-mode-label` = “정적 스냅샷” |
+
+### 11.3 모바일 반응형 레이아웃 (디자인)
+
+- 뷰포트: 데스크톱 1280×800 · 모바일 390×844 기준으로 Playwright 검수, **가로 오버플로 0px**(`no-horizontal-overflow-*`·`v3-mobile-overflow-cases`).
+- 브레이크포인트 `@media (max-width: 1040px)` — 보관함·차별화·증거·액션 도구·대표 반전 품목 6선 그리드(3→2열); `(max-width: 860px)` — 체크리스트 1열, 즉시 판정 카드를 히어로 아래(order 2)로; `(max-width: 560px)` — 검색창·프리셋 전체폭, 3개국 요약 2열, 반전 품목 1열, `safe-area-inset-bottom`을 반영한 모바일 하단 바(`#mobile-bar`: 내 캐리어 개수 + 판정 보기), 첫 화면에 탑승권 축약(`.bp-mini`).
+- 스크린샷(실제 파일): `shots/mobile-00-full.png` · `shots/mobile-01-hero.png` · `shots/mobile-06-verdict-japan-top.png` · `shots/mobile-09-simulation.png`(전체 흐름) · `shots/v2-mobile-hero.png` · `shots/v2-mobile-hero-preset.png`(v2 첫 화면) · `shots/v3-mobile-hero-brief.png` · `shots/v3-mobile-static-cases.png`(v3 정적 섹션) · `shots/v2-desktop-hero.png` · `shots/v3-desktop-hero-brief.png` · `shots/v3-desktop-static-cases.png`(데스크톱).
+
+### v3 산출물·파일
+
+- 수정: `src/index.html`(`#hero-brief` 정적 3개국 요약·주간/북마크 안내, `#static-cases` 대표 반전 품목 6선 정적 카드) · `src/styles.css`(v3 클래스·반응형) · `scripts/build_landing.py`(`REVERSAL_ITEMS`·`build_item_pages()`·`page_shell(crumb_mid)`) · `scripts/build_dist.py`(품목 페이지 생성·sitemap 6종 추가·lastmod KST) · `scripts/verify.py`(`test_v3_static` 92단언) · `.gitignore`(v3 스크린샷 6장·v2 오류 스크린샷 포함)
+- 생성: `dist/item/{pabron-s-gold-w,idatenokura,matsusakagyu,anker-nano-power-bank-10000,jack-links,jackery-explorer-1000-v2}/index.html`
+- 스크린샷: `shots/v3-desktop-hero-brief.png` · `shots/v3-desktop-static-cases.png` · `shots/v3-desktop-search-empty.png` · `shots/v3-item-pabron.png` · `shots/v3-mobile-hero-brief.png` · `shots/v3-mobile-static-cases.png`
+- 보안·약관 유지: `grk_` 0건 · `genrank_snapshot.json`/`data/raw`/`categories_*.json` 배포본 미포함 · 사내 도메인·개인 전화·이메일 0건(static-security 8/8)

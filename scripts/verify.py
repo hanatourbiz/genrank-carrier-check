@@ -805,6 +805,134 @@ def test_security_static(results):
     results.append(out)
 
 
+# ──────────────────────────────────────────────────────────────
+# C. v3 정적 HTML — JS 미실행 크롤러·심사용(교차분석 요약 · 대표 반전 품목 6선 · 품목별 정적 페이지)
+# ──────────────────────────────────────────────────────────────
+V3_ITEMS = {
+    "/item/pabron-s-gold-w/": ("パブロンSゴールドW", "ja", "반입금지·검역"),
+    "/item/idatenokura/": ("伊達のくら", "ja", "주의·조건부"),
+    "/item/matsusakagyu/": ("松阪牛", "ja", "반입금지·검역"),
+    "/item/anker-nano-power-bank-10000/": ("Anker Nano Power Bank", "ja", "주의·조건부"),
+    "/item/jack-links/": ("Jack Link’s", "en", "반입금지·검역"),
+    "/item/jackery-explorer-1000-v2/": ("Jackery Explorer 1000 v2", "en", "반입금지·검역"),
+}
+
+
+def test_v3_static(results, browser, base_url):
+    rec = Rec("v3-static")
+    context = browser.new_context(viewport={"width": 1280, "height": 800}, locale="ko-KR", timezone_id="Asia/Seoul")
+    page = context.new_page()
+    rec.watch(page)
+    out = {"tag": "v3-static", "assertions": rec.assertions, "consoleErrors": rec.consoleErrors, "pageErrors": rec.pageErrors}
+    check = rec.check
+
+    # 1) JS 를 전혀 실행하지 않은 원본 HTML 응답으로 확인
+    import urllib.request
+    with urllib.request.urlopen(base_url + "/") as resp:
+        raw = resp.read().decode("utf-8")
+    raw_txt = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", re.sub(r"<(script|style).*?</\1>", " ", raw, flags=re.S))).strip()
+    check("raw-v3-diff-phrase", all(x in raw for x in ["단순 약품 체커가 아닌", "한·일·북미 3개국 AI 추천", "2,859개", "전수 교차 분석"]), "diff phrase in raw HTML")
+    check("raw-v3-three-country", all(x in raw for x in ["50.5%", "50.8%", "46.3%", "4 / 8", "941개 중 475개", "1,007개 중 512개", "911개 중 422개"]), "3-country summary in raw HTML")
+    check("raw-v3-e-links", (raw.count("https://www.genrank.com/ja-jp/e/") >= 4) and (raw.count("https://www.genrank.com/en-us/e/") >= 2), f"ja={raw.count('https://www.genrank.com/ja-jp/e/')} en={raw.count('https://www.genrank.com/en-us/e/')}")
+    check("raw-v3-item-pages", all(p in raw for p in V3_ITEMS), str([p for p in V3_ITEMS if p not in raw]))
+    check("raw-v3-case-ids", all(f'id="{cid}"' in raw for cid in ["case-pabron", "case-idatenokura", "case-matsusakagyu", "case-anker", "case-jack-links", "case-jackery"]), "case anchor ids")
+    check("raw-v3-weekly-note", ("북마크" in raw) and ("주간 인덱스가 갱신되면" in raw), "weekly revisit note in raw HTML")
+    check("raw-v3-text-length", len(raw_txt) >= 6000, f"text chars={len(raw_txt)}")
+
+    # 2) 렌더 후 대표 반전 품목 6선
+    page.goto(base_url + "/", wait_until="networkidle")
+    wait_ready(page)
+    brief_txt = page.inner_text("#hero-brief")
+    check("brief-visible", ("단순 약품 체커가 아닌" in brief_txt) and ("50.5%" in brief_txt) and ("북마크" in brief_txt), brief_txt.replace("\n", " ")[:180])
+    check("case-cards-6", page.locator("#case-grid .case-card").count() == 6, str(page.locator("#case-grid .case-card").count()))
+    check("case-cards-genrank-links", page.locator("#case-grid .case-card a[href^='https://www.genrank.com/']").count() >= 6, str(page.locator("#case-grid .case-card a[href^='https://www.genrank.com/']").count()))
+    check("case-cards-detail-links", all(page.locator(f"#case-grid a[href='{p}']").count() >= 1 for p in V3_ITEMS), "detail links")
+    grid_txt = page.inner_text("#case-grid")
+    check("case-cards-text", all(x in grid_txt for x in ["パブロンSゴールドW", "伊達のくら", "松阪牛", "Anker Nano Power Bank", "Jack Link’s", "Jackery Explorer 1000 v2", "디히드로코데인", "160Wh"]), grid_txt.replace("\n", " ")[:200])
+    scroll_to(page, "#hero-brief")
+    page.wait_for_timeout(250)
+    page.screenshot(path=os.path.join(SHOTS, "v3-desktop-hero-brief.png"))
+    page.evaluate("() => { const el = document.querySelector('#static-cases'); if (el) el.scrollIntoView({block:'start', behavior:'instant'}); window.scrollBy(0, -70); }")
+    page.wait_for_timeout(300)
+    page.screenshot(path=os.path.join(SHOTS, "v3-desktop-static-cases.png"))
+    check("v3-overflow-desktop", overflow(page, 1280) <= 1, f"overflow={overflow(page, 1280)}px")
+
+    # 3) 빈 검색 상태 스크린샷(안정성 근거)
+    page.evaluate("window.scrollTo(0, 0)")
+    page.fill("#hero-search", "zzzz없는검색어")
+    page.wait_for_timeout(350)
+    empty_txt = page.inner_text("#hero-search-results")
+    check("v3-search-empty", ("검색 결과가 없습니다" in empty_txt) and ("추천 검색어" in empty_txt), empty_txt.replace("\n", " ")[:160])
+    page.evaluate("() => { const el = document.querySelector('#hero-search'); if (el) el.scrollIntoView({block:'center', behavior:'instant'}); }")
+    page.wait_for_timeout(200)
+    page.screenshot(path=os.path.join(SHOTS, "v3-desktop-search-empty.png"))
+    page.fill("#hero-search", "")
+    page.wait_for_timeout(250)
+
+    # 4) 품목별 정적 페이지 6종
+    titles = []
+    for path, (name, lang, vlabel) in V3_ITEMS.items():
+        resp = page.goto(base_url + path, wait_until="domcontentloaded")
+        page.wait_for_timeout(150)
+        check(f"item{path}-status", resp is not None and resp.status == 200, f"status={resp.status if resp else None}")
+        title = page.title()
+        titles.append(title)
+        check(f"item{path}-title", (name in title) and ("귀국 캐리어 판독기" in title), title)
+        canonical = page.get_attribute('link[rel="canonical"]', "href") or ""
+        check(f"item{path}-canonical", canonical == SITE + path, canonical)
+        body_txt = page.inner_text("body")
+        check(f"item{path}-verdict", (vlabel in body_txt) and (name in body_txt), body_txt.replace("\n", " ")[:120])
+        check(f"item{path}-genrank-link", page.locator('a[href^="https://www.genrank.com/"]').count() >= 3, str(page.locator('a[href^="https://www.genrank.com/"]').count()))
+        check(f"item{path}-deeplink", page.locator(f'a[href^="/?country={lang}&cat="]').count() >= 1, "deeplink")
+        check(f"item{path}-no-appjs", page.locator('script[src*="app.js"]').count() == 0, "static page without app.js")
+        check(f"item{path}-h1", page.locator("h1").count() == 1, str(page.locator("h1").count()))
+        check(f"item{path}-source", ("출처: GenRank.com" in body_txt or "Source: GenRank.com" in body_txt), "source mark")
+        lds = page.eval_on_selector_all('script[type="application/ld+json"]', "els => els.map(e => e.textContent)")
+        ok = False
+        types = []
+        try:
+            data = json.loads(lds[0])
+            types = [g.get("@type") for g in data.get("@graph", [])]
+            ok = all(t in types for t in ["WebPage", "BreadcrumbList", "FAQPage", "ItemList"])
+        except Exception as ex:  # noqa: BLE001
+            check(f"item{path}-jsonld-parse", False, str(ex))
+        check(f"item{path}-jsonld", ok, str(types)[:100])
+        check(f"item{path}-rows", page.locator(".landing-table tbody tr").count() >= 20, str(page.locator(".landing-table tbody tr").count()))
+        check(f"item{path}-console", len(rec.consoleErrors) == 0 and len(rec.pageErrors) == 0, "; ".join(rec.consoleErrors + rec.pageErrors)[:200])
+        if path == "/item/pabron-s-gold-w/":
+            page.screenshot(path=os.path.join(SHOTS, "v3-item-pabron.png"))
+    check("item-titles-unique", len(set(titles)) == len(titles), str(titles)[:200])
+
+    # 5) sitemap: 품목 페이지 포함 + lastmod KST 오늘
+    sm = page.goto(base_url + "/sitemap.xml", wait_until="domcontentloaded").text()
+    check("v3-sitemap-items", all(f"{SITE}{p}" in sm for p in V3_ITEMS), "item pages in sitemap")
+    kst_today = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=9))).strftime("%Y-%m-%d")
+    check("v3-sitemap-lastmod-kst", f"<lastmod>{kst_today}</lastmod>" in sm and "2026-12-23" not in sm and "2026-12-24" not in sm, f"lastmod={kst_today}")
+
+    results.append(out)
+    context.close()
+
+    # 6) 모바일 — 새 정적 섹션 가로 오버플로 0 + 스크린샷
+    mctx = browser.new_context(viewport={"width": 390, "height": 844}, device_scale_factor=2, is_mobile=True, has_touch=True, locale="ko-KR", timezone_id="Asia/Seoul")
+    mp = mctx.new_page()
+    mrec = Rec("v3-mobile")
+    mrec.watch(mp)
+    mout = {"tag": "v3-mobile", "assertions": mrec.assertions, "consoleErrors": mrec.consoleErrors, "pageErrors": mrec.pageErrors}
+    mp.goto(base_url + "/", wait_until="networkidle")
+    wait_ready(mp)
+    mrec.check("v3-mobile-case-cards-6", mp.locator("#case-grid .case-card").count() == 6, str(mp.locator("#case-grid .case-card").count()))
+    mp.evaluate("() => { const el = document.querySelector('#hero-brief'); if (el) el.scrollIntoView({block:'start', behavior:'instant'}); }")
+    mp.wait_for_timeout(250)
+    mp.screenshot(path=os.path.join(SHOTS, "v3-mobile-hero-brief.png"))
+    mp.evaluate("() => { const el = document.querySelector('#static-cases'); if (el) el.scrollIntoView({block:'start', behavior:'instant'}); window.scrollBy(0, -60); }")
+    mp.wait_for_timeout(250)
+    mp.screenshot(path=os.path.join(SHOTS, "v3-mobile-static-cases.png"))
+    mrec.check("v3-mobile-overflow-cases", overflow(mp, 390) <= 1, f"overflow={overflow(mp, 390)}px")
+    mrec.check("v3-mobile-console", len(mrec.consoleErrors) == 0 and len(mrec.pageErrors) == 0, "; ".join(mrec.consoleErrors + mrec.pageErrors)[:200])
+    results.append(mout)
+    mctx.close()
+
+
 def main() -> int:
     os.makedirs(SHOTS, exist_ok=True)
     httpd, port = serve()
@@ -818,6 +946,7 @@ def main() -> int:
         test_v2_deeplinks(results, browser, base_url)
         test_v2_errors(results, browser, base_url)
         test_v2_landing(results, browser, base_url)
+        test_v3_static(results, browser, base_url)
         # 모바일 v2 히어로 스크린샷
         ctx = browser.new_context(viewport={"width": 390, "height": 844}, device_scale_factor=2, is_mobile=True, has_touch=True, locale="ko-KR", timezone_id="Asia/Seoul")
         mp = ctx.new_page()

@@ -13,7 +13,7 @@ import json
 import os
 import shutil
 import sys
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import build_landing  # noqa: E402  (같은 scripts/ 폴더)
@@ -173,8 +173,11 @@ def main() -> int:
         rules_data = json.load(f)
     landing_paths = build_landing.build_pages(sim_data, rules_data, DIST)
     print("landing pages:", ", ".join(landing_paths))
+    item_paths = build_landing.build_item_pages(sim_data, rules_data, DIST)
+    print("item pages:", ", ".join(item_paths))
 
-    now = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+    # sitemap lastmod 는 한국 시간(KST) 기준 날짜 — UTC 빌드는 자정 전후로 하루 어긋난다.
+    now = datetime.now(timezone(timedelta(hours=9))).strftime("%Y-%m-%d")
     with open(os.path.join(DIST, "robots.txt"), "w", encoding="utf-8") as f:
         f.write(
             "User-agent: *\n"
@@ -198,6 +201,11 @@ def main() -> int:
             urls.append(
                 f'  <url><loc>{SITE}{path}</loc><lastmod>{now}</lastmod><changefreq>weekly</changefreq>'
                 f'<priority>{landing_priority.get(path, "0.9")}</priority></url>\n'
+            )
+        for path in item_paths:
+            urls.append(
+                f'  <url><loc>{SITE}{path}</loc><lastmod>{now}</lastmod><changefreq>weekly</changefreq>'
+                f'<priority>0.8</priority></url>\n'
             )
         f.write(
             '<?xml version="1.0" encoding="UTF-8"?>\n'
