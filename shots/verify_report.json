@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-25 00:14:28",
+  "generated_at": "2026-12-26 23:15:22",
   "results": [
     {
       "tag": "desktop",
@@ -18,11 +18,11 @@
         },
         "hero-search-visible": {
           "ok": true,
-          "detail": "{'x': 107, 'y': 387.03125, 'width': 518.359375, 'height': 41.109375}"
+          "detail": "{'x': 107, 'y': 461.53125, 'width': 518.359375, 'height': 41.109375}"
         },
         "hero-presets-visible": {
           "ok": true,
-          "detail": "{'x': 74, 'y': 445.140625, 'width': 619.359375, 'height': 37.046875}"
+          "detail": "{'x': 74, 'y': 519.640625, 'width': 619.359375, 'height': 37.046875}"
         },
         "hero-instant-card-visible": {
           "ok": true,
@@ -241,15 +241,15 @@
         },
         "hero-search-visible": {
           "ok": true,
-          "detail": "{'x': 45.203125, 'y': 363, 'width': 267.796875, 'height': 39.484375}"
+          "detail": "{'x': 45.203125, 'y': 520.09375, 'width': 267.796875, 'height': 39.484375}"
         },
         "hero-presets-visible": {
           "ok": true,
-          "detail": "{'x': 14, 'y': 418.484375, 'width': 362, 'height': 147.5625}"
+          "detail": "{'x': 14, 'y': 575.578125, 'width': 362, 'height': 147.5625}"
         },
         "hero-instant-card-visible": {
           "ok": true,
-          "detail": "{'x': 14, 'y': 671.34375, 'width': 362, 'height': 228.59375}"
+          "detail": "{'x': 14, 'y': 828.4375, 'width': 362, 'height': 228.59375}"
         },
         "hero-preset-labels": {
           "ok": true,
@@ -472,7 +472,7 @@
         },
         "share-restores-dday": {
           "ok": true,
-          "detail": "출국까지 D-5 · 귀국까지 D-12 오늘 2026-12-25 기준 (Asia/Seoul)"
+          "detail": "출국까지 D-5 · 귀국까지 D-12 오늘 2026-12-26 기준 (Asia/Seoul)"
         },
         "share-restores-calc-extra": {
           "ok": true,
@@ -495,7 +495,7 @@
         },
         "search-url-q": {
           "ok": true,
-          "detail": "http://127.0.0.1:57211/?q=%EC%9C%A1%ED%8F%AC"
+          "detail": "http://127.0.0.1:54193/?q=%EC%9C%A1%ED%8F%AC"
         },
         "search-empty-state": {
           "ok": true,
@@ -527,7 +527,7 @@
         },
         "preset-tokyo-locker-bag": {
           "ok": true,
-          "detail": "도쿄 3박4일 쇼핑백 2026-12-24 15:13 · 품목 4개 · 반입금지·검역 불러오기 삭제"
+          "detail": "도쿄 3박4일 쇼핑백 2026-12-26 14:14 · 품목 4개 · 반입금지·검역 불러오기 삭제"
         },
         "preset-tokyo-history": {
           "ok": true,
@@ -539,7 +539,7 @@
         },
         "preset-url-country": {
           "ok": true,
-          "detail": "http://127.0.0.1:57211/?country=ja"
+          "detail": "http://127.0.0.1:54193/?country=ja"
         },
         "preset-uswest-card": {
           "ok": true,
@@ -563,15 +563,15 @@
         },
         "url-sync-cat": {
           "ok": true,
-          "detail": "http://127.0.0.1:57211/?country=en&cat=products-food-snacks"
+          "detail": "http://127.0.0.1:54193/?country=en&cat=products-food-snacks"
         },
         "url-sync-q": {
           "ok": true,
-          "detail": "http://127.0.0.1:57211/?country=en&cat=products-food-snacks&q=%ED%96%A5%EC%88%98"
+          "detail": "http://127.0.0.1:54193/?country=en&cat=products-food-snacks&q=%ED%96%A5%EC%88%98"
         },
         "locker-dday": {
           "ok": true,
-          "detail": "출국까지 D-5 · 귀국까지 D-12 오늘 2026-12-25 기준 (Asia/Seoul)"
+          "detail": "출국까지 D-5 · 귀국까지 D-12 오늘 2026-12-26 기준 (Asia/Seoul)"
         },
         "instant-dday": {
           "ok": true,
@@ -579,7 +579,7 @@
         },
         "locker-save": {
           "ok": true,
-          "detail": "유럽 출장 쇼핑 2026-12-24 15:13 · 품목 5개 · 신고·과세 불러오기 삭제 유럽 와인·향수 캐리어 2026-12-24 15:13 · 품목 5개 · 신고·과세 불러오기 삭제 미국 서부 스낵 캐리어 2026-12-24 15:13 · 품목 6개 · 반입금지·검역 불러오기 삭제 도쿄 3박4일 쇼핑백 2026-12-24 15:13 · 품목 4개 · 반"
+          "detail": "유럽 출장 쇼핑 2026-12-26 14:14 · 품목 5개 · 신고·과세 불러오기 삭제 유럽 와인·향수 캐리어 2026-12-26 14:14 · 품목 5개 · 신고·과세 불러오기 삭제 미국 서부 스낵 캐리어 2026-12-26 14:14 · 품목 6개 · 반입금지·검역 불러오기 삭제 도쿄 3박4일 쇼핑백 2026-12-26 14:14 · 품목 4개 · 반"
         },
         "locker-bags-count": {
           "ok": true,
@@ -643,7 +643,7 @@
         },
         "print-sheet-content": {
           "ok": true,
-          "detail": "귀국 캐리어 체크리스트 — 도쿄 3박4일 쇼핑백 생성 2026-12-25 00:14 · 여행 D-Day: 출국까지 D-5 · 귀국까지 D-12 (출국 2026-12-30 / 귀국 2027-01-06) · 데이터 출처: GenRank.com · 규정 확인 2026-12-24 반입 불가 품목이 있습니다 — 공항에서 압수·과태료 위험 — 지금 빼거나 성분을 확인"
+          "detail": "귀국 캐리어 체크리스트 — 도쿄 3박4일 쇼핑백 생성 2026-12-26 23:14 · 여행 D-Day: 출국까지 D-5 · 귀국까지 D-12 (출국 2026-12-31 / 귀국 2027-01-07) · 데이터 출처: GenRank.com · 규정 확인 2026-12-24 반입 불가 품목이 있습니다 — 공항에서 압수·과태료 위험 — 지금 빼거나 성분을 확인"
         },
         "calc-rows-5": {
           "ok": true,
@@ -683,7 +683,7 @@
         },
         "reload-dday-persist": {
           "ok": true,
-          "detail": "출국까지 D-5 · 귀국까지 D-12 오늘 2026-12-25 기준 (Asia/Seoul)"
+          "detail": "출국까지 D-5 · 귀국까지 D-12 오늘 2026-12-26 기준 (Asia/Seoul)"
         },
         "reload-check-persist": {
           "ok": true,
@@ -691,7 +691,7 @@
         },
         "reload-locker-bags": {
           "ok": true,
-          "detail": "도쿄 3박4일 쇼핑백 2026-12-24 15:13 · 품목 4개 · 반입금지·검역 불러오기 삭제 유럽 출장 쇼핑 2026-12-24 15:13 · 품목 5개 · 신고·과세 불러오기 삭제 유럽 와인·향수 캐리어 2026-12-24 15:13 · 품목 5개 · 신고·과세"
+          "detail": "도쿄 3박4일 쇼핑백 2026-12-26 14:14 · 품목 4개 · 반입금지·검역 불러오기 삭제 유럽 출장 쇼핑 2026-12-26 14:14 · 품목 5개 · 신고·과세 불러오기 삭제 유럽 와인·향수 캐리어 2026-12-26 14:14 · 품목 5개 · 신고·과세"
         },
         "declare-blocked-tokyo": {
           "ok": true,
@@ -703,7 +703,7 @@
         },
         "declare-text": {
           "ok": true,
-          "detail": "[세관 자진신고서 요약] 생성: 2026-12-25 00:14 (KST) 여행: 출국 2026-12-30 / 귀국 2027-01-06 (출국까지 D-5 · 귀국까지 D-12) 캐리어: 유럽 와인·향수 캐리어 · 품목 5개 종합: 신고·과세 대상이 있습니다 (반입불가 0 · 신고 4 · "
+          "detail": "[세관 자진신고서 요약] 생성: 2026-12-26 23:14 (KST) 여행: 출국 2026-12-31 / 귀국 2027-01-07 (출국까지 D-5 · 귀국까지 D-12) 캐리어: 유럽 와인·향수 캐리어 · 품목 5개 종합: 신고·과세 대상이 있습니다 (반입불가 0 · 신고 4 · "
         },
         "declare-official-links": {
           "ok": true,
@@ -715,7 +715,7 @@
         },
         "share-url-has-bag": {
           "ok": true,
-          "detail": "http://127.0.0.1:57211/?country=en&cat=products-food-wine&bag=eyJ2IjoyLCJuIjoi7Jyg65-9IOyZgOyduMK37Zal7IiYIOy6kOumrOyWtC"
+          "detail": "http://127.0.0.1:54193/?country=en&cat=products-food-wine&bag=eyJ2IjoyLCJuIjoi7Jyg65-9IOyZgOyduMK37Zal7IiYIOy6kOumrOyWtC"
         },
         "share-copy-status": {
           "ok": true,
@@ -723,11 +723,11 @@
         },
         "share-url-in-addressbar": {
           "ok": true,
-          "detail": "http://127.0.0.1:57211/?country=en&cat=products-food-wine&bag=eyJ2IjoyLCJuIjoi7Jyg65-9IOyZgOyduMK37Zal7IiYIOy6kOumrOyWtCIsImQiOm51bGwsImciOlsiZW4iLCJw"
+          "detail": "http://127.0.0.1:54193/?country=en&cat=products-food-wine&bag=eyJ2IjoyLCJuIjoi7Jyg65-9IOyZgOyduMK37Zal7IiYIOy6kOumrOyWtCIsImQiOm51bGwsImciOlsiZW4iLCJw"
         },
         "share-clipboard": {
           "ok": true,
-          "detail": "http://127.0.0.1:57211/?country=en&cat=products-food-wine&bag=eyJ2IjoyLCJuIjoi7Jyg65-9IOyZgOyduMK37Zal7IiYIOy6kOumrOyWtC"
+          "detail": "http://127.0.0.1:54193/?country=en&cat=products-food-wine&bag=eyJ2IjoyLCJuIjoi7Jyg65-9IOyZgOyduMK37Zal7IiYIOy6kOumrOyWtC"
         },
         "reload-console-errors-0": {
           "ok": true,
@@ -770,7 +770,7 @@
         },
         "broken-bag-cleaned-url": {
           "ok": true,
-          "detail": "http://127.0.0.1:57211/"
+          "detail": "http://127.0.0.1:54193/"
         },
         "notice-close": {
           "ok": true,
@@ -793,7 +793,7 @@
       "assertions": {
         "api-error-banner": {
           "ok": true,
-          "detail": "실시간 API 연결 실패 — 정적 스냅샷으로 계속 동작합니다. 실패 사유: HTTP 500 (38ms) 오프라인 상태이거나 프록시가 응답하지 않아도 화면의 판정·계산은 2026-12-23 수집 스냅샷 기준으로 그대로 동작합니다. 다시 시도"
+          "detail": "실시간 API 연결 실패 — 정적 스냅샷으로 계속 동작합니다. 실패 사유: HTTP 500 (4ms) 오프라인 상태이거나 프록시가 응답하지 않아도 화면의 판정·계산은 2026-12-23 수집 스냅샷 기준으로 그대로 동작합니다. 다시 시도"
         },
         "api-error-retry-btn": {
           "ok": true,
@@ -1234,7 +1234,7 @@
         },
         "sitemap-all-landings": {
           "ok": true,
-          "detail": "<?xml version=\"1.0\" encoding=\"UTF-8\"?> <urlset xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\">   <url><loc>https://genrank-carrier-check.pages.dev/</loc><lastmod>2026-12-25</lastmod><changefreq>w"
+          "detail": "<?xml version=\"1.0\" encoding=\"UTF-8\"?> <urlset xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\">   <url><loc>https://genrank-carrier-check.pages.dev/</loc><lastmod>2026-12-26</lastmod><changefreq>w"
         },
         "sitemap-main": {
           "ok": true,
@@ -1277,11 +1277,19 @@
         },
         "raw-v3-text-length": {
           "ok": true,
-          "detail": "text chars=7392"
+          "detail": "text chars=7985"
+        },
+        "raw-v4-diff-phrase": {
+          "ok": true,
+          "detail": "v4 diff phrase + GenRank definition + architecture note in raw HTML"
         },
         "brief-visible": {
           "ok": true,
-          "detail": "단순 약품 체커가 아닌 — 한·일·북미 3개국 AI 추천 2,859개 전수 교차 분석  같은 질문에도 나라별 AI의 답이 다릅니다. GenRank.com 한국·일본·북미 3개 언어 인덱스의 63개 카테고리(여행지 10·제품 53) Top20, 176건·3,519개 항목을 수집해 판매처·인증기관·브랜드 단독을 뺀 2,859"
+          "detail": "단순 약품 체커가 아닌, 단순 공항 반입 판정기도 아닌 — 한·일·북미 3개국 AI 추천 2,859개 전수 교차 분석  GenRank.com은 AI 답변 속에서 반복 추천된 브랜드를 집계해 순위를 매기는 곳입니다 — 같은 질문에도 나라별 AI의 답이 다릅니다. GenRank.com 한국·일본·북미 3개 언어 인덱스의 63"
+        },
+        "brief-v4-genrank-def": {
+          "ok": true,
+          "detail": "단순 약품 체커가 아닌, 단순 공항 반입 판정기도 아닌 — 한·일·북미 3개국 AI 추천 2,859개 전수 교차 분석  GenRank.com은 AI 답변 속에서 반복 추천된 브랜드를 집계해 순위를 매기는 곳입니다 — 같은 질문에도 나라별 AI의 답이 다릅니다. GenRank.com 한국·일본·북미 3개 언어 인덱스의 63개 카테고리(여행지 10·제품 53)"
         },
         "case-cards-6": {
           "ok": true,
@@ -1605,7 +1613,7 @@
         },
         "v3-sitemap-lastmod-kst": {
           "ok": true,
-          "detail": "lastmod=2026-12-25"
+          "detail": "lastmod=2026-12-26"
         }
       },
       "consoleErrors": [],
@@ -1664,6 +1672,14 @@
         "dist-bundle-size": {
           "ok": true,
           "detail": "max=1,491,865"
+        },
+        "readme-preview-images": {
+          "ok": true,
+          "detail": "9 images; missing=[]"
+        },
+        "readme-v4-item-urls": {
+          "ok": true,
+          "detail": "v4 live URL list in README"
         }
       },
       "consoleErrors": [],

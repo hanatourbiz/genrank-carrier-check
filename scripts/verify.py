@@ -802,6 +802,11 @@ def test_security_static(results):
     check("no-company-internal-leak", ("hanatour.biz" not in dist_txt) and ("hanatour.com" not in dist_txt) and ("ugi@" not in dist_txt), "no internal domains/emails")
     check("no-plain-personal-phone", "8560-6258" not in dist_txt and "010-8560" not in dist_txt, "no personal phone in dist")
     check("dist-bundle-size", all(os.path.getsize(f) < 3_000_000 for f in files), f"max={max(os.path.getsize(f) for f in files):,}")
+    # v4: README 상단 화면 미리보기 — docs/screenshots 상대경로 이미지가 실제 파일로 존재해야 렌더된다
+    readme = open(os.path.join(ROOT, "README.md"), encoding="utf-8").read()
+    imgs = re.findall(r"!\[[^\]]*\]\((docs/screenshots/[^)]+)\)", readme)
+    check("readme-preview-images", len(imgs) >= 8 and all(os.path.exists(os.path.join(ROOT, p)) for p in imgs), f"{len(imgs)} images; missing={[p for p in imgs if not os.path.exists(os.path.join(ROOT, p))]}")
+    check("readme-v4-item-urls", all(SITE + p in readme for p in ["/item/pabron-s-gold-w/", "/ja/otc/", "/compare/"]), "v4 live URL list in README")
     results.append(out)
 
 
@@ -838,12 +843,18 @@ def test_v3_static(results, browser, base_url):
     check("raw-v3-case-ids", all(f'id="{cid}"' in raw for cid in ["case-pabron", "case-idatenokura", "case-matsusakagyu", "case-anker", "case-jack-links", "case-jackery"]), "case anchor ids")
     check("raw-v3-weekly-note", ("북마크" in raw) and ("주간 인덱스가 갱신되면" in raw), "weekly revisit note in raw HTML")
     check("raw-v3-text-length", len(raw_txt) >= 6000, f"text chars={len(raw_txt)}")
+    # v4: 경쟁작 대비 차별화 문구 · GenRank.com 정의 · 실시간 API 우선 연결/스냅샷 통계 보조 문장(정적 HTML)
+    check("raw-v4-diff-phrase", all(x in raw for x in [
+        "단순 공항 반입 판정기가 아닙니다", "AI 답변 속에서 반복 추천된 브랜드를 집계해 순위를 매기는 곳",
+        "실시간 API 우선 연결", "주간 스냅샷 통계 보조", "한국 50.5% · 일본 50.8% · 북미 46.3%",
+    ]), "v4 diff phrase + GenRank definition + architecture note in raw HTML")
 
     # 2) 렌더 후 대표 반전 품목 6선
     page.goto(base_url + "/", wait_until="networkidle")
     wait_ready(page)
     brief_txt = page.inner_text("#hero-brief")
     check("brief-visible", ("단순 약품 체커가 아닌" in brief_txt) and ("50.5%" in brief_txt) and ("북마크" in brief_txt), brief_txt.replace("\n", " ")[:180])
+    check("brief-v4-genrank-def", ("AI 답변 속에서 반복 추천된 브랜드를 집계해 순위를 매기는 곳" in brief_txt) and ("실시간 API 우선 연결" in brief_txt) and ("주간 스냅샷 통계 보조" in brief_txt), brief_txt.replace("\n", " ")[:200])
     check("case-cards-6", page.locator("#case-grid .case-card").count() == 6, str(page.locator("#case-grid .case-card").count()))
     check("case-cards-genrank-links", page.locator("#case-grid .case-card a[href^='https://www.genrank.com/']").count() >= 6, str(page.locator("#case-grid .case-card a[href^='https://www.genrank.com/']").count()))
     check("case-cards-detail-links", all(page.locator(f"#case-grid a[href='{p}']").count() >= 1 for p in V3_ITEMS), "detail links")

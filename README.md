@@ -8,6 +8,59 @@
 - **라이브**: https://genrank-carrier-check.pages.dev · **저장소**: https://github.com/hanatourbiz/genrank-carrier-check · **시연 영상**(45초): `demo_genrank_carrier_check.mp4`
 - 데이터 출처: **GenRank.com** (API v2.13.1) · 화면 곳곳에 `출처: GenRank.com` 과 각 항목의 `https://www.genrank.com/{ko-kr|ja-jp|en-us}/e/{slug}` 원문 링크 표시
 - 규정 기준일: **2026-12-24** (관세청·법제처·인천국제공항·국토교통부·농림축산검역본부·식품의약품안전처 공개 자료, 일본 제조사 첨부문서)
+- **v4 (2026-12-26)**: GenRank.com은 **AI 답변 속에서 반복 추천된 브랜드를 집계해 순위를 매기는 곳**입니다. 이 앱은 **단순 공항 반입 판정기가 아니라** 한·일·북미 3개국 AI가 같은 질문에 서로 다르게 답한 추천 **2,859개 전수 교차 분석**(국가별 규정 접촉률 한국 50.5%·일본 50.8%·북미 46.3%, 3개국 공통 Top10 4개·Top20 8개)으로 특화했습니다. 아래 **화면 미리보기**는 `docs/screenshots/`에 커밋된 실제 화면 이미지이고, v4 상세는 이 문서 맨 끝 **§12**에 있습니다.
+
+---
+
+## 화면 미리보기 (실제 화면 스크린샷 · 저장소 내 이미지 직접 렌더)
+
+> 아래 이미지는 모두 이 저장소 **`docs/screenshots/`** 에 커밋된 **실제 화면 캡처**입니다(Playwright Chromium 1280×800 · 390×844, 라이브와 같은 `dist/` 산출물). GitHub 저장소 화면에서 이 README 안에 그대로 렌더됩니다. 개인정보·API 키·사내 도메인은 없습니다.
+
+### 데스크톱 1280×800 — 첫 화면(히어로 · 즉시 검색 · 프리셋 3개 · 실시간 즉시 판정 카드)
+
+![데스크톱 첫 화면 — 히어로, 즉시 검색창, 원클릭 프리셋 3개, 실시간 즉시 판정 카드, 3개국 교차 분석 요약](docs/screenshots/01-desktop-hero-search.png)
+
+*`01-desktop-hero-search.png` — 탑승권·세관 스탬프 톤(종이 크림 `#f3ede1` · 네이비 잉크 `#16233a` · 스탬프 적/청/녹/황). 히어로 카피 “단순 공항 반입 판정기가 아닙니다. GenRank.com은 AI 답변 속에서 반복 추천된 브랜드를 집계해 순위를 매기는 곳입니다…”, 히어로 검색창 + 원클릭 프리셋 3개(도쿄 3박4일 쇼핑백 · 미국 서부 스낵 캐리어 · 유럽 와인·향수 캐리어), 오른쪽 실시간 즉시 판정 카드.*
+
+### 3개국 AI 추천 교차 분석 요약 · 대표 반전 품목 6선(정적 HTML)
+
+![3개국 AI 추천 교차 분석 요약 — 한국 50.5%·일본 50.8%·북미 46.3%, 공통 Top10 4개·Top20 8개](docs/screenshots/02-desktop-3country-brief.png)
+
+*`02-desktop-3country-brief.png` — `#hero-brief` 3개국 요약(한국 50.5% 941개 중 475개 · 일본 50.8% 1,007개 중 512개 · 북미 46.3% 911개 중 422개 · 공통 4/8)과 데이터 구조 안내(실시간 API 우선 연결 · 주간 스냅샷 통계 보조).*
+
+![대표 반전 품목 6선 — パブロンSゴールドW, 伊達のくら, 松阪牛, Anker Nano Power Bank, Jack Link’s, Jackery Explorer 1000 v2](docs/screenshots/03-desktop-reversal-cases.png)
+
+*`03-desktop-reversal-cases.png` — `#static-cases` 대표 반전 품목 6선 카드(판정 배지·이유·GenRank.com 원문 링크·`/item/*` 판정 상세 링크). JavaScript 없이 원본 HTML에 그대로 들어 있는 정적 HTML입니다.*
+
+### 모바일 390×844 — 반응형 배치(가로 오버플로 0px)
+
+| 모바일 390px · 3개국 요약 | 모바일 390px · 대표 반전 품목 6선 |
+|---|---|
+| ![모바일 390px 3개국 요약](docs/screenshots/04-mobile-390-brief.png) | ![모바일 390px 반전 품목 6선](docs/screenshots/05-mobile-390-reversal-cases.png) |
+
+### 빈 검색 · API 오류 · 데이터 로드 오류 UI (안정성)
+
+| 빈 검색(0건) + 추천 검색어 칩 | 실시간 API 실패 배너 + 다시 시도 | 데이터 로드 오류 카드 + 다시 시도 |
+|---|---|---|
+| ![빈 검색](docs/screenshots/06-desktop-search-empty.png) | ![API 오류 배너](docs/screenshots/07-desktop-api-error.png) | ![데이터 오류](docs/screenshots/08-desktop-data-error.png) |
+
+### 품목별 정적 판정 페이지 — `/item/pabron-s-gold-w/`
+
+![품목별 정적 판정 페이지 パブロンSゴールドW](docs/screenshots/09-item-page-pabron.png)
+
+*`09-item-page-pabron.png` — https://genrank-carrier-check.pages.dev/item/pabron-s-gold-w/ (고유 title·canonical·JSON-LD, 같은 카테고리 Top20 판정표, FAQ, app.js 없음).*
+
+### 반응형 브레이크포인트 (`src/styles.css`) · 검수 실측
+
+| 브레이크포인트 | 바뀌는 배치 |
+|---|---|
+| `@media (max-width: 1040px)` | 보관함·차별화·증거·액션 도구·대표 반전 품목 6선 그리드 3→2열 |
+| `@media (max-width: 860px)` | 체크리스트 1열, 즉시 판정 카드를 히어로 아래(order 2)로 |
+| `@media (max-width: 560px)` | 검색창·프리셋 전체폭, 3개국 요약 2열, 반전 품목 1열, `safe-area-inset-bottom` 모바일 하단 바(`#mobile-bar`), 첫 화면 탑승권 축약(`.bp-mini`) |
+
+- 검수 뷰포트: 데스크톱 **1280×800** · 모바일 **390×844** (Playwright Chromium, `scripts/verify.py`)
+- **가로 오버플로 0px** — 데스크톱·모바일 모두 `scrollWidth - clientWidth ≤ 1px` (`no-horizontal-overflow-top/gifts/verdict/end` · `v3-overflow-desktop` · `v3-mobile-overflow-cases` 통과)
+- 콘솔 에러 0 · 페이지 에러 0 (오류 주입 테스트 2건의 예상된 콘솔 로그 제외)
 
 ---
 
@@ -306,3 +359,77 @@ v2 예선 점수 52.9/80의 최대 감점은 **GenRank.com 연결 +4.2**(“초�
 - 생성: `dist/item/{pabron-s-gold-w,idatenokura,matsusakagyu,anker-nano-power-bank-10000,jack-links,jackery-explorer-1000-v2}/index.html`
 - 스크린샷: `shots/v3-desktop-hero-brief.png` · `shots/v3-desktop-static-cases.png` · `shots/v3-desktop-search-empty.png` · `shots/v3-item-pabron.png` · `shots/v3-mobile-hero-brief.png` · `shots/v3-mobile-static-cases.png`
 - 보안·약관 유지: `grk_` 0건 · `genrank_snapshot.json`/`data/raw`/`categories_*.json` 배포본 미포함 · 사내 도메인·개인 전화·이메일 0건(static-security 8/8)
+
+---
+
+## 12. v4 (2026-12-26) — 차별화 · 디자인 · 검색 노출 · 안정성 직접 해결
+
+v3 예선 점수 **52.3 / 80**의 감점은 대부분 "심사 근거에서 확인되지 않음"이었습니다 — 화면 이미지(`shots/`는 `.gitignore` 대상이라 저장소·배포본에서 안 보임) · 품목 페이지 코드 증거 · 오류 UI 코드 경로 · 독창성(경쟁작 존재로 0/2). v4는 이 4가지를 **저장소 안에서 바로 보이게** 고쳤습니다.
+
+### 12.1 차별화 — "단순 공항 반입 판정기"가 아닌 3개국 AI 추천 전수 교차 분석
+
+v3 감점: **독창성 3.3** — "다른 참가작 ‘AI 추천템, 공항 보안검색대 통과할까?’도 추천 품목의 공항 반입 가능성을 판정합니다"(0/2). v4는 첫 화면 카피를 경쟁작과 다른 지점으로 바꿨습니다.
+
+- **`src/index.html` 히어로 부제** (정적 HTML, `hero-sub`): "**단순 공항 반입 판정기가 아닙니다.** GenRank.com은 AI 답변 속에서 반복 추천된 브랜드를 집계해 순위를 매기는 곳입니다. 한국·일본·북미 AI가 같은 질문에 서로 다르게 추천한 여행지·귀국 선물 2,859개를 전수 교차 분석해 국가별 규정 접촉률(한국 50.5% · 일본 50.8% · 북미 46.3%)과 3개국 공통 Top10 4개·Top20 8개를 비교하고, 한국 입국 세관·검역·기내 반입 규정으로 바로 판정합니다."
+- **히어로 kicker**: "GENRANK.COM 공모전 출품작 · AI 답변 속 브랜드를 집계해 순위를 매기는 GenRank.com · 한·일·북미 3개국 AI 추천 2,859개 전수 교차 분석"
+- **`#hero-brief`**(히어로 바로 아래 정적 블록): "단순 약품 체커가 아닌, 단순 공항 반입 판정기도 아닌 — 한·일·북미 3개국 AI 추천 2,859개 전수 교차 분석" + lead 첫 문장에 GenRank.com 정의 + 3개국 비교 수치 4종(50.5%·50.8%·46.3%·4/8) + 측정 주차 표기.
+- **데이터 구조 투명화** — `#arch-note`(`src/index.html` `#hero-brief` 안, CSS `.hb-arch`): "데이터 구조 — **실시간 API 우선 연결 · 주간 스냅샷 통계 보조**: 페이지를 열면 배포 서버(Cloudflare Pages Function 프록시, 키는 서버에만)에서 GenRank.com API v2에 먼저 연결해 실시간 응답과 현재 주간 `week_start`를 확인하고, 응답이 없으면 정적 스냅샷으로 계속 동작합니다. 아래 2,859개 전수 판정·3개국 교차 통계는 API 호출 한도(분당 30·일 1,000) 안에서 주 1회 수집한 API v2 응답(Top20 176건·3,519개 항목)을 공개 재현 스크립트 `scripts/fetch_genrank.py`·`scripts/simulate.py`로 계산한 것입니다."
+- 이 README 최상단 요약(v4 줄)과 제출 설명문 `submission/dev_description_v4.txt`에 같은 문장을 넣었습니다.
+- `scripts/verify.py` `raw-v4-diff-phrase`: JS 미실행 원본 HTML에서 위 문장 5종(단순 공항 반입 판정기가 아닙니다 / AI 답변 속에서 반복 추천된 브랜드를 집계해 순위를 매기는 곳 / 실시간 API 우선 연결 / 주간 스냅샷 통계 보조 / 한국 50.5% · 일본 50.8% · 북미 46.3%)을 단언합니다. 렌더 후 `#hero-brief`에도 `brief-v4-genrank-def` 단언.
+
+### 12.2 검색 노출 — 품목·가이드 정적 페이지 12종 라이브 URL · 메타 · JSON-LD
+
+아래 페이지는 모두 `dist/`에 **정적 HTML**로 생성되어 라이브 URL로 바로 열립니다(응답 200). 표의 title·canonical·JSON-LD는 실제 `dist/**/index.html`에서 추출한 값입니다 — 모든 페이지가 고유 `<title>`·`<meta name="description">`·`<link rel="canonical">`·`og:*`·`twitter:*`와 JSON-LD `@graph`(`WebPage` + `BreadcrumbList` + `FAQPage` + `ItemList`)를 갖고, `app.js` 없이 크롤링됩니다.
+
+| 페이지 (전체 live URL) | `<title>` (요약) | `canonical` | JSON-LD `@graph` | ItemList |
+|---|---|---|---|---|
+| https://genrank-carrier-check.pages.dev/item/pabron-s-gold-w/ | パブロンSゴールドW — 일본 AI 일반의약품 및 상비약 9위 · 반입금지·검역 \| 귀국 캐리어 판독기 | https://genrank-carrier-check.pages.dev/item/pabron-s-gold-w/ | WebPage·BreadcrumbList·FAQPage·ItemList | 20 |
+| https://genrank-carrier-check.pages.dev/item/idatenokura/ | 伊達のくら — 일본 AI 선물용 과자 및 택배 주문 먹거리 6위 · 주의·조건부 \| 귀국 캐리어 판독기 | https://genrank-carrier-check.pages.dev/item/idatenokura/ | WebPage·BreadcrumbList·FAQPage·ItemList | 20 |
+| https://genrank-carrier-check.pages.dev/item/matsusakagyu/ | 松阪牛 — 일본 AI 선물용 과자 및 택배 주문 먹거리 13위 · 반입금지·검역 \| 귀국 캐리어 판독기 | https://genrank-carrier-check.pages.dev/item/matsusakagyu/ | WebPage·BreadcrumbList·FAQPage·ItemList | 20 |
+| https://genrank-carrier-check.pages.dev/item/anker-nano-power-bank-10000/ | Anker Nano Power Bank (10000mAh, 45W, 巻取り式USB-Cケーブル) — 일본 AI 충전기 및 보조배터리 2위 · 주의·조건부 \| 귀국 캐리어 판독기 | https://genrank-carrier-check.pages.dev/item/anker-nano-power-bank-10000/ | WebPage·BreadcrumbList·FAQPage·ItemList | 20 |
+| https://genrank-carrier-check.pages.dev/item/jack-links/ | Jack Link’s — 북미 AI 스낵 및 과자 7위 · 반입금지·검역 \| 귀국 캐리어 판독기 | https://genrank-carrier-check.pages.dev/item/jack-links/ | WebPage·BreadcrumbList·FAQPage·ItemList | 20 |
+| https://genrank-carrier-check.pages.dev/item/jackery-explorer-1000-v2/ | Jackery Explorer 1000 v2 — 북미 AI 충전기 및 보조배터리 12위 · 반입금지·검역 \| 귀국 캐리어 판독기 | https://genrank-carrier-check.pages.dev/item/jackery-explorer-1000-v2/ | WebPage·BreadcrumbList·FAQPage·ItemList | 20 |
+| https://genrank-carrier-check.pages.dev/ja/otc/ | 일본 상비약 한국 입국 반입 체크 — 상비약 Top20 중 4개 반입 제한 성분 \| 귀국 캐리어 판독기 | https://genrank-carrier-check.pages.dev/ja/otc/ | WebPage·BreadcrumbList·FAQPage·ItemList | 20 |
+| https://genrank-carrier-check.pages.dev/ja/gifts/ | 일본 선물 먹거리 검역 반입 체크 — Top20 중 6개(30%) 확인 대상 \| 귀국 캐리어 판독기 | https://genrank-carrier-check.pages.dev/ja/gifts/ | WebPage·BreadcrumbList·FAQPage·ItemList | 20 |
+| https://genrank-carrier-check.pages.dev/en/snacks/ | 북미 스낵·육포 한국 반입 체크 — Top20 중 3개(15%) 육포 검역 반입금지 \| 귀국 캐리어 판독기 | https://genrank-carrier-check.pages.dev/en/snacks/ | WebPage·BreadcrumbList·FAQPage·ItemList | 20 |
+| https://genrank-carrier-check.pages.dev/ko/powerbank/ | 보조배터리·파워스테이션 기내 반입 체크 — 160Wh 초과 10/54(18.5%) 반입 불가 \| 귀국 캐리어 판독기 | https://genrank-carrier-check.pages.dev/ko/powerbank/ | WebPage·BreadcrumbList·FAQPage·ItemList | 10 |
+| https://genrank-carrier-check.pages.dev/ko/liquor/ | 해외 주류·향수 면세 한도 계산 — 주류 2L·$400, 향수 100mL (2025.3 개정) \| 귀국 캐리어 판독기 | https://genrank-carrier-check.pages.dev/ko/liquor/ | WebPage·BreadcrumbList·FAQPage·ItemList | 30 |
+| https://genrank-carrier-check.pages.dev/compare/ | 한·일·북미 3개국 AI 추천 여행지 교차 비교 — 공통 Top10 4개·Top20 8개 \| 귀국 캐리어 판독기 | https://genrank-carrier-check.pages.dev/compare/ | WebPage·BreadcrumbList·FAQPage·ItemList | 8 |
+
+메인 앱(https://genrank-carrier-check.pages.dev/)도 `<title>`·`meta description`·`canonical`·`og:*`·`twitter:*`·JSON-LD(`WebApplication` + `WebSite`(SearchAction) + `FAQPage` + `BreadcrumbList`, `src/index.html` L30~)를 갖습니다. `sitemap.xml`은 **17개 URL**(메인·앵커 4·가이드 6·품목 6)이 모두 `lastmod 2026-12-26`(KST)이고 `robots.txt`는 `Allow: /` + sitemap을 가리킵니다.
+
+**메타·구조화 데이터 생성 코드 위치 (`scripts/build_landing.py`, `scripts/build_dist.py`)**
+
+| 요소 | 함수 | 줄 |
+|---|---|---|
+| `<title>` | `page_shell()` | L252 |
+| `<meta name="description">` | `page_shell()` | L253 |
+| `<link rel="canonical">` | `page_shell()` | L255 |
+| `og:type`·`og:site_name`·`og:title`·`og:description`·`og:url`·`og:image`·`og:locale` | `page_shell()` | L256–262 |
+| `twitter:card`·`twitter:title`·`twitter:description`·`twitter:image` | `page_shell()` | L263–266 |
+| `<script type="application/ld+json">` | `page_shell()` → `ld_json()` | L270 / L192 |
+| JSON-LD `WebPage`·`BreadcrumbList`·`FAQPage`·`ItemList` | `ld_json()` | L192–232 |
+| 주제별 가이드 랜딩 6종 생성 | `build_pages()` | L315 |
+| **품목별 정적 페이지 6종** `/item/{slug}/` | `build_item_pages()` | L783 |
+| `sitemap.xml` lastmod — KST 오늘 날짜 | `build_dist.py` `main()` | L179–183 (`now = datetime.now(KST).strftime("%Y-%m-%d")` L180), URL 출력 L190–210 |
+
+### 12.3 안정성 — 오류 UI 코드 위치 (`src/app.js` 줄 번호)
+
+| 상황 | 함수 · 줄 | 화면 동작 |
+|---|---|---|
+| **빈 검색**(0건) | `renderSearch()` L399–413 — "검색 결과가 없습니다" L408, 추천 검색어 칩 `SEARCH_CHIPS` L410 | 안내 문구 + 추천 검색어 칩 8개(클릭 즉시 복구), 입력을 지우면 전체 목록 복귀 → `shots/v3-desktop-search-empty.png` = `docs/screenshots/06-desktop-search-empty.png` |
+| **실시간 API 실패**(6초 타임아웃 · HTTP 500) | `probeLiveApi()` L2053–2095 — 타임아웃 `setTimeout(..., 6000)` L2071, `AbortError` → "6초 응답 시간 초과" L2084, `#api-banner` 배너 + `api-retry` 버튼 L2086–2092 | 배너에 실패 사유·소요 ms·"정적 스냅샷으로 계속 동작합니다", `다시 시도` 클릭 → `probeLiveApi(true)` L1942 → 성공 시 배너 닫힘·`#api-mode` "실시간 연결" → `docs/screenshots/07-desktop-api-error.png` |
+| **데이터 로드 오류**(8초 타임아웃 · 요청 차단) | `fetchJson(url, ms = 8000)` L2043, `boot()` L2106–2136 catch → `showDataError()` L2097–2104 | `#data-error` 카드 "데이터를 불러오지 못했습니다 · 실패 사유 · 다시 시도"(`data-retry` → `boot()` L1943) → `docs/screenshots/08-desktop-data-error.png` |
+| **손상된 localStorage** | `safeGet/safeSet` L223–224, `loadState()` L232–248, `loadLocker()` L250–263, `loadChecks()` L266–272, `loadCalcExtra()` L274–285 | JSON.parse 실패·형식 불일치 값은 무시하고 빈 상태로 부팅, 검색·담기 정상 |
+| **깨진 공유 링크 `?bag=`** | `decodeBag()` L1493–1499 → `applyUrlParams()` L1820–1847 — "공유 링크(?bag=)를 읽을 수 없어 빈 캐리어로 시작했습니다…" L1845, `applyBag()` L1501–1545 | 배너 안내 + 주소 정리 + 알 수 없는 품목은 건너뛰고 `공유 링크의 품목 N개를 … 건너뛰었습니다` 안내 |
+| **오프라인** | `probeLiveApi()` L2058–2063 (pages.dev 외 호스트는 스냅샷 모드) · 정적 `data/simulation.json`·`data/rules.json` 만으로 동작 | `#api-mode` = "정적 스냅샷 모드" (외부 요청 없음) |
+
+검수 단언(`scripts/verify.py`): `v2-errors` 6단언(라우트 500 주입 → 200 재시도) · `v2-data-error` 4단언(라우트 abort 주입 → 재시도 복구) · `v2-corrupt-storage` 3단언 · `broken-bag-notice`·`partial-bag-skip` · `v3-search-empty`.
+
+### 12.4 v4 검수 · 산출물
+
+- `python3 scripts/build_dist.py` → `dist/index.html` 52,827 bytes(정적 본문 텍스트 약 8,000자) · `dist/sitemap.xml` 17 URL `lastmod 2026-12-26`(KST) · `dist/item/*` 6종 · `dist/{ja/otc,ja/gifts,en/snacks,ko/powerbank,ko/liquor,compare}/` 6종.
+- `python3 scripts/verify.py` → **12개 그룹 · 397개 단언 전부 통과** — v3-static **91**(v3 89 + v4 2: `raw-v4-diff-phrase`, `brief-v4-genrank-def`) · static-security **10**(v3 8 + v4 2: `readme-preview-images`, `readme-v4-item-urls`). 예상된 오류 주입 콘솔 로그 2건 외 콘솔·페이지 에러 0, 가로 오버플로 0.
+- 새 파일: `docs/screenshots/01-desktop-hero-search.png` · `02-desktop-3country-brief.png` · `03-desktop-reversal-cases.png` · `04-mobile-390-brief.png` · `05-mobile-390-reversal-cases.png` · `06-desktop-search-empty.png` · `07-desktop-api-error.png` · `08-desktop-data-error.png` · `09-item-page-pabron.png`
+- 수정: `src/index.html`(히어로 카피·`#hero-brief` GenRank 정의·`#arch-note`) · `src/styles.css`(`.hb-arch`) · `scripts/verify.py`(v4 단언 4개) · `README.md`(상단 `## 화면 미리보기`·이 §12) · `submission/dev_description_v4.txt` · `submission/results_20261226.md`
+- 보안·약관 유지: `grk_` 0건 · `genrank_snapshot.json`/`data/raw`/`categories_*.json` 배포본 미포함 · 사내 도메인·개인 전화·이메일 0건(static-security 10/10)
