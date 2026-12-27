@@ -1,0 +1,115 @@
+name: GenRank weekly refresh
+
+# 매주 월요일 03:00 UTC = 12:00 KST — GenRank.com API v2에서 새 주 측정을 다시 읽어
+# 판정 시뮬레이션·측정 주차 표기·정적 배포본(dist/)을 갱신하고 커밋한다.
+# (Cloudflare Pages 는 main 브랜치 커밋이 올라오면 자동 재배포한다.)
+on:
+  schedule:
+    - cron: '0 3 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: genrank-weekly-refresh
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Check GENRANK_API_KEY secret
+        id: guard
+        env:
+          GENRANK_API_KEY: ${{ secrets.GENRANK_API_KEY }}
+        run: |
+          if [ -z "$GENRANK_API_KEY" ]; then
+            echo "::warning title=GENRANK_API_KEY missing::Repository secret GENRANK_API_KEY is not set — skipping this week's refresh. The static snapshot stays as is."
+            echo "has_key=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "has_key=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Install Pillow and CJK fonts (for OG images)
+        if: steps.guard.outputs.has_key == 'true'
+        run: |
+          python3 -m pip install --quiet pillow
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq fonts-noto-cjk
+
+      - name: 1) Fetch GenRank.com API v2 rankings (weekly)
+        if: steps.guard.outputs.has_key == 'true'
+        env:
+          GENRANK_API_KEY: ${{ secrets.GENRANK_API_KEY }}
+        run: python3 scripts/fetch_genrank.py --force
+
+      - name: 2) Re-run Korean entry-rule verdict simulation
+        if: steps.guard.outputs.has_key == 'true'
+        run: python3 scripts/simulate.py
+
+      - name: 3) Sync measurement-week labels (HTML · app.js · landing · README)
+        if: steps.guard.outputs.has_key == 'true'
+        run: python3 scripts/refresh_week.py
+
+      - name: 4) Rebuild static dist/ (pages · sitemap · OG images)
+        if: steps.guard.outputs.has_key == 'true'
+        run: python3 scripts/build_dist.py
+
+      - name: 5) Validate — new week data present, no key or raw snapshot in build
+        if: steps.guard.outputs.has_key == 'true'
+        run: |
+          python3 - <<'PY'
+          import json, os, re, sys
+          sim = json.load(open('src/data/simulation.json', encoding='utf-8'))
+          dw = sim['dataWindow']
+          for L in ('ko', 'ja', 'en'):
+              assert dw[L].get('week_start'), f'missing week_start for {L}'
+          assert sim['summary']['products']['rated'] > 0, 'simulation has no rated products'
+          assert os.path.exists('data/genrank_snapshot.json'), 'snapshot missing'
+          assert not os.path.exists('dist/data/genrank_snapshot.json'), 'raw snapshot leaked into dist'
+          bad = []
+          pat = re.compile(rb'grk' + rb'_[A-Za-z0-9]')
+          for base in ('src', 'dist'):
+              for root, _, files in os.walk(base):
+                  for fn in files:
+                      p = os.path.join(root, fn)
+                      if pat.search(open(p, 'rb').read()):
+                          bad.append(p)
+          assert not pat.search(open('README.md', 'rb').read()) and not bad, f'key-like token found: {bad}'
+          html = open('dist/index.html', encoding='utf-8').read()
+          assert dw['ko']['week_start'] in html and dw['ja']['week_start'] in html, 'week label not synced into dist/index.html'
+          print('validated weeks:', {L: dw[L]['week_start'] for L in dw})
+          PY
+
+      - name: 6) Commit and push refreshed data
+        if: steps.guard.outputs.has_key == 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add src/data/simulation.json src/index.html src/app.js scripts/build_landing.py README.md dist .github/genrank_week_state.json
+          if git diff --cached --quiet; then
+            echo "변경 없음 — 이미 최신 측정 주차입니다." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          WEEK=$(python3 -c "import json;d=json.load(open('src/data/simulation.json'))['dataWindow'];print('ko',d['ko']['week_start'],'/ ja',d['ja']['week_start'],'/ en',d['en']['week_start'])")
+          git commit -m "chore(refresh): GenRank weekly refresh — ${WEEK}"
+          git push
+          echo "갱신 커밋: ${WEEK}" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Summary
+        if: always()
+        run: |
+          if [ "${{ steps.guard.outputs.has_key }}" != "true" ]; then
+            echo "GENRANK_API_KEY 시크릿이 없어 이번 주 자동 갱신을 건너뛰었습니다. 정적 스냅샷은 그대로 동작합니다." >> "$GITHUB_STEP_SUMMARY"
+          fi
