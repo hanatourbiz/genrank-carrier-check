@@ -725,7 +725,8 @@ def test_v2_landing(results, browser, base_url):
         check(f"landing-{path}-title", spec["title"] in title, title)
         check(f"landing-{path}-desc", len(desc) >= 60, f"len={len(desc)}")
         check(f"landing-{path}-canonical", canonical == SITE + path, canonical)
-        check(f"landing-{path}-og", (page.get_attribute('meta[property="og:url"]', "content") or "") == SITE + path and (page.get_attribute('meta[property="og:image"]', "content") or "").endswith("/og.png"), "og:url/og:image")
+        expected_og = f"{SITE}/og/{path.strip('/').replace('/', '-')}.png"
+        check(f"landing-{path}-og", (page.get_attribute('meta[property="og:url"]', "content") or "") == SITE + path and (page.get_attribute('meta[property="og:image"]', "content") or "") == expected_og, "og:url/og:image")
         body_txt = page.inner_text("body")
         check(f"landing-{path}-must", all(m in body_txt for m in spec["must"]), str([m for m in spec["must"] if m not in body_txt]))
         check(f"landing-{path}-source", ("출처: GenRank.com" in body_txt or "Source: GenRank.com" in body_txt), "source mark")
@@ -807,6 +808,24 @@ def test_security_static(results):
     imgs = re.findall(r"!\[[^\]]*\]\((docs/screenshots/[^)]+)\)", readme)
     check("readme-preview-images", len(imgs) >= 8 and all(os.path.exists(os.path.join(ROOT, p)) for p in imgs), f"{len(imgs)} images; missing={[p for p in imgs if not os.path.exists(os.path.join(ROOT, p))]}")
     check("readme-v4-item-urls", all(SITE + p in readme for p in ["/item/pabron-s-gold-w/", "/ja/otc/", "/compare/"]), "v4 live URL list in README")
+    # v5: README API 경로 표 · 자동 갱신 워크플로 · 이용 순간 문구
+    check("readme-v5-api-table", all(x in readme for x in ["/api/genrank/", "https://www.genrank.com/api/v2/", "GENRANK_API_KEY", "X-GenRank-Source"]), "v5 API path table in README")
+    check("readme-v5-refresh-workflow", (".github/workflows/refresh-genrank.yml" in readme) and ("workflow_dispatch" in readme) and ("scripts/refresh_week.py" in readme), "refresh workflow documented in README")
+    check("readme-v5-moment", all(x in readme for x in ["귀국 전날 밤", "돈키호테", "다시 꺼내", "매주 월요일"]), "v5 user-moment copy in README")
+    check("readme-v5-og-per-page", "og/item-pabron-s-gold-w.png" in readme and "og/ja-otc.png" in readme, "per-page og:image listed in README")
+    wf = os.path.join(ROOT, ".github", "workflows", "refresh-genrank.yml")
+    wf_txt = open(wf, encoding="utf-8").read() if os.path.exists(wf) else ""
+    check("workflow-exists-cron", bool(wf_txt) and ("schedule:" in wf_txt) and ("cron: '0 3 * * 1'" in wf_txt) and ("workflow_dispatch:" in wf_txt), "weekly Monday 03:00 UTC cron + dispatch")
+    check("workflow-secret-guard", ("secrets.GENRANK_API_KEY" in wf_txt) and ("GENRANK_API_KEY missing" in wf_txt) and ("has_key=false" in wf_txt), "missing secret → warning + skip")
+    check("workflow-no-hardcoded-key", not re.search(r"grk_[A-Za-z0-9]", wf_txt), "no key literal in workflow")
+    check("workflow-runs-pipeline", all(x in wf_txt for x in ["scripts/fetch_genrank.py", "scripts/simulate.py", "scripts/refresh_week.py", "scripts/build_dist.py"]), "fetch→simulate→refresh_week→build_dist")
+    rw = os.path.join(ROOT, "scripts", "refresh_week.py")
+    check("refresh-week-script", os.path.exists(rw) and "week_start" in open(rw, encoding="utf-8").read(), "refresh_week.py present")
+    week_state = os.path.join(ROOT, ".github", "genrank_week_state.json")
+    check("week-state-tracked", os.path.exists(week_state) and "2026-12-20" in open(week_state, encoding="utf-8").read(), "week state file")
+    og_dir = os.path.join(DIST, "og")
+    og_files = sorted(os.listdir(og_dir)) if os.path.isdir(og_dir) else []
+    check("dist-page-og-count", len(og_files) == 12 and all(os.path.getsize(os.path.join(og_dir, f)) > 20000 for f in og_files), f"{len(og_files)} files")
     results.append(out)
 
 
@@ -891,6 +910,7 @@ def test_v3_static(results, browser, base_url):
         check(f"item{path}-title", (name in title) and ("귀국 캐리어 판독기" in title), title)
         canonical = page.get_attribute('link[rel="canonical"]', "href") or ""
         check(f"item{path}-canonical", canonical == SITE + path, canonical)
+        check(f"item{path}-og-image", (page.get_attribute('meta[property="og:image"]', "content") or "") == SITE + "/og/" + path.strip("/").replace("/", "-") + ".png", page.get_attribute('meta[property="og:image"]', "content") or "")
         body_txt = page.inner_text("body")
         check(f"item{path}-verdict", (vlabel in body_txt) and (name in body_txt), body_txt.replace("\n", " ")[:120])
         check(f"item{path}-genrank-link", page.locator('a[href^="https://www.genrank.com/"]').count() >= 3, str(page.locator('a[href^="https://www.genrank.com/"]').count()))
@@ -944,6 +964,114 @@ def test_v3_static(results, browser, base_url):
     mctx.close()
 
 
+def test_v5_static(results, browser, base_url):
+    """v5: 이용 순간·재방문 안내(첫 화면) · 대체품 · 데이터 옆 GenRank 링크 · 페이지별 og:image."""
+    rec = Rec("v5")
+    context = browser.new_context(viewport={"width": 1280, "height": 800}, locale="ko-KR", timezone_id="Asia/Seoul")
+    page = context.new_page()
+    rec.watch(page)
+    out = {"tag": "v5", "assertions": rec.assertions, "consoleErrors": rec.consoleErrors, "pageErrors": rec.pageErrors}
+    check = rec.check
+
+    import urllib.request
+    with urllib.request.urlopen(base_url + "/") as resp:
+        raw = resp.read().decode("utf-8")
+    check("raw-v5-moment-line", all(x in raw for x in ["id=\"moment-strip\"", "이용 순간", "귀국 전날 밤", "면세점·돈키호테", "다시 꺼내 비교"]), "moment line in raw HTML")
+    check("raw-v5-revisit-reasons", all(x in raw for x in ["?bag=", "매주 월요일", "자동 갱신", "대체품", "면세 한도 계산", "기내/위탁 분리"]), "revisit reasons in raw HTML")
+    check("raw-v5-genrank-source-links", (raw.count("https://www.genrank.com/") >= 30) and ("/c/products-health-otc" in raw) and ("/c/products-food-snacks" in raw), f"count={raw.count('https://www.genrank.com/')}")
+
+    page.goto(base_url + "/", wait_until="networkidle")
+    wait_ready(page)
+    strip = page.inner_text("#moment-strip")
+    check("moment-strip-visible", page.locator("#moment-strip").is_visible() and all(x in strip for x in ["이용 순간", "귀국 전날 밤", "다음 출국 때", "다시 꺼내 비교", "매주 월요일", "대체품"]), strip.replace("\n", " ")[:200])
+    mb = page.locator("#moment-strip").bounding_box()
+    check("moment-strip-first-screen", bool(mb) and mb["y"] < 800, str(mb))
+    check("moment-points-3", page.locator("#moment-strip .moment-points li").count() == 3, str(page.locator("#moment-strip .moment-points li").count()))
+    page.evaluate("window.scrollTo(0, 0)")
+    page.wait_for_timeout(200)
+    page.screenshot(path=os.path.join(SHOTS, "v5-desktop-moment-strip.png"))
+    page.locator("#moment-strip").screenshot(path=os.path.join(SHOTS, "v5-moment-strip-element.png"))
+
+    check("brief-genrank-links", page.locator('#hero-brief a[href^="https://www.genrank.com/"]').count() >= 4, str(page.locator('#hero-brief a[href^="https://www.genrank.com/"]').count()))
+    check("cases-category-links", page.locator('#case-grid a[href^="https://www.genrank.com/"][href*="/c/"]').count() >= 6, str(page.locator('#case-grid a[href^="https://www.genrank.com/"][href*="/c/"]').count()))
+    check("sim-src-static-links", page.locator('#simulation .sim-src-static a[href^="https://www.genrank.com/"]').count() >= 6, str(page.locator('#simulation .sim-src-static a').count()))
+    check("sim-cat-genrank-links", page.locator('#sim-main-cats .sim-cat-src a[href^="https://www.genrank.com/"]').count() >= 8, str(page.locator('#sim-main-cats .sim-cat-src a').count()))
+    check("sim-insight-genrank-links", page.locator('#sim-insights .insight-src a[href^="https://www.genrank.com/"]').count() >= 3, str(page.locator('#sim-insights .insight-src a').count()))
+
+    # 대체품 — 도쿄 프리셋(반입금지 2 포함)에서 제안·갈아타기 동작
+    page.evaluate("window.scrollTo(0, 0)")
+    page.click('[data-preset="tokyo"]')
+    page.wait_for_timeout(700)
+    scroll_to(page, "#verdict")
+    page.wait_for_timeout(400)
+    check("v5-alternatives-rendered", page.locator("#verdict-items .ci-alts").count() >= 1, str(page.locator("#verdict-items .ci-alts").count()))
+    alt_txt = page.inner_text("#verdict-items .ci-alts")
+    check("v5-alternatives-text", ("대체품" in alt_txt) and ("통과" in alt_txt) and ("순위 전체" in alt_txt), alt_txt.replace("\n", " ")[:200])
+    check("v5-alternatives-genrank-links", page.locator('#verdict-items .ci-alts a[href^="https://www.genrank.com/"]').count() >= 4, str(page.locator('#verdict-items .ci-alts a').count()))
+    before = page.locator("#verdict-items .cart-item").count()
+    page.locator("#verdict-items .ci-alt-add").first.click()
+    page.wait_for_timeout(500)
+    after = page.locator("#verdict-items .cart-item").count()
+    check("v5-alternatives-add", after == before + 1, f"{before}->{after}")
+    page.evaluate("() => { const el = document.querySelector('#verdict-items .ci-alts'); if (el) el.scrollIntoView({block:'center', behavior:'instant'}); }")
+    page.wait_for_timeout(250)
+    page.screenshot(path=os.path.join(SHOTS, "v5-desktop-verdict-alternatives.png"))
+    page.evaluate("() => { const el = document.querySelector('#sim-main-cats'); if (el) el.scrollIntoView({block:'start', behavior:'instant'}); window.scrollBy(0, -80); }")
+    page.wait_for_timeout(250)
+    page.screenshot(path=os.path.join(SHOTS, "v5-desktop-sim-cat-links.png"))
+    check("v5-overflow-desktop", overflow(page, 1280) <= 1, f"overflow={overflow(page, 1280)}px")
+
+    # 정적 페이지 12종 — 고유 og:image·description, og 이미지 200 PNG
+    pages = list(V3_ITEMS) + list(LANDINGS)
+    ogs, descs, ok_og = [], [], True
+    for p in pages:
+        resp = page.goto(base_url + p, wait_until="domcontentloaded")
+        page.wait_for_timeout(80)
+        og = page.get_attribute('meta[property="og:image"]', "content") or ""
+        desc = page.get_attribute('meta[name="description"]', "content") or ""
+        exp = SITE + "/og/" + p.strip("/").replace("/", "-") + ".png"
+        ogs.append(og); descs.append(desc)
+        if og != exp or len(desc) < 60:
+            ok_og = False
+    check("v5-page-og-unique-12", len(set(ogs)) == 12 and ok_og, f"unique={len(set(ogs))} ok={ok_og}")
+    check("v5-page-desc-unique-12", len(set(descs)) == 12 and all(len(d) >= 60 for d in descs), f"unique={len(set(descs))}")
+    og_ok = 0
+    for p in pages:
+        slug = p.strip("/").replace("/", "-")
+        try:
+            with urllib.request.urlopen(base_url + f"/og/{slug}.png") as r:
+                if r.status == 200 and r.headers.get("Content-Type", "").startswith("image/png") and len(r.read()) > 20000:
+                    og_ok += 1
+        except Exception:  # noqa: BLE001
+            pass
+    check("v5-page-og-200-png-12", og_ok == 12, f"{og_ok}/12")
+
+    # sitemap lastmod = KST 오늘(2026-12-28)
+    sm = page.goto(base_url + "/sitemap.xml", wait_until="domcontentloaded").text()
+    kst_today = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=9))).strftime("%Y-%m-%d")
+    check("v5-sitemap-lastmod-today", sm.count(f"<lastmod>{kst_today}</lastmod>") == 17 and "<lastmod>2026-12-26</lastmod>" not in sm, f"today={kst_today}")
+    check("v5-console-errors-0", len(rec.consoleErrors) == 0 and len(rec.pageErrors) == 0, "; ".join(rec.consoleErrors + rec.pageErrors)[:200])
+    results.append(out)
+    context.close()
+
+    # 모바일 — 첫 화면 이용 순간 스트립 가로 오버플로 0
+    mctx = browser.new_context(viewport={"width": 390, "height": 844}, device_scale_factor=2, is_mobile=True, has_touch=True, locale="ko-KR", timezone_id="Asia/Seoul")
+    mp = mctx.new_page()
+    mrec = Rec("v5-mobile")
+    mrec.watch(mp)
+    mout = {"tag": "v5-mobile", "assertions": mrec.assertions, "consoleErrors": mrec.consoleErrors, "pageErrors": mrec.pageErrors}
+    mp.goto(base_url + "/", wait_until="networkidle")
+    wait_ready(mp)
+    mrec.check("v5-mobile-moment-visible", mp.locator("#moment-strip").is_visible() and "귀국 전날 밤" in mp.inner_text("#moment-strip"), "moment strip on mobile")
+    mrec.check("v5-mobile-overflow", overflow(mp, 390) <= 1, f"overflow={overflow(mp, 390)}px")
+    mp.evaluate("() => { const el = document.querySelector('#moment-strip'); if (el) el.scrollIntoView({block:'center', behavior:'instant'}); }")
+    mp.wait_for_timeout(200)
+    mp.screenshot(path=os.path.join(SHOTS, "v5-mobile-moment-strip.png"))
+    mrec.check("v5-mobile-console", len(mrec.consoleErrors) == 0 and len(mrec.pageErrors) == 0, "; ".join(mrec.consoleErrors + mrec.pageErrors)[:200])
+    results.append(mout)
+    mctx.close()
+
+
 def main() -> int:
     os.makedirs(SHOTS, exist_ok=True)
     httpd, port = serve()
@@ -958,6 +1086,7 @@ def main() -> int:
         test_v2_errors(results, browser, base_url)
         test_v2_landing(results, browser, base_url)
         test_v3_static(results, browser, base_url)
+        test_v5_static(results, browser, base_url)
         # 모바일 v2 히어로 스크린샷
         ctx = browser.new_context(viewport={"width": 390, "height": 844}, device_scale_factor=2, is_mobile=True, has_touch=True, locale="ko-KR", timezone_id="Asia/Seoul")
         mp = ctx.new_page()

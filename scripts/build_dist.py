@@ -9,8 +9,10 @@
 """
 from __future__ import annotations
 
+import html
 import json
 import os
+import re
 import shutil
 import sys
 from datetime import datetime, timedelta, timezone
@@ -55,9 +57,29 @@ NOT_FOUND_HTML = """<!doctype html>
 </html>
 """
 
-FONT_SANS = "/usr/share/fonts/pickle-hwp/NotoSansCJKkr-Regular.ttf"
-FONT_SERIF = "/usr/share/fonts/pickle-hwp/NotoSerifCJKkr-Regular.ttf"
-FONT_MONO = "/usr/share/fonts/pickle-hwp/NotoSansMonoCJKkr-Regular.ttf"
+def _pick_font(candidates: list[str]) -> str:
+    """로컬(픽클 작업환경) 우선, 없으면 GitHub Actions 등에 설치한 Noto CJK 글꼴로 대체한다."""
+    for c in candidates:
+        if os.path.exists(c):
+            return c
+    return candidates[0]
+
+
+FONT_SANS = _pick_font([
+    "/usr/share/fonts/pickle-hwp/NotoSansCJKkr-Regular.ttf",
+    "/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc",
+    "/usr/share/fonts/opentype/noto/NotoSansCJKkr-Regular.otf",
+])
+FONT_SERIF = _pick_font([
+    "/usr/share/fonts/pickle-hwp/NotoSerifCJKkr-Regular.ttf",
+    "/usr/share/fonts/opentype/noto/NotoSerifCJK-Regular.ttc",
+    "/usr/share/fonts/opentype/noto/NotoSerifCJKkr-Regular.otf",
+])
+FONT_MONO = _pick_font([
+    "/usr/share/fonts/pickle-hwp/NotoSansMonoCJKkr-Regular.ttf",
+    "/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc",
+    "/usr/share/fonts/opentype/noto/NotoSansMonoCJK-Regular.otf",
+])
 
 
 def ensure(d: str) -> None:
@@ -154,6 +176,97 @@ def make_og(path: str) -> None:
     img.save(path, "PNG")
 
 
+def _wrap_text(draw, text: str, font, max_width: int, max_lines: int) -> list[str]:
+    """글자 단위로 줄바꿈(한국어·일본어 제목) — max_width 픽셀을 넘지 않는 줄 목록."""
+    lines, cur = [], ""
+    for ch in str(text):
+        if ch == "\n":
+            lines.append(cur); cur = ""; continue
+        if draw.textlength(cur + ch, font=font) > max_width and cur:
+            lines.append(cur); cur = ch
+        else:
+            cur += ch
+    if cur:
+        lines.append(cur)
+    if len(lines) > max_lines:
+        lines = lines[:max_lines]
+        lines[-1] = lines[-1][:-1].rstrip() + "…"
+    return lines
+
+
+def make_page_og(out_path: str, title: str, desc: str) -> None:
+    """페이지별 전용 공유 그림(1200×630) — 페이지의 title·description을 그대로 담는다."""
+    from PIL import Image, ImageDraw, ImageFont
+
+    W, H = 1200, 630
+    paper = (242, 236, 223)
+    paper2 = (251, 247, 238)
+    ink = (22, 35, 58)
+    red = (194, 55, 44)
+    soft = (90, 105, 128)
+
+    img = Image.new("RGB", (W, H), paper)
+    d = ImageDraw.Draw(img)
+    for x in range(0, W, 30):
+        d.line([(x, 0), (x, H)], fill=(233, 225, 208), width=1)
+    for y in range(0, H, 30):
+        d.line([(0, y), (W, y)], fill=(233, 225, 208), width=1)
+    d.rounded_rectangle([36, 36, W - 36, H - 36], radius=24, fill=paper2, outline=ink, width=4)
+    d.line([(36, 108), (W - 36, 108)], fill=ink, width=2)
+
+    try:
+        f_head = ImageFont.truetype(FONT_MONO, 22)
+        f_title = ImageFont.truetype(FONT_SERIF, 58)
+        f_desc = ImageFont.truetype(FONT_SANS, 26)
+        f_foot = ImageFont.truetype(FONT_MONO, 20)
+        f_stamp = ImageFont.truetype(FONT_SERIF, 20)
+    except Exception:
+        f_head = f_title = f_desc = f_foot = f_stamp = ImageFont.load_default()
+
+    d.text((76, 58), "GENRANK.COM 3국 AI 추천 × 한국 입국 규정 · 귀국 캐리어 판독기", font=f_head, fill=soft)
+
+    # 오른쪽 아래 세관 스탬프(제목·본문과 겹치지 않는 빈자리)
+    cx, cy, rr = W - 132, H - 96, 52
+    d.ellipse([cx - rr, cy - rr, cx + rr, cy + rr], outline=red, width=4)
+    d.ellipse([cx - rr + 7, cy - rr + 7, cx + rr - 7, cy + rr - 7], outline=red, width=2)
+    d.text((cx, cy - 12), "세관 확인", font=f_stamp, fill=red, anchor="mm")
+    d.text((cx, cy + 18), "CHECKED", font=f_foot, fill=red, anchor="mm")
+
+    y = 148
+    for line in _wrap_text(d, title, f_title, W - 180, 3):
+        d.text((76, y), line, font=f_title, fill=ink, stroke_width=1, stroke_fill=ink)
+        y += 74
+    y += 12
+    d.line([(76, y), (W - 76, y)], fill=(220, 210, 190), width=2)
+    y += 20
+    for line in _wrap_text(d, desc, f_desc, W - 170, 3):
+        d.text((76, y), line, font=f_desc, fill=(43, 59, 85))
+        y += 38
+
+    d.text((76, H - 78), "genrank-carrier-check.pages.dev · 출처: GenRank.com", font=f_foot, fill=soft)
+    os.makedirs(os.path.dirname(out_path), exist_ok=True)
+    img.save(out_path, "PNG")
+
+
+def generate_page_ogs(dist_dir: str, paths: list[str]) -> list[str]:
+    """생성된 정적 페이지들의 title·description 으로 페이지별 og 이미지를 만든다(/og/<slug>.png)."""
+    made = []
+    for path in paths:
+        page = os.path.join(dist_dir, path.strip("/"), "index.html")
+        if not os.path.exists(page):
+            continue
+        src = open(page, encoding="utf-8").read()
+        tm = re.search(r"<title>(.*?)</title>", src, re.S)
+        dm = re.search(r'<meta name="description" content="([^"]*)"', src)
+        title = html.unescape(tm.group(1)).split(" | ")[0] if tm else path
+        desc = html.unescape(dm.group(1)) if dm else ""
+        slug = path.strip("/").replace("/", "-")
+        out = os.path.join(dist_dir, "og", f"{slug}.png")
+        make_page_og(out, title, desc)
+        made.append(f"/og/{slug}.png")
+    return made
+
+
 def main() -> int:
     if os.path.exists(DIST):
         shutil.rmtree(DIST)
@@ -175,6 +288,12 @@ def main() -> int:
     print("landing pages:", ", ".join(landing_paths))
     item_paths = build_landing.build_item_pages(sim_data, rules_data, DIST)
     print("item pages:", ", ".join(item_paths))
+    # 페이지별 전용 og:image (/og/<slug>.png) — 페이지 title·description 을 그대로 담아 생성
+    try:
+        page_ogs = generate_page_ogs(DIST, landing_paths + item_paths)
+        print("page og images:", len(page_ogs))
+    except Exception as e:  # pragma: no cover
+        print("page og skipped:", e)
 
     # sitemap lastmod 는 한국 시간(KST) 기준 날짜 — UTC 빌드는 자정 전후로 하루 어긋난다.
     now = datetime.now(timezone(timedelta(hours=9))).strftime("%Y-%m-%d")

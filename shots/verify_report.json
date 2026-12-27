@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-26 23:15:22",
+  "generated_at": "2026-12-28 08:18:00",
   "results": [
     {
       "tag": "desktop",
@@ -472,7 +472,7 @@
         },
         "share-restores-dday": {
           "ok": true,
-          "detail": "출국까지 D-5 · 귀국까지 D-12 오늘 2026-12-26 기준 (Asia/Seoul)"
+          "detail": "출국까지 D-5 · 귀국까지 D-12 오늘 2026-12-28 기준 (Asia/Seoul)"
         },
         "share-restores-calc-extra": {
           "ok": true,
@@ -495,7 +495,7 @@
         },
         "search-url-q": {
           "ok": true,
-          "detail": "http://127.0.0.1:54193/?q=%EC%9C%A1%ED%8F%AC"
+          "detail": "http://127.0.0.1:49769/?q=%EC%9C%A1%ED%8F%AC"
         },
         "search-empty-state": {
           "ok": true,
@@ -527,7 +527,7 @@
         },
         "preset-tokyo-locker-bag": {
           "ok": true,
-          "detail": "도쿄 3박4일 쇼핑백 2026-12-26 14:14 · 품목 4개 · 반입금지·검역 불러오기 삭제"
+          "detail": "도쿄 3박4일 쇼핑백 2026-12-27 23:17 · 품목 4개 · 반입금지·검역 불러오기 삭제"
         },
         "preset-tokyo-history": {
           "ok": true,
@@ -539,7 +539,7 @@
         },
         "preset-url-country": {
           "ok": true,
-          "detail": "http://127.0.0.1:54193/?country=ja"
+          "detail": "http://127.0.0.1:49769/?country=ja"
         },
         "preset-uswest-card": {
           "ok": true,
@@ -563,15 +563,15 @@
         },
         "url-sync-cat": {
           "ok": true,
-          "detail": "http://127.0.0.1:54193/?country=en&cat=products-food-snacks"
+          "detail": "http://127.0.0.1:49769/?country=en&cat=products-food-snacks"
         },
         "url-sync-q": {
           "ok": true,
-          "detail": "http://127.0.0.1:54193/?country=en&cat=products-food-snacks&q=%ED%96%A5%EC%88%98"
+          "detail": "http://127.0.0.1:49769/?country=en&cat=products-food-snacks&q=%ED%96%A5%EC%88%98"
         },
         "locker-dday": {
           "ok": true,
-          "detail": "출국까지 D-5 · 귀국까지 D-12 오늘 2026-12-26 기준 (Asia/Seoul)"
+          "detail": "출국까지 D-5 · 귀국까지 D-12 오늘 2026-12-28 기준 (Asia/Seoul)"
         },
         "instant-dday": {
           "ok": true,
@@ -579,7 +579,7 @@
         },
         "locker-save": {
           "ok": true,
-          "detail": "유럽 출장 쇼핑 2026-12-26 14:14 · 품목 5개 · 신고·과세 불러오기 삭제 유럽 와인·향수 캐리어 2026-12-26 14:14 · 품목 5개 · 신고·과세 불러오기 삭제 미국 서부 스낵 캐리어 2026-12-26 14:14 · 품목 6개 · 반입금지·검역 불러오기 삭제 도쿄 3박4일 쇼핑백 2026-12-26 14:14 · 품목 4개 · 반"
+          "detail": "유럽 출장 쇼핑 2026-12-27 23:17 · 품목 5개 · 신고·과세 불러오기 삭제 유럽 와인·향수 캐리어 2026-12-27 23:17 · 품목 5개 · 신고·과세 불러오기 삭제 미국 서부 스낵 캐리어 2026-12-27 23:17 · 품목 6개 · 반입금지·검역 불러오기 삭제 도쿄 3박4일 쇼핑백 2026-12-27 23:17 · 품목 4개 · 반"
         },
         "locker-bags-count": {
           "ok": true,
@@ -643,7 +643,7 @@
         },
         "print-sheet-content": {
           "ok": true,
-          "detail": "귀국 캐리어 체크리스트 — 도쿄 3박4일 쇼핑백 생성 2026-12-26 23:14 · 여행 D-Day: 출국까지 D-5 · 귀국까지 D-12 (출국 2026-12-31 / 귀국 2027-01-07) · 데이터 출처: GenRank.com · 규정 확인 2026-12-24 반입 불가 품목이 있습니다 — 공항에서 압수·과태료 위험 — 지금 빼거나 성분을 확인"
+          "detail": "귀국 캐리어 체크리스트 — 도쿄 3박4일 쇼핑백 생성 2026-12-28 08:17 · 여행 D-Day: 출국까지 D-5 · 귀국까지 D-12 (출국 2027-01-02 / 귀국 2027-01-09) · 데이터 출처: GenRank.com · 규정 확인 2026-12-24 반입 불가 품목이 있습니다 — 공항에서 압수·과태료 위험 — 지금 빼거나 성분을 확인"
         },
         "calc-rows-5": {
           "ok": true,
@@ -683,7 +683,7 @@
         },
         "reload-dday-persist": {
           "ok": true,
-          "detail": "출국까지 D-5 · 귀국까지 D-12 오늘 2026-12-26 기준 (Asia/Seoul)"
+          "detail": "출국까지 D-5 · 귀국까지 D-12 오늘 2026-12-28 기준 (Asia/Seoul)"
         },
         "reload-check-persist": {
           "ok": true,
@@ -691,7 +691,7 @@
         },
         "reload-locker-bags": {
           "ok": true,
-          "detail": "도쿄 3박4일 쇼핑백 2026-12-26 14:14 · 품목 4개 · 반입금지·검역 불러오기 삭제 유럽 출장 쇼핑 2026-12-26 14:14 · 품목 5개 · 신고·과세 불러오기 삭제 유럽 와인·향수 캐리어 2026-12-26 14:14 · 품목 5개 · 신고·과세"
+          "detail": "도쿄 3박4일 쇼핑백 2026-12-27 23:17 · 품목 4개 · 반입금지·검역 불러오기 삭제 유럽 출장 쇼핑 2026-12-27 23:17 · 품목 5개 · 신고·과세 불러오기 삭제 유럽 와인·향수 캐리어 2026-12-27 23:17 · 품목 5개 · 신고·과세"
         },
         "declare-blocked-tokyo": {
           "ok": true,
@@ -703,7 +703,7 @@
         },
         "declare-text": {
           "ok": true,
-          "detail": "[세관 자진신고서 요약] 생성: 2026-12-26 23:14 (KST) 여행: 출국 2026-12-31 / 귀국 2027-01-07 (출국까지 D-5 · 귀국까지 D-12) 캐리어: 유럽 와인·향수 캐리어 · 품목 5개 종합: 신고·과세 대상이 있습니다 (반입불가 0 · 신고 4 · "
+          "detail": "[세관 자진신고서 요약] 생성: 2026-12-28 08:17 (KST) 여행: 출국 2027-01-02 / 귀국 2027-01-09 (출국까지 D-5 · 귀국까지 D-12) 캐리어: 유럽 와인·향수 캐리어 · 품목 5개 종합: 신고·과세 대상이 있습니다 (반입불가 0 · 신고 4 · "
         },
         "declare-official-links": {
           "ok": true,
@@ -715,7 +715,7 @@
         },
         "share-url-has-bag": {
           "ok": true,
-          "detail": "http://127.0.0.1:54193/?country=en&cat=products-food-wine&bag=eyJ2IjoyLCJuIjoi7Jyg65-9IOyZgOyduMK37Zal7IiYIOy6kOumrOyWtC"
+          "detail": "http://127.0.0.1:49769/?country=en&cat=products-food-wine&bag=eyJ2IjoyLCJuIjoi7Jyg65-9IOyZgOyduMK37Zal7IiYIOy6kOumrOyWtC"
         },
         "share-copy-status": {
           "ok": true,
@@ -723,11 +723,11 @@
         },
         "share-url-in-addressbar": {
           "ok": true,
-          "detail": "http://127.0.0.1:54193/?country=en&cat=products-food-wine&bag=eyJ2IjoyLCJuIjoi7Jyg65-9IOyZgOyduMK37Zal7IiYIOy6kOumrOyWtCIsImQiOm51bGwsImciOlsiZW4iLCJw"
+          "detail": "http://127.0.0.1:49769/?country=en&cat=products-food-wine&bag=eyJ2IjoyLCJuIjoi7Jyg65-9IOyZgOyduMK37Zal7IiYIOy6kOumrOyWtCIsImQiOm51bGwsImciOlsiZW4iLCJw"
         },
         "share-clipboard": {
           "ok": true,
-          "detail": "http://127.0.0.1:54193/?country=en&cat=products-food-wine&bag=eyJ2IjoyLCJuIjoi7Jyg65-9IOyZgOyduMK37Zal7IiYIOy6kOumrOyWtC"
+          "detail": "http://127.0.0.1:49769/?country=en&cat=products-food-wine&bag=eyJ2IjoyLCJuIjoi7Jyg65-9IOyZgOyduMK37Zal7IiYIOy6kOumrOyWtC"
         },
         "reload-console-errors-0": {
           "ok": true,
@@ -770,7 +770,7 @@
         },
         "broken-bag-cleaned-url": {
           "ok": true,
-          "detail": "http://127.0.0.1:54193/"
+          "detail": "http://127.0.0.1:49769/"
         },
         "notice-close": {
           "ok": true,
@@ -793,7 +793,7 @@
       "assertions": {
         "api-error-banner": {
           "ok": true,
-          "detail": "실시간 API 연결 실패 — 정적 스냅샷으로 계속 동작합니다. 실패 사유: HTTP 500 (4ms) 오프라인 상태이거나 프록시가 응답하지 않아도 화면의 판정·계산은 2026-12-23 수집 스냅샷 기준으로 그대로 동작합니다. 다시 시도"
+          "detail": "실시간 API 연결 실패 — 정적 스냅샷으로 계속 동작합니다. 실패 사유: HTTP 500 (34ms) 오프라인 상태이거나 프록시가 응답하지 않아도 화면의 판정·계산은 2026-12-23 수집 스냅샷 기준으로 그대로 동작합니다. 다시 시도"
         },
         "api-error-retry-btn": {
           "ok": true,
@@ -1234,7 +1234,7 @@
         },
         "sitemap-all-landings": {
           "ok": true,
-          "detail": "<?xml version=\"1.0\" encoding=\"UTF-8\"?> <urlset xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\">   <url><loc>https://genrank-carrier-check.pages.dev/</loc><lastmod>2026-12-26</lastmod><changefreq>w"
+          "detail": "<?xml version=\"1.0\" encoding=\"UTF-8\"?> <urlset xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\">   <url><loc>https://genrank-carrier-check.pages.dev/</loc><lastmod>2026-12-28</lastmod><changefreq>w"
         },
         "sitemap-main": {
           "ok": true,
@@ -1277,7 +1277,7 @@
         },
         "raw-v3-text-length": {
           "ok": true,
-          "detail": "text chars=7985"
+          "detail": "text chars=8538"
         },
         "raw-v4-diff-phrase": {
           "ok": true,
@@ -1297,7 +1297,7 @@
         },
         "case-cards-genrank-links": {
           "ok": true,
-          "detail": "12"
+          "detail": "18"
         },
         "case-cards-detail-links": {
           "ok": true,
@@ -1305,7 +1305,7 @@
         },
         "case-cards-text": {
           "ok": true,
-          "detail": "일본 AI · 상비약 9위 반입금지·검역  パブロンSゴールドW  파브론 S 골드 W — 일본 감기약  성분 반입 제한(디히드로코데인)  파브론 시리즈(파브론 골드A·S골드W) — 디히드로코데인(마약류) 함유. 한국 반입 제한 성분 — 식약처 승인 없이는 소량·자가용도 불허  판정 상세 · GenRank.com 원문 ↗ · 앱에서 판독  일본 AI · 선물 "
+          "detail": "일본 AI · 상비약 9위 반입금지·검역  パブロンSゴールドW  파브론 S 골드 W — 일본 감기약  성분 반입 제한(디히드로코데인)  파브론 시리즈(파브론 골드A·S골드W) — 디히드로코데인(마약류) 함유. 한국 반입 제한 성분 — 식약처 승인 없이는 소량·자가용도 불허  판정 상세 · GenRank.com 원문 ↗ · ‘일반의약품 및 상비약’ 순위 ↗ "
         },
         "v3-overflow-desktop": {
           "ok": true,
@@ -1326,6 +1326,10 @@
         "item/item/pabron-s-gold-w/-canonical": {
           "ok": true,
           "detail": "https://genrank-carrier-check.pages.dev/item/pabron-s-gold-w/"
+        },
+        "item/item/pabron-s-gold-w/-og-image": {
+          "ok": true,
+          "detail": "https://genrank-carrier-check.pages.dev/og/item-pabron-s-gold-w.png"
         },
         "item/item/pabron-s-gold-w/-verdict": {
           "ok": true,
@@ -1375,6 +1379,10 @@
           "ok": true,
           "detail": "https://genrank-carrier-check.pages.dev/item/idatenokura/"
         },
+        "item/item/idatenokura/-og-image": {
+          "ok": true,
+          "detail": "https://genrank-carrier-check.pages.dev/og/item-idatenokura.png"
+        },
         "item/item/idatenokura/-verdict": {
           "ok": true,
           "detail": "ICN 귀국 캐리어 판독기 GENRANK.COM 3개국 AI 추천 × 한국 입국 규정 출처: GenRank.com 홈 › 대표 반전 품목 › 伊達のくら  GENRANK.COM 일본 AI AI 추천 · 선물용 과자 및"
@@ -1422,6 +1430,10 @@
         "item/item/matsusakagyu/-canonical": {
           "ok": true,
           "detail": "https://genrank-carrier-check.pages.dev/item/matsusakagyu/"
+        },
+        "item/item/matsusakagyu/-og-image": {
+          "ok": true,
+          "detail": "https://genrank-carrier-check.pages.dev/og/item-matsusakagyu.png"
         },
         "item/item/matsusakagyu/-verdict": {
           "ok": true,
@@ -1471,6 +1483,10 @@
           "ok": true,
           "detail": "https://genrank-carrier-check.pages.dev/item/anker-nano-power-bank-10000/"
         },
+        "item/item/anker-nano-power-bank-10000/-og-image": {
+          "ok": true,
+          "detail": "https://genrank-carrier-check.pages.dev/og/item-anker-nano-power-bank-10000.png"
+        },
         "item/item/anker-nano-power-bank-10000/-verdict": {
           "ok": true,
           "detail": "ICN 귀국 캐리어 판독기 GENRANK.COM 3개국 AI 추천 × 한국 입국 규정 출처: GenRank.com 홈 › 대표 반전 품목 › Anker Nano Power Bank  GENRANK.COM 일본 AI "
@@ -1518,6 +1534,10 @@
         "item/item/jack-links/-canonical": {
           "ok": true,
           "detail": "https://genrank-carrier-check.pages.dev/item/jack-links/"
+        },
+        "item/item/jack-links/-og-image": {
+          "ok": true,
+          "detail": "https://genrank-carrier-check.pages.dev/og/item-jack-links.png"
         },
         "item/item/jack-links/-verdict": {
           "ok": true,
@@ -1567,6 +1587,10 @@
           "ok": true,
           "detail": "https://genrank-carrier-check.pages.dev/item/jackery-explorer-1000-v2/"
         },
+        "item/item/jackery-explorer-1000-v2/-og-image": {
+          "ok": true,
+          "detail": "https://genrank-carrier-check.pages.dev/og/item-jackery-explorer-1000-v2.png"
+        },
         "item/item/jackery-explorer-1000-v2/-verdict": {
           "ok": true,
           "detail": "ICN 귀국 캐리어 판독기 GENRANK.COM 3개국 AI 추천 × 한국 입국 규정 출처: GenRank.com 홈 › 대표 반전 품목 › Jackery Explorer 1000 v2  GENRANK.COM 북미 "
@@ -1613,7 +1637,7 @@
         },
         "v3-sitemap-lastmod-kst": {
           "ok": true,
-          "detail": "lastmod=2026-12-26"
+          "detail": "lastmod=2026-12-28"
         }
       },
       "consoleErrors": [],
@@ -1631,6 +1655,116 @@
           "detail": "overflow=0px"
         },
         "v3-mobile-console": {
+          "ok": true,
+          "detail": ""
+        }
+      },
+      "consoleErrors": [],
+      "pageErrors": []
+    },
+    {
+      "tag": "v5",
+      "assertions": {
+        "raw-v5-moment-line": {
+          "ok": true,
+          "detail": "moment line in raw HTML"
+        },
+        "raw-v5-revisit-reasons": {
+          "ok": true,
+          "detail": "revisit reasons in raw HTML"
+        },
+        "raw-v5-genrank-source-links": {
+          "ok": true,
+          "detail": "count=39"
+        },
+        "moment-strip-visible": {
+          "ok": true,
+          "detail": "이용 순간 귀국 전날 밤 면세점·돈키호테 쇼핑백 앞에서 ‘AI가 추천한 이 선물, 내 캐리어·한국 세관에 그냥 넣어도 되나?’를 확인하고, 다음 출국 때 내 캐리어 기록을 다시 꺼내 비교하세요.  내 캐리어는 이 브라우저에 자동 저장 · ?bag= 공유 링크로 동행과 함께 매주 월요일 자동 갱신되는 GenRank.com AI 추천 변동·세관 주의 품목을 출"
+        },
+        "moment-strip-first-screen": {
+          "ok": true,
+          "detail": "{'x': 50, 'y': 574.6875, 'width': 1180, 'height': 114.375}"
+        },
+        "moment-points-3": {
+          "ok": true,
+          "detail": "3"
+        },
+        "brief-genrank-links": {
+          "ok": true,
+          "detail": "4"
+        },
+        "cases-category-links": {
+          "ok": true,
+          "detail": "6"
+        },
+        "sim-src-static-links": {
+          "ok": true,
+          "detail": "6"
+        },
+        "sim-cat-genrank-links": {
+          "ok": true,
+          "detail": "41"
+        },
+        "sim-insight-genrank-links": {
+          "ok": true,
+          "detail": "6"
+        },
+        "v5-alternatives-rendered": {
+          "ok": true,
+          "detail": "4"
+        },
+        "v5-alternatives-text": {
+          "ok": true,
+          "detail": "대체품 — 일본 AI 추천 중 통과한 품목 GenRank.com ‘사케’ 순위 전체 ↗  シガール 일본 선물 먹거리 1위 · 통과 ＋ 담기 亀田製菓 ハッピーターン 스낵·과자 1위 · 통과 ＋ 담기 GODIVA 초콜릿·캔디 1위 · 통과 ＋ 담기"
+        },
+        "v5-alternatives-genrank-links": {
+          "ok": true,
+          "detail": "16"
+        },
+        "v5-alternatives-add": {
+          "ok": true,
+          "detail": "4->5"
+        },
+        "v5-overflow-desktop": {
+          "ok": true,
+          "detail": "overflow=0px"
+        },
+        "v5-page-og-unique-12": {
+          "ok": true,
+          "detail": "unique=12 ok=True"
+        },
+        "v5-page-desc-unique-12": {
+          "ok": true,
+          "detail": "unique=12"
+        },
+        "v5-page-og-200-png-12": {
+          "ok": true,
+          "detail": "12/12"
+        },
+        "v5-sitemap-lastmod-today": {
+          "ok": true,
+          "detail": "today=2026-12-28"
+        },
+        "v5-console-errors-0": {
+          "ok": true,
+          "detail": ""
+        }
+      },
+      "consoleErrors": [],
+      "pageErrors": []
+    },
+    {
+      "tag": "v5-mobile",
+      "assertions": {
+        "v5-mobile-moment-visible": {
+          "ok": true,
+          "detail": "moment strip on mobile"
+        },
+        "v5-mobile-overflow": {
+          "ok": true,
+          "detail": "overflow=0px"
+        },
+        "v5-mobile-console": {
           "ok": true,
           "detail": ""
         }
@@ -1675,11 +1809,55 @@
         },
         "readme-preview-images": {
           "ok": true,
-          "detail": "9 images; missing=[]"
+          "detail": "11 images; missing=[]"
         },
         "readme-v4-item-urls": {
           "ok": true,
           "detail": "v4 live URL list in README"
+        },
+        "readme-v5-api-table": {
+          "ok": true,
+          "detail": "v5 API path table in README"
+        },
+        "readme-v5-refresh-workflow": {
+          "ok": true,
+          "detail": "refresh workflow documented in README"
+        },
+        "readme-v5-moment": {
+          "ok": true,
+          "detail": "v5 user-moment copy in README"
+        },
+        "readme-v5-og-per-page": {
+          "ok": true,
+          "detail": "per-page og:image listed in README"
+        },
+        "workflow-exists-cron": {
+          "ok": true,
+          "detail": "weekly Monday 03:00 UTC cron + dispatch"
+        },
+        "workflow-secret-guard": {
+          "ok": true,
+          "detail": "missing secret → warning + skip"
+        },
+        "workflow-no-hardcoded-key": {
+          "ok": true,
+          "detail": "no key literal in workflow"
+        },
+        "workflow-runs-pipeline": {
+          "ok": true,
+          "detail": "fetch→simulate→refresh_week→build_dist"
+        },
+        "refresh-week-script": {
+          "ok": true,
+          "detail": "refresh_week.py present"
+        },
+        "week-state-tracked": {
+          "ok": true,
+          "detail": "week state file"
+        },
+        "dist-page-og-count": {
+          "ok": true,
+          "detail": "12 files"
         }
       },
       "consoleErrors": [],

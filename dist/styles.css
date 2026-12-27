@@ -945,3 +945,50 @@ code { font-family: var(--font-mono); font-size: .88em; background: rgba(22, 35,
 .hb-arch b { color: var(--ink); }
 .hb-arch code { font-family: var(--font-mono); font-size: 11px; background: rgba(22, 35, 58, .06); padding: 1px 4px; border-radius: 3px; overflow-wrap: anywhere; }
 @media (max-width: 560px) { .hb-arch { font-size: 11.5px; } }
+
+/* ── v5: 이용 순간 · 재방문 안내(히어로 바로 아래) · 대체품 · 데이터 옆 GenRank 링크 ── */
+.moment-strip {
+  margin-top: 14px; padding: 10px 22px 9px; background: var(--paper-2);
+  border: 1.5px solid var(--ink); border-left: 6px solid var(--stamp-red); border-radius: 10px;
+  box-shadow: var(--shadow); display: flex; flex-wrap: wrap; align-items: center; gap: 6px 16px;
+}
+.moment-line { margin: 0; font-size: 14.5px; color: var(--ink); line-height: 1.5; flex: 1 1 420px; }
+.moment-line strong { color: var(--ink); }
+.moment-tag {
+  display: inline-block; font-family: var(--font-mono); font-size: 10.5px; font-weight: 800; letter-spacing: .04em;
+  color: var(--paper-2); background: var(--stamp-red); padding: 2px 8px; border-radius: 4px; margin-right: 6px;
+  transform: rotate(-1.5deg);
+}
+.moment-points { list-style: none; display: flex; flex-wrap: wrap; gap: 4px 14px; margin: 0; padding: 0; flex: 1 1 100%; }
+.moment-points li { font-size: 12px; color: var(--ink-2); padding-left: 12px; position: relative; }
+.moment-points li::before { content: ""; position: absolute; left: 0; top: 6px; width: 5px; height: 5px; background: var(--stamp-red); border-radius: 50%; }
+.moment-points b { color: var(--ink); }
+.moment-points code { font-size: 11px; }
+@media (max-width: 560px) {
+  .moment-strip { padding: 10px 14px 9px; }
+  .moment-line { font-size: 13.5px; }
+  .moment-points li { flex: 1 1 100%; }
+}
+
+/* 데이터 옆 GenRank.com 직접 링크 — 3개국 요약 · 시뮬레이션 카테고리 · 인사이트 */
+.hb-src { display: block; font-size: 10.5px; color: var(--stamp-blue); font-weight: 700; margin-top: 2px; }
+.sim-src-static { font-size: 12px; color: var(--ink-soft); margin: 6px 0 0; }
+.sim-src-static a { color: var(--ink); font-weight: 700; margin-right: 8px; }
+.sim-cat-row { display: flex; flex-direction: column; gap: 4px; }
+.sim-cat-src { margin: 0 2px; font-size: 11px; color: var(--ink-soft); line-height: 1.5; }
+.sim-cat-src a { color: var(--stamp-blue); font-weight: 700; }
+.insight-src { margin: 4px 0 0; font-size: 11.5px; }
+.insight-src a { font-weight: 700; }
+
+/* 대체품 제안 — 판정 카드 안에서 같은 카테고리 통과 품목으로 바로 갈아타기 */
+.ci-alts { margin-top: 8px; padding-top: 8px; border-top: 1px dashed var(--line); }
+.ci-alts-title { font-size: 11.5px; color: var(--ink-2); margin: 0 0 4px; font-weight: 700; }
+.ci-alts-title a { font-weight: 700; }
+.ci-alts ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; }
+.ci-alts li { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; font-size: 12.5px; }
+.ci-alt-meta { font-family: var(--font-mono); font-size: 10.5px; color: var(--ink-soft); }
+.ci-alt-add {
+  font-family: var(--font-mono); font-size: 10.5px; font-weight: 700; border: 1.5px solid var(--ink);
+  background: var(--paper-2); color: var(--ink); border-radius: 6px; padding: 2px 7px; cursor: pointer;
+}
+.ci-alt-add:hover { background: var(--ink); color: var(--paper-2); }

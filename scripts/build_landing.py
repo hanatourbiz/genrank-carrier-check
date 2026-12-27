@@ -21,6 +21,12 @@ from urllib.parse import quote
 
 SITE = "https://genrank-carrier-check.pages.dev"
 GENRANK = "https://www.genrank.com"
+
+
+def og_image_path(path: str) -> str:
+    """페이지별 전용 공유 그림 경로 — /item/pabron-s-gold-w/ → /og/item-pabron-s-gold-w.png (build_dist.py 가 생성)."""
+    slug = path.strip("/").replace("/", "-")
+    return f"/og/{slug}.png"
 LANG_PREFIX = {"ko": "ko-kr", "ja": "ja-jp", "en": "en-us"}
 LANG_LABEL = {"ko": "한국 AI", "ja": "일본 AI", "en": "북미 AI"}
 
@@ -258,12 +264,15 @@ def page_shell(*, path: str, title: str, desc: str, crumb_current: str, h1: str,
   <meta property="og:title" content="{e(title)}">
   <meta property="og:description" content="{e(desc)}">
   <meta property="og:url" content="{SITE}{path}">
-  <meta property="og:image" content="{SITE}/og.png">
+  <meta property="og:image" content="{SITE}{og_image_path(path)}">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="{e(title)}">
   <meta property="og:locale" content="ko_KR">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="{e(title)}">
   <meta name="twitter:description" content="{e(desc)}">
-  <meta name="twitter:image" content="{SITE}/og.png">
+  <meta name="twitter:image" content="{SITE}{og_image_path(path)}">
   <meta name="theme-color" content="#f3ede1">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%2316233a'/%3E%3Ctext x='32' y='42' text-anchor='middle' font-size='28' font-family='Georgia,serif' font-weight='700' fill='%23fbf7ee'%3E%E2%9C%88%3C/text%3E%3C/svg%3E">
   <link rel="stylesheet" href="/styles.css">

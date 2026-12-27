@@ -974,6 +974,65 @@
     return html;
   }
 
+  /* ──────────────────────────────────────────────────────────
+     대체품 제안 — 같은 카테고리의 통과 품목(없으면 같은 언어의 통과 추천 품목)
+     판정 결과 옆에서 바로 "그럼 뭐를 사지?"에 답하고, 통과 품목을 한 번에 담는다.
+     ────────────────────────────────────────────────────────── */
+  /* ── 대체품 폴백 — 같은 카테고리에 통과 품목이 없을 때 같은 용도의 카테고리부터 살핀다 ── */
+  const ALT_FALLBACK = {
+    alcohol: ['products-food-souvenirs', 'products-food-snacks', 'products-food-chocolate', 'products-food-tea', 'products-food-coffee'],
+    health: ['products-health-hangover', 'products-health-sports-nutrition', 'products-health-vitamins', 'products-food-snacks', 'products-food-souvenirs', 'products-food-chocolate'],
+    beauty: ['products-beauty-lip', 'products-beauty-bath', 'products-beauty-devices', 'products-beauty-skincare', 'products-beauty-suncare', 'products-beauty-masks', 'products-beauty-serum', 'products-beauty-moisturizer', 'products-beauty-toner', 'products-beauty-haircare', 'products-beauty-inner'],
+    food: ['products-food-souvenirs', 'products-food-snacks', 'products-food-chocolate', 'products-food-tea', 'products-food-coffee', 'products-food-instant', 'products-food-dairy', 'products-food-frozen'],
+    electronics: ['products-electronics-power', 'products-electronics-audio', 'products-electronics-cameras', 'products-electronics-computers', 'products-electronics-phones', 'products-electronics-wearables', 'products-electronics-speakers', 'products-electronics-storage', 'products-electronics-drones'],
+    other: ['products-fashion-bags', 'products-fashion-eyewear', 'products-fashion-jewelry', 'products-fashion-watches', 'products-fashion-luggage', 'products-sports-camping', 'products-baby-toys', 'products-baby-dolls'],
+  };
+
+  function alternativesFor(r) {
+    const byRank = (a, b) => (a.item.rank || 99) - (b.item.rank || 99);
+    const cat = CAT[r.key];
+    const b = cat && cat.byLang && cat.byLang[r.lang];
+    if (b && Array.isArray(b.items)) {
+      const same = b.items
+        .filter((x) => x.name !== r.name && x.verdict === 'PASS')
+        .map((x) => ({ catKey: r.key, lang: r.lang, item: x }))
+        .sort(byRank).slice(0, 3);
+      if (same.length) {
+        return { scope: 'same', label: CAT_LABEL[r.key] || cat.name_ko || r.key, alts: same };
+      }
+    }
+    const order = ALT_FALLBACK[(cat && cat.group) || 'food'] || ALT_FALLBACK.food;
+    const pick = [];
+    for (const ck of order) {
+      const c = CAT[ck];
+      const lb = c && c.byLang && c.byLang[r.lang];
+      if (!lb || !Array.isArray(lb.items)) continue;
+      const pass = lb.items
+        .filter((x) => x.verdict === 'PASS' && x.name !== r.name)
+        .sort((x, y) => (x.rank || 99) - (y.rank || 99));
+      if (pass.length) pick.push({ catKey: ck, lang: r.lang, item: pass[0] });
+      if (pick.length >= 3) break;
+    }
+    if (pick.length) return { scope: 'cross', label: LANG_META[r.lang].label, alts: pick };
+    return null;
+  }
+
+  function alternativesHtml(r) {
+    const alt = alternativesFor(r);
+    if (!alt) return '';
+    const catLabel = CAT_LABEL[r.key] || (CAT[r.key] && CAT[r.key].name_ko) || r.key;
+    const title = alt.scope === 'same'
+      ? `대체품 — 같은 ‘${esc(catLabel)}’ 카테고리에서 통과한 품목`
+      : `대체품 — ${esc(alt.label)} 추천 중 통과한 품목`;
+    const lis = alt.alts.map((a) => {
+      const x = a.item;
+      const cname = CAT_LABEL[a.catKey] || (CAT[a.catKey] && CAT[a.catKey].name_ko) || a.catKey;
+      const meta = alt.scope === 'same' ? `${LANG_META[a.lang].label} ${x.rank}위` : `${esc(cname)} ${x.rank}위`;
+      return `<li><a href="${entityUrl(a.lang, x.slug)}" target="_blank" rel="noopener">${esc(x.name)}</a><span class="ci-alt-meta">${meta} · 통과</span><button class="ci-alt-add" type="button" data-add="1" data-add-key="${esc(a.catKey)}" data-add-lang="${esc(a.lang)}" data-add-name="${esc(x.name)}">＋ 담기</button></li>`;
+    }).join('');
+    return `<div class="ci-alts" data-role="alts"><p class="ci-alts-title">${title} <a href="${catUrl(r.lang, r.key)}" target="_blank" rel="noopener">GenRank.com ‘${esc(catLabel)}’ 순위 전체 ↗</a></p><ul>${lis}</ul></div>`;
+  }
+
   function renderVerdict(ev) {
     const empty = $('#verdict-empty');
     const items = $('#verdict-items');
@@ -1011,6 +1070,7 @@
         </div>
         <p class="ci-reason" data-role="reason">${esc(r.live.label)} — ${esc(r.live.reason)}</p>
         <div class="ci-flags" data-role="flags">${tagsHtml(r.live.tags)}</div>
+        ${alternativesHtml(r)}
       </article>`;
     }).join('');
 
@@ -1666,16 +1726,32 @@
       const cb = c.combined;
       const hardCase = SIM.hardCases.find((h) => h.key === k);
       const ex = hardCase ? `예: ${hardCase.name} (${hardCase.language} #${hardCase.rank}, ${hardCase.label})` : `${c.ruleFamily}`;
-      return `<button class="sim-cat" type="button" data-goto-cat="${k}" title="${esc(CAT_LABEL[k] || c.name_ko)} 카테고리로 이동">
-        <span><span class="sc-name">${esc(CAT_LABEL[k] || c.name_ko)}</span><span class="sc-sub">${esc(ex)} · 3개국 Top${cb.sample}개 중 접촉 ${cb.collision}개</span></span>
-        <span class="sc-bar" aria-hidden="true"><i class="${cb.hard > 0 ? 'hot' : ''}" style="width:${Math.round((cb.collisionRate || 0) * 100)}%"></i></span>
-        <span class="sc-num"><b>${pct(cb.collisionRate)}</b>하드 ${cb.hard}개 (${pct(cb.hardRate)})</span>
-      </button>`;
+      const langsAvail = LANGS.filter((L) => c.byLang[L]);
+      const catLinks = langsAvail.map((L) =>
+        `<a href="${catUrl(L, k)}" target="_blank" rel="noopener">${LANG_META[L].label} ‘${esc(c.name_ko || CAT_LABEL[k] || c.name_ko)}’ 순위 ↗</a>`
+      ).join(' · ');
+      return `<div class="sim-cat-row">
+        <button class="sim-cat" type="button" data-goto-cat="${k}" title="${esc(CAT_LABEL[k] || c.name_ko)} 카테고리로 이동">
+          <span><span class="sc-name">${esc(CAT_LABEL[k] || c.name_ko)}</span><span class="sc-sub">${esc(ex)} · 3개국 Top${cb.sample}개 중 접촉 ${cb.collision}개</span></span>
+          <span class="sc-bar" aria-hidden="true"><i class="${cb.hard > 0 ? 'hot' : ''}" style="width:${Math.round((cb.collisionRate || 0) * 100)}%"></i></span>
+          <span class="sc-num"><b>${pct(cb.collisionRate)}</b>하드 ${cb.hard}개 (${pct(cb.hardRate)})</span>
+        </button>
+        <p class="sim-cat-src">GenRank.com 원문 — ${catLinks}</p>
+      </div>`;
     }).join('');
 
-    $('#sim-insights').innerHTML = SIM.insights.map((i) =>
-      `<div class="insight-item"><h4>${esc(i.title)}</h4><p>${esc(i.text)}</p></div>`
-    ).join('');
+    const INSIGHT_SRC = {
+      jp_otc: ['products-health-otc', 'ja'], us_snacks: ['products-food-snacks', 'en'],
+      jp_souvenir: ['products-food-souvenirs', 'ja'], powerbank: ['products-electronics-power', 'ja'],
+      fragrance: ['products-beauty-fragrance', 'ko'], countries_gap: ['places-travel-countries', 'ko'],
+    };
+    $('#sim-insights').innerHTML = SIM.insights.map((i) => {
+      const src = INSIGHT_SRC[i.id];
+      const srcLink = src && CAT[src[0]]
+        ? `<p class="insight-src"><a href="${catUrl(src[1], src[0])}" target="_blank" rel="noopener">GenRank.com ‘${esc(CAT[src[0]].name_ko || src[0])}’ 순위 원문 ↗</a></p>`
+        : '';
+      return `<div class="insight-item"><h4>${esc(i.title)}</h4><p>${esc(i.text)}</p>${srcLink}</div>`;
+    }).join('');
 
     $('#sim-excluded').innerHTML = SIM.excludedAllPass.map((k) =>
       `<button class="chip" type="button" data-goto-cat="${k}">${esc(CAT_LABEL[k] || (CAT[k] && CAT[k].name_ko) || k)}</button>`

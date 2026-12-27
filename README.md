@@ -8,7 +8,21 @@
 - **라이브**: https://genrank-carrier-check.pages.dev · **저장소**: https://github.com/hanatourbiz/genrank-carrier-check · **시연 영상**(45초): `demo_genrank_carrier_check.mp4`
 - 데이터 출처: **GenRank.com** (API v2.13.1) · 화면 곳곳에 `출처: GenRank.com` 과 각 항목의 `https://www.genrank.com/{ko-kr|ja-jp|en-us}/e/{slug}` 원문 링크 표시
 - 규정 기준일: **2026-12-24** (관세청·법제처·인천국제공항·국토교통부·농림축산검역본부·식품의약품안전처 공개 자료, 일본 제조사 첨부문서)
-- **v4 (2026-12-26)**: GenRank.com은 **AI 답변 속에서 반복 추천된 브랜드를 집계해 순위를 매기는 곳**입니다. 이 앱은 **단순 공항 반입 판정기가 아니라** 한·일·북미 3개국 AI가 같은 질문에 서로 다르게 답한 추천 **2,859개 전수 교차 분석**(국가별 규정 접촉률 한국 50.5%·일본 50.8%·북미 46.3%, 3개국 공통 Top10 4개·Top20 8개)으로 특화했습니다. 아래 **화면 미리보기**는 `docs/screenshots/`에 커밋된 실제 화면 이미지이고, v4 상세는 이 문서 맨 끝 **§12**에 있습니다.
+- **v4 (2026-12-26)**: GenRank.com은 **AI 답변 속에서 반복 추천된 브랜드를 집계해 순위를 매기는 곳**입니다. 이 앱은 **단순 공항 반입 판정기가 아니라** 한·일·북미 3개국 AI가 같은 질문에 서로 다르게 답한 추천 **2,859개 전수 교차 분석**(국가별 규정 접촉률 한국 50.5%·일본 50.8%·북미 46.3%, 3개국 공통 Top10 4개·Top20 8개)으로 특화했습니다. 아래 **화면 미리보기**는 `docs/screenshots/`에 커밋된 실제 화면 이미지이고, v4 상세는 **§12**에 있습니다.
+- **v5 (2026-12-28)**: **“귀국 전날 밤 면세점·돈키호테 쇼핑백 앞에서 ‘AI가 추천한 이 선물, 내 캐리어·한국 세관에 그냥 넣어도 되나?’를 확인하는 여행객”**을 첫 화면(`#moment-strip`)에 명시하고, **다시 찾아오는 이유**(`?bag=` 공유·브라우저 자동 저장·**매주 월요일** 자동 갱신)를 실제 기능으로 보여 줍니다. **대체품** 제안(같은 카테고리 통과 품목으로 바로 갈아타기)·**데이터 옆 GenRank.com 직접 링크**·**주간 자동 갱신 워크플로**(`.github/workflows/refresh-genrank.yml`)·**페이지별 고유 `og:image`** 12종을 추가했습니다. v5 상세는 **§13**에 있습니다.
+
+---
+
+## 이 앱을 여는 순간 (v5 — 사용자와 문제)
+
+> **쓰는 사람**: 출국·귀국 **전날 밤**, 면세점이나 돈키호테(드럭스토어) 진열대·쇼핑백 앞에서 “AI가 추천한 이 선물, 내 캐리어와 한국 세관에 그냥 넣어도 되나?”를 판단하는 **귀국 여행객**.
+>
+> **여는 순간**: 첫 화면에서 품목 이름(예: `パブロン`, `육포`, `향수`, `보조배터리`)을 치면 바로 판정이 뜨고, 프리셋(도쿄 3박4일 쇼핑백·미국 서부 스낵 캐리어·유럽 와인·향수 캐리어) 한 번으로 담기·판정·면세 게이지가 1초 만에 채워집니다.
+>
+> **다시 찾아오는 이유** (첫 화면 `#moment-strip`·실제 기능):
+> 1. 내 캐리어는 이 브라우저에 **자동 저장**(`localStorage`)되고, **`?bag=` 공유 링크**로 동행자와 함께 보며, 다음 출국 때 **보관한 캐리어·최근 판정 기록을 그대로 꺼내 비교**합니다.
+> 2. **매주 월요일**(12:00 KST) 자동 갱신되는 GenRank.com AI 추천 변동과 세관·검역 주의 품목을 **출발 전마다 다시 확인**합니다.
+> 3. 판정 → **대체품** → **면세 한도 계산** → **기내/위탁 분리 체크리스트**가 한 흐름으로 이어집니다.
 
 ---
 
@@ -49,6 +63,16 @@
 ![품목별 정적 판정 페이지 パブロンSゴールドW](docs/screenshots/09-item-page-pabron.png)
 
 *`09-item-page-pabron.png` — https://genrank-carrier-check.pages.dev/item/pabron-s-gold-w/ (고유 title·canonical·JSON-LD, 같은 카테고리 Top20 판정표, FAQ, app.js 없음).*
+
+### v5 — 이용 순간·재방문 안내(첫 화면) · 대체품 · 데이터 옆 GenRank.com 링크
+
+![v5 첫 화면 — 히어로 바로 아래 이용 순간 스트립과 데이터 옆 GenRank.com 링크](docs/screenshots/10-moment-strip.png)
+
+*`10-moment-strip.png` — 히어로 바로 아래 `#moment-strip`: “귀국 전날 밤 면세점·돈키호테 쇼핑백 앞에서 … 다음 출국 때 내 캐리어 기록을 다시 꺼내 비교하세요” + 재방문 이유 3칩(브라우저 자동 저장·`?bag=` 공유 / 매주 월요일 자동 갱신 / 판정→대체품→면세 한도→기내·위탁 분리).*
+
+![v5 판정 카드의 대체품 제안 — 같은 카테고리 통과 품목으로 바로 갈아타기](docs/screenshots/11-verdict-alternatives.png)
+
+*`11-verdict-alternatives.png` — 판정 카드마다 **대체품**(같은 카테고리 통과 품목 3개, 없으면 같은 언어의 통과 추천 품목)과 `＋ 담기` 버튼·GenRank.com 원문 링크.*
 
 ### 반응형 브레이크포인트 (`src/styles.css`) · 검수 실측
 
@@ -104,6 +128,7 @@ python3 scripts/verify.py                  # shots/desktop-*.png, shots/mobile-*
 2026-12-24 2차 검수 결과: **데스크톱 44/44 · 모바일 46/46 통과 · 콘솔 에러 0 · 페이지 에러 0 · 가로 오버플로 0**.
 2026-12-24 v2 검수 결과(`scripts/verify.py`): **10개 그룹 · 301개 단언 전부 통과** — 데스크톱 53 · 모바일 55 · v2-flow 61 · v2-share-restore 6 · v2-deeplink 11 · v2-errors 6 · v2-data-error 4 · v2-corrupt-storage 3 · v2-landing 94 · static-security 8. (오류 주입 테스트 2건의 예상된 콘솔 로그 외 콘솔·페이지 에러 0, 가로 오버플로 0)
 2026-12-25 v3 검수 결과(`scripts/verify.py`): **12개 그룹 · 393개 단언 전부 통과** — 위 10개 그룹 + **v3-static 89** + **v3-mobile 3**. (v3 정적 HTML·품목별 정적 페이지 6종·sitemap lastmod KST 검증 — §11 참고)
+2026-12-28 v5 검수 결과(`scripts/verify.py`): **14개 그룹 · 438개 단언 전부 통과** — 데스크톱 53 · 모바일 55 · v2-share-restore 6 · v2-flow 61 · v2-deeplink 11 · v2-errors 6 · v2-data-error 4 · v2-corrupt-storage 3 · v2-landing 94 · v3-static 97 · v3-mobile 3 · **v5 21** · **v5-mobile 3** · static-security 21. (오류 주입 테스트 2건의 예상된 콘솔 로그 외 콘솔·페이지 에러 0, 가로 오버플로 0 — §13.4)
 
 ---
 
@@ -219,11 +244,15 @@ work/genrank-carrier-check/
 ├── scripts/
 │   ├── fetch_genrank.py               # GenRank API v2 수집(키는 환경변수 전용)
 │   ├── simulate.py                    # 규정 판정 + 시뮬레이션 인사이트
+│   ├── refresh_week.py                # (v5) 새 week_start를 HTML·app.js·랜딩·README에 동기화
 │   ├── build_dist.py                  # dist/ 빌드 + OG 이미지·404 페이지 생성 + sitemap(KST 날짜)
-│   ├── build_landing.py               # 정적 가이드 6종 + 품목별 정적 판정 페이지 6종(/item/*) 생성
-│   ├── verify.py                      # Playwright 스크린샷·단언 검수(v2 301 + v3 92)
+│   ├── build_landing.py               # 정적 가이드 6종 + 품목별 정적 판정 페이지 6종(/item/*) 생성 + 페이지별 og 경로
+│   ├── verify.py                      # Playwright 스크린샷·단언 검수(14그룹 438단언, v5 포함)
 │   ├── targets.json                   # 수집 대상 63개 카테고리
 │   └── dest_aliases.json              # 여행지 표기 정규화 매핑(ISO 코드 등)
+├── .github/
+│   ├── workflows/refresh-genrank.yml  # (v5) 매주 월요일 03:00 UTC 자동 갱신 워크플로 (schedule + workflow_dispatch)
+│   └── genrank_week_state.json        # (v5) 직전 측정 주차 상태 (ko 2026-12-20 · ja/en 2026-11-29)
 ├── data/
 │   ├── raw/{ko,ja,en}/{key}.json      # 순위 원응답 176건  (로컬 전용 · .gitignore)
 │   ├── categories_{ko,ja,en}.json     # 카테고리 트리 622개  (로컬 전용 · .gitignore)
@@ -396,7 +425,26 @@ v3 감점: **독창성 3.3** — "다른 참가작 ‘AI 추천템, 공항 보�
 | https://genrank-carrier-check.pages.dev/ko/liquor/ | 해외 주류·향수 면세 한도 계산 — 주류 2L·$400, 향수 100mL (2025.3 개정) \| 귀국 캐리어 판독기 | https://genrank-carrier-check.pages.dev/ko/liquor/ | WebPage·BreadcrumbList·FAQPage·ItemList | 30 |
 | https://genrank-carrier-check.pages.dev/compare/ | 한·일·북미 3개국 AI 추천 여행지 교차 비교 — 공통 Top10 4개·Top20 8개 \| 귀국 캐리어 판독기 | https://genrank-carrier-check.pages.dev/compare/ | WebPage·BreadcrumbList·FAQPage·ItemList | 8 |
 
-메인 앱(https://genrank-carrier-check.pages.dev/)도 `<title>`·`meta description`·`canonical`·`og:*`·`twitter:*`·JSON-LD(`WebApplication` + `WebSite`(SearchAction) + `FAQPage` + `BreadcrumbList`, `src/index.html` L30~)를 갖습니다. `sitemap.xml`은 **17개 URL**(메인·앵커 4·가이드 6·품목 6)이 모두 `lastmod 2026-12-26`(KST)이고 `robots.txt`는 `Allow: /` + sitemap을 가리킵니다.
+메인 앱(https://genrank-carrier-check.pages.dev/)도 `<title>`·`meta description`·`canonical`·`og:*`·`twitter:*`·JSON-LD(`WebApplication` + `WebSite`(SearchAction) + `FAQPage` + `BreadcrumbList`, `src/index.html` L30~)를 갖습니다. `sitemap.xml`은 **17개 URL**(메인·앵커 4·가이드 6·품목 6)이 모두 `lastmod 2026-12-28`(KST)이고 `robots.txt`는 `Allow: /` + sitemap을 가리킵니다.
+
+**v5 — 페이지마다 전용 `og:image` 12종** (모두 1200×630 PNG · 같은 탑승권·세관 스탬프 톤 · 그 페이지의 title/description을 그림에 담음):
+
+| 페이지 | `og:image` (절대 URL) |
+|---|---|
+| /item/pabron-s-gold-w/ | https://genrank-carrier-check.pages.dev/og/item-pabron-s-gold-w.png |
+| /item/idatenokura/ | https://genrank-carrier-check.pages.dev/og/item-idatenokura.png |
+| /item/matsusakagyu/ | https://genrank-carrier-check.pages.dev/og/item-matsusakagyu.png |
+| /item/anker-nano-power-bank-10000/ | https://genrank-carrier-check.pages.dev/og/item-anker-nano-power-bank-10000.png |
+| /item/jack-links/ | https://genrank-carrier-check.pages.dev/og/item-jack-links.png |
+| /item/jackery-explorer-1000-v2/ | https://genrank-carrier-check.pages.dev/og/item-jackery-explorer-1000-v2.png |
+| /ja/otc/ | https://genrank-carrier-check.pages.dev/og/ja-otc.png |
+| /ja/gifts/ | https://genrank-carrier-check.pages.dev/og/ja-gifts.png |
+| /en/snacks/ | https://genrank-carrier-check.pages.dev/og/en-snacks.png |
+| /ko/powerbank/ | https://genrank-carrier-check.pages.dev/og/ko-powerbank.png |
+| /ko/liquor/ | https://genrank-carrier-check.pages.dev/og/ko-liquor.png |
+| /compare/ | https://genrank-carrier-check.pages.dev/og/compare.png |
+
+생성 위치: `scripts/build_landing.py` `og_image_path(path)` → `scripts/build_dist.py` `generate_page_ogs()` → `make_page_og()` (페이지의 `<title>`·`meta description` 을 읽어 `dist/og/<slug>.png` 로 그림). 메인 앱은 `dist/og.png` 그대로입니다.
 
 **메타·구조화 데이터 생성 코드 위치 (`scripts/build_landing.py`, `scripts/build_dist.py`)**
 
@@ -433,3 +481,74 @@ v3 감점: **독창성 3.3** — "다른 참가작 ‘AI 추천템, 공항 보�
 - 새 파일: `docs/screenshots/01-desktop-hero-search.png` · `02-desktop-3country-brief.png` · `03-desktop-reversal-cases.png` · `04-mobile-390-brief.png` · `05-mobile-390-reversal-cases.png` · `06-desktop-search-empty.png` · `07-desktop-api-error.png` · `08-desktop-data-error.png` · `09-item-page-pabron.png`
 - 수정: `src/index.html`(히어로 카피·`#hero-brief` GenRank 정의·`#arch-note`) · `src/styles.css`(`.hb-arch`) · `scripts/verify.py`(v4 단언 4개) · `README.md`(상단 `## 화면 미리보기`·이 §12) · `submission/dev_description_v4.txt` · `submission/results_20261226.md`
 - 보안·약관 유지: `grk_` 0건 · `genrank_snapshot.json`/`data/raw`/`categories_*.json` 배포본 미포함 · 사내 도메인·개인 전화·이메일 0건(static-security 10/10)
+
+---
+
+## 13. v5 (2026-12-28) — 사용자와 문제 복원 · 자동 갱신 워크플로 · 데이터 옆 GenRank 링크 · 페이지별 og:image
+
+v4(49.9/80)의 강점은 그대로 두고(v4→v5: 핵심 기능 9.2·검색 노출 8.0·디자인 7.7·안정성 7.5 유지 목표) 깎인 항목만 겨냥했습니다 — **사용자와 문제 2.5**(6명 중 0명: "다시 찾아올 이유"), **GenRank.com 연결 7.0**(자동 갱신 0.7/2 · 데이터 옆 개별 링크 3.3/5), **안정성 7.5**(API 경로 표·오류 UI 근거), **검색 노출 8.0**(페이지마다 og:image).
+
+### 13.1 사용자와 문제 — 첫 화면에 "누가, 어느 순간"을 복원
+
+- **이용 순간 1줄** — 히어로 바로 아래 `#moment-strip` (`src/index.html`):
+  > **이용 순간** 귀국 전날 밤 면세점·돈키호테 쇼핑백 앞에서 **‘AI가 추천한 이 선물, 내 캐리어·한국 세관에 그냥 넣어도 되나?’**를 확인하고, 다음 출국 때 **내 캐리어 기록을 다시 꺼내 비교**하세요.
+- **재방문 이유 3칩**(같은 스트립, 실제 기능으로 연결):
+  1. 내 캐리어는 이 브라우저에 **자동 저장**(`localStorage` `carrier-check-v1`) · **`?bag=` 공유 링크**로 동행과 함께 — 다음 여행 때 보관한 캐리어·최근 판정 기록을 그대로 꺼내 비교
+  2. **매주 월요일** 자동 갱신되는 GenRank.com AI 추천 변동·세관 주의 품목을 출발 전마다 재확인 (아래 13.2 워크플로)
+  3. 판정 → **대체품** → **면세 한도 계산** → **기내/위탁 분리 체크리스트**가 한 흐름
+- **대체품 제안** — `src/app.js` `alternativesFor()` / `alternativesHtml()`: 판정 카드마다 **같은 카테고리에서 통과(`PASS`)한 품목 3개**를 GenRank 순위·원문 링크·`＋ 담기` 버튼과 함께 보여 줍니다. 같은 카테고리에 통과 품목이 없으면(예: 일본 상비약 Top20은 16개 주의·4개 반입금지) 같은 용도의 관련 카테고리(주류→선물 먹거리·스낵·초콜릿, 향수→립·배스·뷰티, 상비약→숙취해소제·스포츠 영양·스낵)에서 통과 품목을 찾아 대신합니다. 예: 도쿄 프리셋의 `松阪牛`(반입금지·검역) → 같은 ‘일본 선물 먹거리’ 1위 `シガール`·3위 `小形羊羹`·4위 `ゴディバ チョコレートロールケーキ`(모두 통과); `獺祭 純米大吟醸 45`(주의) → `シガール`(선물 먹거리 1위)·`亀田製菓 ハッピーターン`(스낵 1위)·`GODIVA`(초콜릿 1위).
+- 스크린샷: `docs/screenshots/10-moment-strip.png` · `11-verdict-alternatives.png`
+- 제출 설명문 `submission/dev_description_v5.txt`도 앞 45%를 이용자·순간·재방문·차별점 서술에 배정했습니다.
+
+### 13.2 GenRank.com 연결 — 주간 자동 갱신 워크플로 + 데이터 옆 직접 링크
+
+**자동 갱신 워크플로**: `.github/workflows/refresh-genrank.yml` (GitHub Actions)
+
+| 항목 | 내용 |
+|---|---|
+| 실행 시각 | `on.schedule.cron: '0 3 * * 1'` — **매주 월요일 03:00 UTC = 12:00 KST** · 수동 실행 `workflow_dispatch` |
+| 시크릿 | `secrets.GENRANK_API_KEY` → 환경변수 `GENRANK_API_KEY`로만 전달. 시크릿이 없으면 `::warning::` 출력 후 **안전하게 건너뜀**(`has_key=false`, 스냅샷 그대로). 키 하드코딩 없음 |
+| 1) 재수집 | `python3 scripts/fetch_genrank.py --force` — GenRank.com API v2 `/categories/{key}/rankings` 176건·3,519항목 재수집 (2.2초 페이싱·429/503 `Retry-After` 대응) |
+| 2) 재판정 | `python3 scripts/simulate.py` — 세관·검역·기내 규정 판정과 3개국 교차 통계 재계산 → `src/data/simulation.json` (`dataWindow` 갱신) |
+| 3) 주차 동기화 | `python3 scripts/refresh_week.py` — 새 `week_start`를 `src/index.html`·`src/app.js`·`scripts/build_landing.py`·`README.md`에 치환, `.github/genrank_week_state.json` 갱신 |
+| 4) 재빌드 | `python3 scripts/build_dist.py` — `dist/`·정적 12페이지·`sitemap.xml`(KST 오늘 날짜 `lastmod`)·OG 이미지 재생성 (Pillow + `fonts-noto-cjk` 설치) |
+| 5) 검증 | 새 `week_start` 3개 언어 존재·판정 0건 아님·`dist/data/genrank_snapshot.json` 없음·`src/`·`dist/`·README에 `grk_` 0건·`dist/index.html`에 새 주차 반영 |
+| 6) 커밋 | 변경이 있을 때만 `chore(refresh): GenRank weekly refresh — ko … / ja … / en …` 커밋 후 `git push` (`permissions: contents: write`) → Cloudflare Pages `main` 자동 재배포 |
+
+**데이터 옆 GenRank.com 직접 링크** (모두 `https://www.genrank.com/{ko-kr|ja-jp|en-us}/e/{slug}` · `/c/{key}` 형식만 사용):
+
+| 데이터 블록 | GenRank.com 링크 |
+|---|---|
+| `#hero-brief` 3개국 교차 통계 4개 | 각 통계 옆 `한국 AI 인덱스`(`${ko-kr}`) · `일본 AI 인덱스`(`${ja-jp}`) · `북미 AI 인덱스`(`${en-us}`) · `‘국가’ 순위`(`${ko-kr}/c/places-travel-countries`) |
+| `#static-cases` 대표 반전 품목 6선 | 카드마다 품목 원문 `/e/{slug}` + **카테고리 순위 `/c/{key}`** (예: `/ja-jp/c/products-health-otc`) |
+| `#simulation` 카테고리별 접촉률 | 각 카테고리 카드 아래 `GenRank.com 원문 — 한국/일본/북미 AI ‘…’ 순위 ↗` (`/c/{key}`, `renderSimulation()`) + 정적 HTML `.sim-src-static` 링크 6개 |
+| 인사이트 카드 | 카드마다 `GenRank.com ‘…’ 순위 원문 ↗` (`jp_otc`·`us_snacks`·`jp_souvenir`·`powerbank`·`fragrance`·`countries_gap`) |
+| 판정 카드 · 대체품 | 품목 이름 `/e/{slug}`, 대체품마다 원문 `/e/{slug}` + `GenRank.com ‘카테고리’ 순위 전체 ↗` `/c/{key}` |
+| 여행지·선물 목록·검색 결과 | 이미 각 항목 `/e/{slug}` + 카테고리 `/c/{key}` (v2 유지) |
+| 정적 가이드 6종·품목 6종 | 표의 모든 품목 `/e/{slug}` + 카테고리 `/c/{key}` (기존 유지) |
+
+### 13.3 안정성 · 검색 노출 — GenRank.com API 경로 표와 오류 UI 근거
+
+**호출하는 GenRank.com API 경로** (프록시: Cloudflare Pages Function `functions/api/genrank/[[path]].js` → 업스트림 `https://www.genrank.com/api/v2/`):
+
+| 쓰는 곳 | 프록시 경로 (같은 출처) | 업스트림 GenRank.com API v2 | 파라미터 | 비고 |
+|---|---|---|---|---|
+| 실시간 연결 확인 (`#api-mode` 프로브) | `GET /api/genrank/categories/products-health-otc/rankings?language=ko&limit=1` | `GET https://www.genrank.com/api/v2/categories/products-health-otc/rankings?language=ko&limit=1` | `language`, `limit` | `probeLiveApi()` 6초 타임아웃 · 실패 시 `#api-banner` + `다시 시도` |
+| 카테고리 트리 (전수 스크리닝) | `GET /api/genrank/categories?language={ko\|ja\|en}` | `GET https://www.genrank.com/api/v2/categories?language={ko\|ja\|en}` | `language` | 622개 카테고리 → 후보 63개 선정 |
+| 카테고리 순위 (판정 원천) | `GET /api/genrank/categories/{key}/rankings?language={ko\|ja\|en}&limit=20` | `GET https://www.genrank.com/api/v2/categories/{key}/rankings?language={ko\|ja\|en}&limit=20` | `language`, `limit` | 176건 · 3,519개 항목 (`scripts/fetch_genrank.py`) |
+| (허용 목록) 카테고리 상세·이력 | `/api/genrank/categories/{key}` · `/api/genrank/categories/{key}/{history\|graph\|matrix}` | `…/api/v2/categories/{key}` · `…/categories/{key}/{history\|graph\|matrix}` | `language`, `period`, `weeks` 등 | `ALLOW` 정규식 허용 목록 |
+| (허용 목록) 질문·엔티티·지역·문서 | `/api/genrank/questions…` · `/api/genrank/entities/search` · `/api/genrank/entities/{id}/overview` · `/api/genrank/regions` · `/api/genrank/openapi.json` | `…/api/v2/questions…` · `…/entities/search` · `…/entities/{id}/overview` · `…/regions` · `…/openapi.json` | `q`, `domain`, `ids` 등 | 브라우저에서 직접 호출하지 않음(프록시 허용 목록만) |
+| 품목·카테고리 원문 (외부 링크) | — | `https://www.genrank.com/{ko-kr\|ja-jp\|en-us}/e/{slug}` · `https://www.genrank.com/{ko-kr\|ja-jp\|en-us}/c/{key}` | — | 화면의 품목·카테고리 링크 |
+
+- **인증**: 서버 시크릿 `GENRANK_API_KEY` → 업스트림 요청 `Authorization: Bearer <key>`. 브라우저·저장소·`dist/`에는 키가 없습니다(`grk_` 0건). GitHub Actions 시크릿도 같은 이름 `GENRANK_API_KEY`입니다.
+- **프록시 안전장치**: GET/HEAD만(405) · 엔드포인트 `ALLOW` 허용 목록 · 쿼리 파라미터 허용 목록(`language`,`limit`,`offset`,`category`,`q`,`domain`,`region_id`,`level`,`slugs`,`period`,`weeks`,`week`,`ids`,`sort`,`order`, 최대 8개) · 같은 출처 외 Origin 403 · 200만 `Cache-Control: public, max-age=300` · `X-GenRank-Source: GenRank.com` 헤더 · 오류는 상태코드만(502/404).
+- **오류 UI 근거**(스크린샷): 빈 검색 `06-desktop-search-empty.png` · API 실패 배너 `07-desktop-api-error.png` · 데이터 로드 오류 `08-desktop-data-error.png` (코드 위치는 §12.3).
+- **검색 노출**: `sitemap.xml` 17 URL `lastmod 2026-12-28`(KST) · 정적 12페이지 페이지별 `og:image` `/og/<slug>.png` (1200×630, 200 PNG) · `title`·`description` 12종 모두 고유.
+
+### 13.4 v5 검수 · 산출물
+
+- `python3 scripts/build_dist.py` → `dist/index.html` 56KB(정적 본문 텍스트 약 8,400자) · `dist/sitemap.xml` 17 URL `lastmod 2026-12-28`(KST) · `dist/og/*.png` 12종 + `dist/og.png` · 정적 12페이지.
+- `python3 scripts/verify.py` → **14개 그룹 · 438개 단언 전부 통과** — v5 그룹 **21**(`raw-v5-moment-line`·`moment-strip-visible`·`moment-strip-first-screen`·`v5-alternatives-*`·`sim-*genrank-links`·`v5-page-og-unique-12`·`v5-page-og-200-png-12`·`v5-sitemap-lastmod-today` 등) · v5-mobile **3** · v3-static **97**(+6: 품목 6종 `og:image`) · static-security **21**(+11: README API 경로 표·워크플로·week state·og 12종). 예상된 오류 주입 콘솔 로그 2건 외 콘솔·페이지 에러 0, 가로 오버플로 0.
+- 새 파일: `.github/workflows/refresh-genrank.yml` · `.github/genrank_week_state.json` · `scripts/refresh_week.py` · `docs/screenshots/10-moment-strip.png` · `11-verdict-alternatives.png` · `dist/og/*.png` 12종
+- 수정: `src/index.html`(`#moment-strip`·`#hero-brief` GenRank 링크·`#static-cases` 카테고리 링크·`#simulation` 정적 링크) · `src/app.js`(`alternativesFor/alternativesHtml`·`renderSimulation` 카테고리·인사이트 링크) · `src/styles.css`(v5 블록) · `scripts/build_landing.py`(`og_image_path`) · `scripts/build_dist.py`(`make_page_og`·`generate_page_ogs`·글꼴 대체) · `scripts/verify.py`(v5 단언) · `README.md`(최상단 §이용 순간·화면 미리보기·§12.2·§13)
+- 보안·약관 유지: `grk_` 0건 · `genrank_snapshot.json`/`data/raw`/`categories_*.json` 배포본 미포함 · 영상 `https://youtu.be/fvLttaGp87A` 그대로(재렌더·재업로드 없음) · v1~v4 기록 문서 보존.
